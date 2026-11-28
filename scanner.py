@@ -2,12 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 رادار الأسهم الحلال ومحرك إشارات ثاندر (EGX 33 Shariah & US Halal - Spot Only)
-الإصدار المحدّث:
-- سحب مؤشرات TradingView في طلبين مجمعين فقط (get_multiple_analysis) لمنع خطأ 429.
-- تجميع أخبار الأسهم في طلب واحد لـ Gemini API لتفادي حد الـ 5 طلبات/دقيقة في الباقة المجانية.
-- إصلاح وتنقية توكن تليجرام تلقائياً.
+- يسحب مؤشرات TradingView في طلبين مجمعين (get_multiple_analysis).
+- يحلل أخبار جميع الأسهم في طلب Gemini API واحد.
+- يحفظ كل النتائج في data.json لتحديث موقع GitHub Pages تلقائياً.
+- يرسل الإشارات القوية إلى تليجرام.
 """
 
+from datetime import datetime, timezone, timedelta
 import json
 import os
 import re
@@ -26,33 +27,33 @@ except ImportError:
 # 1. القائمة البيضاء المغلقة للأسهم المتوافقة مع الشريعة (Long / Spot Only)
 # ==============================================================================
 EGX33_SHARIAH_STOCKS = [
-    {"symbol": "EGAS", "exchange": "EGX", "name": "غاز مصر", "query": "غاز مصر EGAS سهم"},
-    {"symbol": "PHDC", "exchange": "EGX", "name": "بالم هيلز للتعمير", "query": "بالم هيلز PHDC سهم"},
-    {"symbol": "AMOC", "exchange": "EGX", "name": "الإسكندرية للزيوت المعدنية أموك", "query": "أموك AMOC سهم"},
-    {"symbol": "FAIT", "exchange": "EGX", "name": "بنك فيصل الإسلامي المصري", "query": "بنك فيصل الإسلامي FAIT"},
-    {"symbol": "MPCO", "exchange": "EGX", "name": "المنصورة للدواجن", "query": "المنصورة للدواجن MPCO"},
-    {"symbol": "ATQA", "exchange": "EGX", "name": "مصر الوطنية للصلب عتاقة", "query": "حديد عتاقة ATQA"},
-    {"symbol": "ORWE", "exchange": "EGX", "name": "النساجون الشرقيون", "query": "النساجون الشرقيون ORWE"},
-    {"symbol": "ETEL", "exchange": "EGX", "name": "المصرية للاتصالات", "query": "المصرية للاتصالات ETEL"},
-    {"symbol": "EFIH", "exchange": "EGX", "name": "إي فاينانس", "query": "إي فاينانس EFIH سهم"},
-    {"symbol": "EFID", "exchange": "EGX", "name": "إيديتا للصناعات الغذائية", "query": "إيديتا EFID سهم"},
-    {"symbol": "ARCC", "exchange": "EGX", "name": "العربية للأسمنت", "query": "العربية للأسمنت ARCC"},
-    {"symbol": "ORAS", "exchange": "EGX", "name": "أوراسكوم كونستراكشون", "query": "أوراسكوم كونستراكشون ORAS"},
-    {"symbol": "ETRS", "exchange": "EGX", "name": "إيجيترانس", "query": "إيجيترانس ETRS سهم"},
-    {"symbol": "ORHD", "exchange": "EGX", "name": "أوراسكوم للتنمية مصر", "query": "أوراسكوم للتنمية ORHD"},
-    {"symbol": "MTIE", "exchange": "EGX", "name": "إم إم جروب MTI", "query": "إم إم جروب MTIE"},
-    {"symbol": "ACGC", "exchange": "EGX", "name": "العربية لحليج الأقطان", "query": "العربية لحليج الأقطان ACGC"},
-    {"symbol": "OCDI", "exchange": "EGX", "name": "سوديك", "query": "سوديك OCDI سهم"},
-    {"symbol": "SKPC", "exchange": "EGX", "name": "سيدي كرير للبتروكيماويات", "query": "سيدي كرير SKPC سهم"},
+    {"symbol": "EGAS", "exchange": "EGX", "sector": "طاقة وغاز", "name": "غاز مصر (Egypt Gas)", "query": "غاز مصر EGAS سهم"},
+    {"symbol": "PHDC", "exchange": "EGX", "sector": "عقارات", "name": "بالم هيلز للتعمير (Palm Hills)", "query": "بالم هيلز PHDC سهم"},
+    {"symbol": "AMOC", "exchange": "EGX", "sector": "طاقة وبترول", "name": "الإسكندرية للزيوت المعدنية (أموك)", "query": "أموك AMOC سهم"},
+    {"symbol": "FAIT", "exchange": "EGX", "sector": "بنوك إسلامية", "name": "بنك فيصل الإسلامي المصري", "query": "بنك فيصل الإسلامي FAIT"},
+    {"symbol": "MPCO", "exchange": "EGX", "sector": "أغذية وزراعة", "name": "المنصورة للدواجن", "query": "المنصورة للدواجن MPCO"},
+    {"symbol": "ATQA", "exchange": "EGX", "sector": "مواد أساسية وحديد", "name": "مصر الوطنية للصلب - عتاقة", "query": "حديد عتاقة ATQA"},
+    {"symbol": "ORWE", "exchange": "EGX", "sector": "صناعة ومنسوجات", "name": "النساجون الشرقيون للسجاد", "query": "النساجون الشرقيون ORWE"},
+    {"symbol": "ETEL", "exchange": "EGX", "sector": "اتصالات وتكنولوجيا", "name": "المصرية للاتصالات (Telecom Egypt)", "query": "المصرية للاتصالات ETEL"},
+    {"symbol": "EFIH", "exchange": "EGX", "sector": "تكنولوجيا مالية", "name": "إي فاينانس للاستثمارات المالية", "query": "إي فاينانس EFIH سهم"},
+    {"symbol": "EFID", "exchange": "EGX", "sector": "أغذية ومشروبات", "name": "إيديتا للصناعات الغذائية (Edita)", "query": "إيديتا EFID سهم"},
+    {"symbol": "ARCC", "exchange": "EGX", "sector": "مواد بناء", "name": "العربية للأسمنت", "query": "العربية للأسمنت ARCC"},
+    {"symbol": "ORAS", "exchange": "EGX", "sector": "مقاولات وإنشاءات", "name": "أوراسكوم كونستراكشون (Orascom)", "query": "أوراسكوم كونستراكشون ORAS"},
+    {"symbol": "ETRS", "exchange": "EGX", "sector": "نقل ولوجستيات", "name": "المصرية لخدمات النقل (إيجيترانس)", "query": "إيجيترانس ETRS سهم"},
+    {"symbol": "ORHD", "exchange": "EGX", "sector": "عقارات وسياحة", "name": "أوراسكوم للتنمية مصر", "query": "أوراسكوم للتنمية ORHD"},
+    {"symbol": "MTIE", "exchange": "EGX", "sector": "تجارة وتوزيع", "name": "إم إم جروب (MTI)", "query": "إم إم جروب MTIE"},
+    {"symbol": "ACGC", "exchange": "EGX", "sector": "صناعة ومنسوجات", "name": "العربية لحليج الأقطان", "query": "العربية لحليج الأقطان ACGC"},
+    {"symbol": "OCDI", "exchange": "EGX", "sector": "عقارات", "name": "سوديك للتنمية والاستثمار", "query": "سوديك OCDI سهم"},
+    {"symbol": "SKPC", "exchange": "EGX", "sector": "بتروكيماويات", "name": "سيدي كرير للبتروكيماويات", "query": "سيدي كرير SKPC سهم"},
 ]
 
 US_HALAL_STOCKS = [
-    {"symbol": "AVGO", "exchange": "NASDAQ", "name": "Broadcom Inc.", "query": "Broadcom AVGO stock AI"},
-    {"symbol": "SPUS", "exchange": "AMEX",   "name": "SP Funds S&P 500 Sharia ETF", "query": "SPUS ETF S&P 500"},
-    {"symbol": "LLY",  "exchange": "NYSE",   "name": "Eli Lilly & Co.", "query": "Eli Lilly LLY stock"},
-    {"symbol": "TSLA", "exchange": "NASDAQ", "name": "Tesla Inc.", "query": "Tesla TSLA stock"},
-    {"symbol": "AAPL", "exchange": "NASDAQ", "name": "Apple Inc.", "query": "Apple AAPL stock"},
-    {"symbol": "NVDA", "exchange": "NASDAQ", "name": "NVIDIA Corp.", "query": "NVIDIA NVDA stock"},
+    {"symbol": "AVGO", "exchange": "NASDAQ", "sector": "أشباه الموصلات والذكاء الاصطناعي", "name": "Broadcom Inc. (برودكوم)", "query": "Broadcom AVGO stock AI"},
+    {"symbol": "SPUS", "exchange": "AMEX",   "sector": "صندوق S&P 500 الشرعي", "name": "SP Funds S&P 500 Sharia ETF", "query": "SPUS ETF S&P 500"},
+    {"symbol": "LLY",  "exchange": "NYSE",   "sector": "رعاية صحية وأدوية", "name": "Eli Lilly & Co. (إيلي ليلي)", "query": "Eli Lilly LLY stock"},
+    {"symbol": "TSLA", "exchange": "NASDAQ", "sector": "سيارات كهربائية وطاقة", "name": "Tesla Inc. (تسلا)", "query": "Tesla TSLA stock"},
+    {"symbol": "AAPL", "exchange": "NASDAQ", "sector": "تكنولوجيا وإلكترونيات", "name": "Apple Inc. (أبل)", "query": "Apple AAPL stock"},
+    {"symbol": "NVDA", "exchange": "NASDAQ", "sector": "أشباه الموصلات والذكاء الاصطناعي", "name": "NVIDIA Corp. (إنفيديا)", "query": "NVIDIA NVDA stock"},
 ]
 
 TECH_WEIGHT = float(os.getenv("TECH_WEIGHT", "0.55"))
@@ -68,10 +69,9 @@ TG_CHAT_ID = os.getenv("TG_CHAT_ID", "").strip()
 
 
 # ==============================================================================
-# 2. سحب المؤشرات الفنية في طلب واحد لكل سوق (لمنع خطأ 429)
+# 2. سحب المؤشرات الفنية في طلب واحد لكل سوق
 # ==============================================================================
 def fetch_market_technicals(stocks: list[dict], screener: str) -> dict[str, dict]:
-    """يسحب مؤشرات كل أسهم السوق في طلب HTTP واحد عبر get_multiple_analysis."""
     results = {}
     symbols = [f"{s['exchange']}:{s['symbol']}".upper() for s in stocks]
     try:
@@ -88,13 +88,16 @@ def fetch_market_technicals(stocks: list[dict], screener: str) -> dict[str, dict
         key = f"{s['exchange']}:{s['symbol']}".upper()
         analysis = bulk_data.get(key)
         if not analysis:
-            print(f"[WARN] لا توجد بيانات TradingView حالياً لـ {key}")
             continue
 
         ind = analysis.indicators
         close_price = float(ind.get("close") or 0.0)
         if close_price <= 0:
             continue
+
+        open_price = float(ind.get("open") or close_price)
+        change_pct = float(ind.get("change") if ind.get("change") is not None else ((close_price - open_price) / open_price * 100 if open_price else 0.0))
+        change_abs = close_price - (close_price / (1 + change_pct / 100.0)) if (1 + change_pct / 100.0) != 0 else 0.0
 
         rsi = float(ind.get("RSI") or 50.0)
         macd = float(ind.get("MACD.macd") or 0.0)
@@ -119,18 +122,25 @@ def fetch_market_technicals(stocks: list[dict], screener: str) -> dict[str, dict
         elif rsi >= 75:
             tech_score -= 8
 
+        tech_score = max(5, min(98, int(tech_score)))
+        macd_text = "تقاطع MACD إيجابي" if macd > macd_sig else "زخم MACD هابط"
+        ema_text = "أعلى EMA20" if close_price >= ema20 else "أدنى EMA20"
+
         results[s["symbol"]] = {
             "price": round(close_price, 2),
+            "changeAbs": round(change_abs, 2),
+            "changePct": round(change_pct, 2),
             "rsi": round(rsi, 1),
             "tv_rec": rec,
-            "tech_score": max(5, min(98, int(tech_score))),
+            "tech_score": tech_score,
+            "tech_summary": f"توصية TradingView ({rec}) | RSI(1H): {round(rsi, 1)} | {macd_text} | السعر {ema_text}."
         }
 
     return results
 
 
 # ==============================================================================
-# 3. سحب الأخبار من Google News RSS وتحليلها في طلب واحد بـ Gemini
+# 3. سحب الأخبار وتحليلها في طلب Gemini واحد
 # ==============================================================================
 def fetch_latest_news_rss(search_query: str, lang: str = "ar", country: str = "EG", max_items: int = 2) -> list[str]:
     encoded_q = urllib.parse.quote(search_query)
@@ -178,17 +188,13 @@ def local_keyword_sentiment(headlines: list[str]) -> tuple[int, str]:
 
 
 def batch_analyze_news_with_gemini(news_map: dict[str, list[str]]) -> dict[str, tuple[int, str]]:
-    """يحلل أخبار جميع الأسهم في طلب واحد فقط لتجنب تجاوز حد 5 طلبات/دقيقة في Gemini المجاني."""
     output = {sym: local_keyword_sentiment(hl) for sym, hl in news_map.items()}
     stocks_with_news = {sym: hl for sym, hl in news_map.items() if hl}
 
     if not stocks_with_news or not GEMINI_API_KEY or not HAS_GENAI:
         return output
 
-    lines = []
-    for sym, hl in stocks_with_news.items():
-        lines.append(f"{sym}: " + " | ".join(hl))
-
+    lines = [f"{sym}: " + " | ".join(hl) for sym, hl in stocks_with_news.items()]
     prompt = (
         "أنت محلل مالي للأسهم الشرعية (تداول فوري Spot فقط).\n"
         "قيّم أثر الأخبار التالية لكل سهم من حيث الزخم القصير، وأرجع JSON فقط بهذا الشكل:\n"
@@ -211,18 +217,22 @@ def batch_analyze_news_with_gemini(news_map: dict[str, list[str]]) -> dict[str, 
                     output[sym] = (max(-100, min(100, sc)), sm or output[sym][1])
             print("[OK] تم تحليل أخبار جميع الأسهم في طلب Gemini واحد بنجاح.")
     except Exception as exc:
-        print(f"[WARN] تعذر تحليل Gemini المجمع، تم استخدام المحلل المحلي بنجاح: {exc}")
+        print(f"[WARN] تعذر تحليل Gemini المجمع، تم استخدام المحلل المحلي: {exc}")
 
     return output
 
 
 # ==============================================================================
-# 4. دمج النتائج وإرسال تقرير تليجرام
+# 4. بناء بيانات الموقع data.json وإرسال تقرير تليجرام
 # ==============================================================================
-def build_signals(stocks: list[dict], tech_map: dict, news_results: dict, is_egypt: bool) -> list[dict]:
-    currency = "ج.م" if is_egypt else "$"
+def build_dashboard_and_signals(stocks: list[dict], tech_map: dict, news_results: dict, is_egypt: bool) -> tuple[list[dict], list[dict]]:
+    currency = "EGP" if is_egypt else "USD"
+    curr_ar = "ج.م" if is_egypt else "$"
+    market_code = "EGX33" if is_egypt else "US_HALAL"
     market_name = "EGX 33 Shariah" if is_egypt else "US Halal (AAOIFI)"
-    signals = []
+
+    dashboard_rows = []
+    actionable_signals = []
 
     for item in stocks:
         sym = item["symbol"]
@@ -230,25 +240,41 @@ def build_signals(stocks: list[dict], tech_map: dict, news_results: dict, is_egy
         if not ta:
             continue
 
-        news_score, news_summary = news_results.get(sym, (50, ""))
+        news_score, news_summary = news_results.get(sym, (50, "لا توجد أخبار جديدة."))
         normalized_news = max(0, min(100, round((news_score + 100) / 2)))
         composite = round(ta["tech_score"] * TECH_WEIGHT + normalized_news * NEWS_WEIGHT)
+
+        dashboard_rows.append({
+            "ticker": sym,
+            "code": f"{sym}.CA" if is_egypt else f"{item['exchange']}:{sym}",
+            "name": item["name"],
+            "market": market_code,
+            "currency": currency,
+            "sector": item["sector"],
+            "price": ta["price"],
+            "changeAbs": ta["changeAbs"],
+            "changePct": ta["changePct"],
+            "techScore": ta["tech_score"],
+            "newsScore": news_score,
+            "techSummary": ta["tech_summary"],
+            "newsSummary": news_summary,
+        })
 
         if composite >= 72:
             sig_type = "BUY"
             sig_ar = "🟢 شراء فوري (Buy Spot)"
         elif composite <= 42:
             sig_type = "SELL"
-            sig_ar = "🔴 جني أرباح / بيع ما تملكه"
+            sig_ar = "🔴 جني أرباح / بيع ما تملكه (لا تشترِ)"
         else:
             continue
 
         price = ta["price"]
-        signals.append({
+        actionable_signals.append({
             "symbol": sym,
             "name": item["name"],
             "market": market_name,
-            "currency": currency,
+            "currency": curr_ar,
             "price": price,
             "tp_price": round(price * (1 + TAKE_PROFIT_PCT / 100.0), 2),
             "sl_price": round(price * (1 - STOP_LOSS_PCT / 100.0), 2),
@@ -261,7 +287,8 @@ def build_signals(stocks: list[dict], tech_map: dict, news_results: dict, is_egy
             "signal_type": sig_type,
             "signal_ar": sig_ar,
         })
-    return signals
+
+    return dashboard_rows, actionable_signals
 
 
 def send_telegram_message(text: str) -> None:
@@ -295,28 +322,90 @@ def main() -> None:
 
     news_results = batch_analyze_news_with_gemini(news_map)
 
-    actionable_signals = (
-        build_signals(EGX33_SHARIAH_STOCKS, egx_tech, news_results, is_egypt=True)
-        + build_signals(US_HALAL_STOCKS, us_tech, news_results, is_egypt=False)
-    )
-    actionable_signals.sort(key=lambda x: x["composite"], reverse=True)
+    egx_rows, egx_sigs = build_dashboard_and_signals(EGX33_SHARIAH_STOCKS, egx_tech, news_results, is_egypt=True)
+    us_rows, us_sigs = build_dashboard_and_signals(US_HALAL_STOCKS, us_tech, news_results, is_egypt=False)
 
-    if not actionable_signals:
+    all_rows = egx_rows + us_rows
+    if all_rows:
+        cairo_tz = timezone(timedelta(hours=2))
+        now_cairo = datetime.now(cairo_tz).strftime("%Y-%m-%d %H:%M Cairo")
+        with open("data.json", "w", encoding="utf-8") as f:
+            json.dump({"updated_at": now_cairo, "stocks": all_rows}, f, ensure_ascii=False, indent=2)
+        print(f"[OK] تم تحديث data.json ببيانات {len(all_rows)} سهماً بتاريخ {now_cairo}.")
+
+    actionable_signals = sorted(egx_sigs + us_sigs, key=lambda x: x["composite"], reverse=True)
+
+    # متابعة محفظة المستخدم الفعلية (من سر MY_PORTFOLIO المشفّر أولاً، أو من ملف portfolio.json)
+    portfolio_lines = []
+    raw_portfolio_env = os.getenv("MY_PORTFOLIO", "").strip()
+    holdings = []
+    if raw_portfolio_env:
+        try:
+            holdings = json.loads(raw_portfolio_env)
+        except Exception as exc:
+            print(f"[WARN] تعذر قراءة سر MY_PORTFOLIO: {exc}")
+    elif os.path.exists("portfolio.json"):
+        try:
+            with open("portfolio.json", "r", encoding="utf-8") as pf:
+                holdings = json.load(pf)
+        except Exception as exc:
+            print(f"[WARN] تعذر قراءة portfolio.json: {exc}")
+
+    if holdings:
+        try:
+            row_map = {r["ticker"]: r for r in all_rows}
+            for h in holdings:
+                sym = str(h.get("symbol", "")).upper()
+                qty = float(h.get("qty", 0))
+                buy_p = float(h.get("buy_price", 0))
+                st = row_map.get(sym)
+                if not st or qty <= 0 or buy_p <= 0:
+                    continue
+                cur_p = float(st["price"])
+                pnl_pct = ((cur_p - buy_p) / buy_p) * 100
+                pnl_val = (cur_p - buy_p) * qty
+                c = "ج.م" if st["currency"] == "EGP" else "$"
+                if pnl_pct >= TAKE_PROFIT_PCT:
+                    adv = "🟢 بيع لجني الربح (وصلت للهدف)"
+                elif pnl_pct <= -STOP_LOSS_PCT:
+                    adv = "🔴 بيع فوري لوقف الخسارة"
+                elif pnl_pct >= 2.0 and st["techScore"] >= 70:
+                    adv = f"🟢 استمر وارفع الوقف إلى {buy_p:.2f}"
+                else:
+                    adv = "🔵 احتفاظ ومراقبة"
+                portfolio_lines.append(
+                    f"• {sym} ({qty:g} سهم @ {buy_p:.2f} -> {cur_p:.2f} {c}) | {pnl_pct:+.2f}% ({pnl_val:+.2f} {c})\n  القرار: {adv}"
+                )
+        except Exception as exc:
+            print(f"[WARN] تعذر قراءة portfolio.json: {exc}")
+
+    if not actionable_signals and not portfolio_lines:
         send_telegram_message(
             "☪ رادار الأسهم الشرعية (ثاندر): لا توجد إشارات شراء أو بيع حاسمة في هذه الجولة؛ جميع الأسهم في منطقة المراقبة."
         )
         return
 
     lines = ["☪ تقرير إشارات الأسهم الشرعية الفورية (منصة ثاندر - Spot Only)\n"]
+    if portfolio_lines:
+        lines.append("💼 متابعة محفظتك الحالية وقراراتك:")
+        lines.extend(portfolio_lines)
+        lines.append("────────────────────")
     for sig in actionable_signals[:8]:
         c = sig["currency"]
+        if sig["signal_type"] == "BUY":
+            price_block = (
+                f"• سعر الدخول (Entry): {sig['price']} {c}\n"
+                f"• هدف البيع (TP +{TAKE_PROFIT_PCT}%): {sig['tp_price']} {c}\n"
+                f"• وقف الخسارة (SL -{STOP_LOSS_PCT}%): {sig['sl_price']} {c}\n"
+            )
+        else:
+            price_block = f"• السعر الحالي: {sig['price']} {c} (تنبيه خروج للمالك فقط)\n"
+
         lines.append(
             f"{sig['signal_ar']}\n"
             f"• السهم: {sig['name']} ({sig['symbol']}) [{sig['market']}]\n"
             f"• الدرجة المركبة: {sig['composite']}/100 (فني: {sig['tech_score']} | أخبار: {sig['news_score']})\n"
-            f"• سعر الدخول (Entry): {sig['price']} {c}\n"
-            f"• هدف البيع (TP +{TAKE_PROFIT_PCT}%): {sig['tp_price']} {c}\n"
-            f"• وقف الخسارة (SL -{STOP_LOSS_PCT}%): {sig['sl_price']} {c}\n"
+            f"{price_block}"
             f"• RSI(1H): {sig['rsi']} | TradingView: {sig['tv_rec']}\n"
             f"• الخبر: {sig['news_summary']}\n"
             f"────────────────────"

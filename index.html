@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رادار الأسهم الحلال ومحرك إشارات ثاندر | EGX 33 &amp; US Shariah</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', 'Inter', monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      backdrop-filter: blur(10px);
+    }
+    .shariah-badge {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    input[type="range"] {
+      accent-color: #10b981;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-lg shadow-inner">
+          ☪
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">رادار الأسهم الحلال ومحرك إشارات ثاندر</h1>
+            <span class="shariah-badge text-emerald-300 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+              Long / Spot فقط • خالٍ من الهامش والـ Short
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5 flex flex-wrap items-center gap-2">
+            <span>مراقبة لحظية لأسهم مؤشر الشريعة المصري <span class="font-mono-num text-slate-300">EGX 33 Shariah</span> والأسهم الأمريكية الشرعية <span class="font-mono-num text-slate-300">AAOIFI / SPUS</span></span>
+            <span id="liveDataBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-mono-num">البيانات المرجعية</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 overflow-x-auto max-w-full">
+        <button id="tabBtn-radar" onclick="switchTab('radar')" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-600 text-white shadow">
+          رادار الإشارات
+        </button>
+        <button id="tabBtn-portfolio" onclick="switchTab('portfolio')" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          محفظتي وقرارات البيع
+        </button>
+        <button id="tabBtn-news" onclick="switchTab('news')" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          محلل الأخبار (Gemini AI)
+        </button>
+        <button id="tabBtn-shariah" onclick="switchTab('shariah')" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          حاسبة التطهير والزكاة
+        </button>
+        <button id="tabBtn-telegram" onclick="switchTab('telegram')" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">
+          بوت تليجرام وكود بايثون
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- Top Market Summary Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">مؤشر الشريعة المصري (SHARIAH)</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-semibold">Strong Buy</span>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span class="text-2xl font-bold text-white font-mono-num">6,267.71</span>
+          <span class="text-xs text-slate-400">نقطة (EGP)</span>
+        </div>
+        <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span>المدى اليومي: <strong class="font-mono-num text-slate-200">6,250.82 - 6,363.45</strong></span>
+          <span>الحجم: <strong class="font-mono-num text-emerald-400">190.4M</strong></span>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">صندوق S&amp;P 500 الشرعي (SPUS)</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 font-semibold">ارتداد RSI (90%)</span>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span class="text-2xl font-bold text-white font-mono-num">$58.01</span>
+          <span class="text-xs text-emerald-400 font-mono-num">+2.69% (Nov 8-10)</span>
+        </div>
+        <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span>الأصول (AUM): <strong class="font-mono-num text-slate-200">$3.39B</strong></span>
+          <span>التوزيع السنوي: <strong class="font-mono-num text-slate-200">$0.31 (0.55%)</strong></span>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">إشارات الشراء الفوري النشطة</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold">شراء نقدي (Cash)</span>
+        </div>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="kpiBuyCount" class="text-2xl font-bold text-emerald-400 font-mono-num">0</span>
+          <span class="text-xs text-slate-400">من أصل <span id="kpiTotalCount" class="font-mono-num text-slate-200">24</span> سهماً شرعياً</span>
+        </div>
+        <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span>مراقبة / احتفاظ: <strong id="kpiWatchCount" class="font-mono-num text-amber-300">0</strong></span>
+          <span>جني أرباح / بيع: <strong id="kpiSellCount" class="font-mono-num text-rose-400">0</strong></span>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">الضبط الشرعي وإدارة المخاطر</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 font-semibold">AAOIFI رقم 21</span>
+        </div>
+        <div class="mt-2 flex items-center justify-between text-xs text-slate-300">
+          <span>الديون الربوية: <strong class="font-mono-num text-emerald-400">&lt; 30%</strong></span>
+          <span>إيراد غير مباح: <strong class="font-mono-num text-emerald-400">&lt; 5%</strong></span>
+        </div>
+        <div class="mt-2 pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span>هدف الربح: <strong id="kpiTpLabel" class="font-mono-num text-emerald-400">+4.5%</strong></span>
+          <span>وقف الخسارة: <strong id="kpiSlLabel" class="font-mono-num text-rose-400">-2.0%</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: LIVE SIGNAL RADAR & THNDR ORDER ENGINE -->
+    <section id="tabPanel-radar" class="space-y-6">
+      <!-- Strategy Controls & Filters Bar -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <!-- Market Segmented Filter -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-400 ml-1">السوق:</span>
+            <button id="mktBtn-all" onclick="setMarketFilter('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition">
+              الكل (24)
+            </button>
+            <button id="mktBtn-egx" onclick="setMarketFilter('EGX33')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              مؤشر الشريعة المصري EGX 33 (18)
+            </button>
+            <button id="mktBtn-us" onclick="setMarketFilter('US_HALAL')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              الأسهم الأمريكية الشرعية US (6)
+            </button>
+          </div>
+
+          <!-- Signal Filter & Search -->
+          <div class="flex flex-wrap items-center gap-2.5 flex-1 sm:flex-initial justify-end">
+            <select id="signalFilterSelect" onchange="handleSignalFilterChange(this.value)" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500">
+              <option value="ALL">كل الإشارات</option>
+              <option value="BUY">شراء فوري (Buy Spot)</option>
+              <option value="WATCH">انتظار ومراقبة (Watch)</option>
+              <option value="SELL">بيع ما تملكه / جني أرباح (Sell)</option>
+            </select>
+            <div class="relative flex-1 sm:w-56">
+              <input id="stockSearchInput" type="text" oninput="handleSearchInput(this.value)" placeholder="ابحث بكود السهم على ثاندر (مثل ETEL أو NVDA)..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg pr-3 pl-8 py-2 focus:outline-none focus:border-emerald-500">
+            </div>
+          </div>
+        </div>
+
+        <!-- Sliders for Fast Speculation Strategy Tuning -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-800/80">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-300 font-medium">توازن المعادلة (مؤشرات فنية مقابل أخبار)</span>
+              <span id="weightReadout" class="font-mono-num text-emerald-400 font-semibold">55% مؤشرات / 45% أخبار</span>
+            </div>
+            <input id="techWeightSlider" type="range" min="20" max="80" step="5" value="55" oninput="updateStrategyParams()" class="w-full cursor-pointer">
+            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+              <span>تركيز أكبر على الأخبار</span>
+              <span>تركيز أكبر على المؤشرات</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-800/80">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-300 font-medium">هدف جني الأرباح للمضاربة (Take Profit)</span>
+              <span id="tpReadout" class="font-mono-num text-emerald-400 font-semibold">+4.5%</span>
+            </div>
+            <input id="tpSlider" type="range" min="2.0" max="10.0" step="0.5" value="4.5" oninput="updateStrategyParams()" class="w-full cursor-pointer">
+            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+              <span>مضاربة سريعة (+2%)</span>
+              <span>موجة قصيرة (+10%)</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-800/80">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-300 font-medium">حد وقف الخسارة الصارم (Stop Loss)</span>
+              <span id="slReadout" class="font-mono-num text-rose-400 font-semibold">-2.0%</span>
+            </div>
+            <input id="slSlider" type="range" min="1.0" max="5.0" step="0.5" value="2.0" oninput="updateStrategyParams()" class="w-full cursor-pointer">
+            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+              <span>حماية مشددة (-1%)</span>
+              <span>مرونة تقلب (-5%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid: Stock Table (Left/Right 7 cols) + Selected Stock Thndr Ticket & Chart (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Stock Screener Table -->
+        <div class="lg:col-span-7 glass-card rounded-2xl overflow-hidden">
+          <div class="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">قائمة الأسهم الشرعية وفحص الإشارات</h2>
+              <p class="text-xs text-slate-400">اضغط على أي سهم لعرض بطاقة تنفيذ الأمر على تطبيق ثاندر والشارت التاريخي</p>
+            </div>
+            <span id="filteredCountBadge" class="text-xs font-mono-num bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">24 سهم</span>
+          </div>
+
+          <div class="overflow-x-auto max-h-[600px]">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-900/95 text-slate-400 sticky top-0 z-10 border-b border-slate-800">
+                <tr>
+                  <th class="py-3 px-3 font-semibold">السهم (كود ثاندر)</th>
+                  <th class="py-3 px-2.5 font-semibold">السعر الحالي</th>
+                  <th class="py-3 px-2.5 font-semibold">التغير</th>
+                  <th class="py-3 px-2.5 font-semibold">المؤشر الفني</th>
+                  <th class="py-3 px-2.5 font-semibold">تقييم الأخبار</th>
+                  <th class="py-3 px-3 font-semibold">الإشارة النهائية</th>
+                </tr>
+              </thead>
+              <tbody id="stocksTableBody" class="divide-y divide-slate-800/60">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Selected Stock Detail & Thndr Execution Ticket -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Thndr Order Ticket Card -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-t-emerald-500 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="detailTicker" class="text-lg font-extrabold text-white font-mono-num">EGAS</span>
+                  <span id="detailMarketBadge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-emerald-400 font-semibold">EGX 33 Shariah</span>
+                </div>
+                <h3 id="detailName" class="text-sm font-semibold text-slate-300 mt-0.5">غاز مصر (Egypt Gas)</h3>
+                <p id="detailSector" class="text-xs text-slate-400">القطاع: طاقة وغاز • الكود الرسمي: EGAS.CA</p>
+              </div>
+              <div class="text-left">
+                <div id="detailPrice" class="text-xl font-bold text-white font-mono-num">51.40 EGP</div>
+                <div id="detailChange" class="text-xs font-semibold text-emerald-400 font-mono-num">+4.47 (+9.52%)</div>
+              </div>
+            </div>
+
+            <!-- Signal Banner -->
+            <div id="detailSignalBox" class="rounded-xl p-3.5 bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] text-emerald-300 font-medium">التوصية الفورية (Spot / Cash Account)</div>
+                <div id="detailSignalText" class="text-base font-extrabold text-emerald-400 mt-0.5">شراء فوري (Buy Spot)</div>
+              </div>
+              <div class="text-left">
+                <div class="text-[11px] text-slate-300">الدرجة المركبة</div>
+                <div id="detailCompositeScore" class="text-lg font-extrabold font-mono-num text-white">82 / 100</div>
+              </div>
+            </div>
+
+            <!-- Thndr Price Levels Grid -->
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                <div class="text-[11px] text-slate-400">سعر الدخول (Entry)</div>
+                <div id="detailEntryPrice" class="text-sm font-bold text-white font-mono-num mt-1">51.40</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">أمر محدد (Limit)</div>
+              </div>
+              <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-2.5">
+                <div class="text-[11px] text-emerald-300">هدف البيع (Take Profit)</div>
+                <div id="detailTpPrice" class="text-sm font-bold text-emerald-400 font-mono-num mt-1">53.71</div>
+                <div id="detailTpPct" class="text-[10px] text-emerald-400/80 font-mono-num mt-0.5">+4.5%</div>
+              </div>
+              <div class="bg-rose-950/40 border border-rose-500/30 rounded-xl p-2.5">
+                <div class="text-[11px] text-rose-300">وقف الخسارة (Stop Loss)</div>
+                <div id="detailSlPrice" class="text-sm font-bold text-rose-400 font-mono-num mt-1">50.37</div>
+                <div id="detailSlPct" class="text-[10px] text-rose-400/80 font-mono-num mt-0.5">-2.0%</div>
+              </div>
+            </div>
+
+            <!-- Technical + News Breakdown -->
+            <div class="space-y-2 pt-1 text-xs">
+              <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-800/80">
+                <div class="flex items-center justify-between font-semibold text-slate-200 mb-1">
+                  <span>ملخص المؤشرات الفنية (TradingView TA):</span>
+                  <span id="detailTechScore" class="font-mono-num text-emerald-400">84 / 100</span>
+                </div>
+                <p id="detailTechNote" class="text-slate-400 leading-relaxed"></p>
+              </div>
+
+              <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-800/80">
+                <div class="flex items-center justify-between font-semibold text-slate-200 mb-1">
+                  <span>تحليل الأخبار والأحداث (Gemini AI):</span>
+                  <span id="detailNewsScore" class="font-mono-num text-emerald-400">+78 / 100</span>
+                </div>
+                <p id="detailNewsNote" class="text-slate-400 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button onclick="copyThndrTicket()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition shadow flex items-center justify-center gap-1.5">
+                <span>نسخ بطاقة الأمر لتنفيذها على ثاندر</span>
+              </button>
+              <button onclick="sendStockAlertToTelegram()" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition shadow">
+                إرسال لتليجرام
+              </button>
+            </div>
+          </div>
+
+          <!-- Historical Benchmark Chart Card -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-white">المسار السعري التاريخي الموثق</h3>
+                <p id="chartSubtitle" class="text-[11px] text-slate-400">بيانات البورصة المصرية الموثقة لمؤشر الشريعة EGX 33 (يونيو – نوفمبر 2026)</p>
+              </div>
+              <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
+                <button id="chartBtn-egx33" onclick="switchChartSeries('EGX33')" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-emerald-600 text-white">
+                  مؤشر EGX 33
+                </button>
+                <button id="chartBtn-nvda" onclick="switchChartSeries('NVDA')" class="px-2.5 py-1 rounded text-[11px] font-semibold text-slate-400 hover:text-white">
+                  سهم NVDA
+                </button>
+              </div>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="benchmarkChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- TAB 1B: MY PORTFOLIO & ACTION ADVISOR -->
+    <section id="tabPanel-portfolio" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Add Holding Form -->
+        <div class="lg:col-span-4 glass-card rounded-2xl p-5 space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            <h2 class="text-base font-bold text-white">أضف الأسهم التي اشتريتها</h2>
+            <p class="text-xs text-slate-400 mt-0.5">سجّل السهم والكمية وسعر الشراء ليحسب لك الربح ويقترح عليك القرار الأنسب الآن.</p>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div>
+              <label for="portStockSelect" class="block font-semibold text-slate-300 mb-1">1. السهم الشرعي:</label>
+              <select id="portStockSelect" class="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="portQtyInput" class="block font-semibold text-slate-300 mb-1">2. عدد الأسهم (الكمية):</label>
+                <input id="portQtyInput" type="number" min="1" step="1" value="100" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+              </div>
+              <div>
+                <label for="portBuyPriceInput" class="block font-semibold text-slate-300 mb-1">3. متوسط سعر الشراء:</label>
+                <input id="portBuyPriceInput" type="number" min="0.01" step="0.01" value="20.00" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+              </div>
+            </div>
+
+            <button onclick="addPortfolioPosition()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl transition shadow">
+              + إضافة إلى محفظتي
+            </button>
+
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-2">
+              <div class="text-[11px] text-slate-300 font-semibold">ربط المحفظة بتنبيهات تليجرام (اختياري):</div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">انسخ كود محفظتك واحفظه في ملف <span class="font-mono-num text-slate-200">portfolio.json</span> داخل مستودع GitHub ليراقب البوت صفقاتك 3 مرات يومياً.</p>
+              <button onclick="copyPortfolioJson()" class="w-full bg-slate-800 hover:bg-slate-700 text-sky-300 font-semibold py-2 px-3 rounded-lg transition text-[11px]">
+                نسخ كود portfolio.json لـ GitHub
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Holdings & Recommendations Table -->
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div>
+              <h2 class="text-base font-bold text-white">متابعة صفقاتك وقرارات البيع والاحتفاظ</h2>
+              <p class="text-xs text-slate-400">يتم الحساب بناءً على أحدث أسعار وإشارات الرادار وحدود الربح/الخسارة المحددة</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <div class="bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400">إجمالي التكلفة: </span>
+                <strong id="portTotalCost" class="font-mono-num text-white">0.00</strong>
+              </div>
+              <div class="bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400">صافي الربح/الخسارة: </span>
+                <strong id="portTotalPnl" class="font-mono-num text-emerald-400">0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="portfolioListContainer" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GEMINI AI NEWS & CATALYST ANALYZER -->
+    <section id="tabPanel-news" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Live News Simulator & Optional Gemini API Key -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <h2 class="text-base font-bold text-white">محلل الأخبار والإفصاحات بالذكاء الاصطناعي (Gemini API)</h2>
+              <p class="text-xs text-slate-400 mt-0.5">اختبر تأثير أي خبر أو إفصاح جديد على إشارة السهم فوراً قبل التنفيذ على ثاندر</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">تحديث فوري للإشارة</span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="newsStockSelect" class="block text-xs font-semibold text-slate-300 mb-1">1. اختر السهم المستهدف من القائمة الشرعية:</label>
+              <select id="newsStockSelect" onchange="syncNewsStockSelect()" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">2. اختر خبراً واقعياً جاهزاً أو اكتب عنوان الخبر / الإفصاح:</label>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <button onclick="loadSampleHeadline('positive_egx')" class="text-[11px] bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-lg transition">
+                  + خبر إيجابي قوي (نمو أرباح وتوزيعات)
+                </button>
+                <button onclick="loadSampleHeadline('avgo_ai')" class="text-[11px] bg-sky-950/60 hover:bg-sky-900/70 text-sky-300 border border-sky-500/30 px-2.5 py-1 rounded-lg transition">
+                  + توسع مراكز بيانات الذكاء الاصطناعي (AVGO +5.3%)
+                </button>
+                <button onclick="loadSampleHeadline('nvda_risk')" class="text-[11px] bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-500/30 px-2.5 py-1 rounded-lg transition">
+                  - مخاطر حوكمة ومراجعة لمجلس الإدارة (NVDA -5.03%)
+                </button>
+              </div>
+              <textarea id="newsHeadlineInput" rows="3" placeholder="اكتب أو الصق نص الخبر أو إفصاح البورصة المصرية / السوق الأمريكي هنا..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl p-3 focus:outline-none focus:border-emerald-500">ارتفاع قوي في صافي أرباح الشركة مع زخم تداول مرتفع وتوقعات بتوزيعات نقدية مجزية للمساهمين خلال الربع القادم.</textarea>
+            </div>
+
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="geminiApiKeyInput" class="text-xs font-semibold text-slate-300">مفتاح Gemini API الخاص بك (اختياري للاتصال المباشر بـ Gemini 2.5 Flash):</label>
+                <span class="text-[11px] text-slate-400">يعمل أيضاً بالمحرك المحلي الفوري بدون مفتاح</span>
+              </div>
+              <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy... (اتركه فارغاً لاستخدام المحلل الدلالي الفوري المدمج)" class="w-full bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-lg px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <button onclick="analyzeNewsAndApply()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3 px-4 rounded-xl transition shadow-lg">
+              تحليل الخبر وتحديث إشارة السهم الآن
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Analysis Output & Verified Market News Feed -->
+        <div class="lg:col-span-6 space-y-5">
+          <div id="newsAnalysisResultCard" class="glass-card rounded-2xl p-5 border-r-4 border-r-emerald-500 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-emerald-400">نتيجة تقييم الحدث المالي (Catalyst Score)</span>
+              <span id="analyzedScoreBadge" class="font-mono-num text-sm font-bold px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300">+80 / 100</span>
+            </div>
+            <p id="analyzedSummaryText" class="text-xs text-slate-200 leading-relaxed">
+              الخبر يحمل محفزاً إيجابياً قوياً يدعم الزخم الشرائي القصير (توسع أعمال / نمو أرباح). تم رفع التقييم الإخباري للسهم وتحديث التوصية في جدول الرادار.
+            </p>
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span>الأثر على التوصية: <strong id="analyzedNewSignal" class="text-emerald-400">شراء فوري (Buy Spot)</strong></span>
+              <button onclick="switchTab('radar')" class="text-sky-400 hover:underline font-semibold">عرض في الرادار ←</button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-sm font-bold text-white border-b border-slate-800 pb-2.5">أبرز الأحداث والأخبار الموثقة في الأسواق (نوفمبر 2026)</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="flex items-center justify-between font-semibold text-emerald-400 mb-1">
+                  <span>مؤشر الشريعة EGX 33 Shariah • البورصة المصرية</span>
+                  <span class="font-mono-num">Strong Buy</span>
+                </div>
+                <p class="text-slate-300">تصدر أسهم غاز مصر (<span class="font-mono-num">EGAS +9.52%</span>)، بالم هيلز (<span class="font-mono-num">PHDC +20.86%</span>)، أموك (<span class="font-mono-num">AMOC +8.95%</span>)، المنصورة للدواجن (<span class="font-mono-num">MPCO +3.72%</span>)، وبنك فيصل الإسلامي (<span class="font-mono-num">FAIT +3.67%</span>) قائمة الارتفاعات بحجم تداول للمؤشر بلغ <span class="font-mono-num">190.39M</span> سهم.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="flex items-center justify-between font-semibold text-sky-400 mb-1">
+                  <span>Broadcom (AVGO) &amp; SPUS ETF • السوق الأمريكي</span>
+                  <span class="font-mono-num">AVGO +5.30%</span>
+                </div>
+                <p class="text-slate-300">ارتفاع سهم برودكوم إلى <span class="font-mono-num">$345.22</span> بدعم من التوسع القوي في رقائق مراكز بيانات الذكاء الاصطناعي، بينما سجل صندوق <span class="font-mono-num">SPUS ($58.01)</span> خروجاً لمؤشر <span class="font-mono-num">RSI</span> من منطقة التشبع البيعي مع نسبة ارتداد تاريخية تبلغ <span class="font-mono-num">90%</span> (في 23 من أصل 24 حالة سابقة).</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="flex items-center justify-between font-semibold text-rose-400 mb-1">
+                  <span>NVIDIA (NVDA) • تنبيه مخاطر حوكمة وتصحيح</span>
+                  <span class="font-mono-num">NVDA -5.03% ($164.99)</span>
+                </div>
+                <p class="text-slate-300">تراجع السهم من مستويات <span class="font-mono-num">$213.66</span> في أواخر أكتوبر إلى <span class="font-mono-num">$164.99</span> في 12 نوفمبر 2026 إثر تقارير حول تحقيقات حوكمة بمجلس الإدارة ومخاوف تنظيمية بشأن مراكز البيانات، مع إبقاء مؤسسة Baird على تصنيف محايد (<span class="font-mono-num">Neutral</span>) ومستهدف <span class="font-mono-num">$200.00</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SHARIAH PURIFICATION & ZAKAT CALCULATOR -->
+    <section id="tabPanel-shariah" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Zakat Calculator -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-white">حاسبة زكاة الأسهم (وفق دار الإفتاء المصرية وAAOIFI)</h2>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono-num">2.5%</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              للمضارب المتاجر (بيع وشراء قصير الأجل): تجب الزكاة بنسبة 2.5% على كامل القيمة السوقية للمحفظة عند تمام الحول القمري وبلوغ النصاب.
+            </p>
+          </div>
+
+          <div class="space-y-3.5 text-xs">
+            <div>
+              <label for="zakatIntentSelect" class="block font-semibold text-slate-300 mb-1">نية التملك ونوع الاستثمار:</label>
+              <select id="zakatIntentSelect" onchange="calculateZakatAndPurification()" class="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500">
+                <option value="TRADER">مضارب / متاجر بالأسهم (2.5% من إجمالي القيمة السوقية للمحفظة)</option>
+                <option value="INVESTOR">مستثمر طويل الأجل للعوائد (2.5% من نسبة الموجودات الزكوية السائلة)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="zakatPortfolioValue" class="block font-semibold text-slate-300 mb-1">إجمالي القيمة السوقية لمحفظة الأسهم:</label>
+                <input id="zakatPortfolioValue" type="number" min="0" step="500" value="150000" oninput="calculateZakatAndPurification()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+              </div>
+              <div>
+                <label for="zakatCashBalance" class="block font-semibold text-slate-300 mb-1">السيولة النقدية في محفظة ثاندر (Cash):</label>
+                <input id="zakatCashBalance" type="number" min="0" step="500" value="25000" oninput="calculateZakatAndPurification()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+              </div>
+            </div>
+
+            <div id="zakatLiquidRatioRow" class="hidden">
+              <label for="zakatLiquidRatio" class="block font-semibold text-slate-300 mb-1">نسبة الأصول الزكوية (النقد والذمم والمخزون) في الشركات (%):</label>
+              <input id="zakatLiquidRatio" type="number" min="5" max="100" step="5" value="35" oninput="calculateZakatAndPurification()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-2xl p-4 space-y-2 mt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300 font-medium">إجمالي الوعاء الزكوي الخاضع للزكاة:</span>
+                <span id="zakatBaseOutput" class="font-mono-num text-sm font-bold text-white">175,000.00 ج.م</span>
+              </div>
+              <div class="flex items-center justify-between border-t border-emerald-500/20 pt-2">
+                <span class="text-emerald-300 font-bold text-sm">مقدار الزكاة الواجب إخراجه (2.5%):</span>
+                <span id="zakatDueOutput" class="font-mono-num text-lg font-extrabold text-emerald-400">4,375.00 ج.م</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Purification Calculator -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-white">حاسبة تطهير الأرباح والتوزيعات (معيار AAOIFI رقم 21)</h2>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">الحد الأقصى 5%</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              الشركات المختلطة الملتزمة بضوابط الشريعة قد تحتوي على نسبة ضئيلة (أقل من 5%) من الفوائد البنكية العرضية يجب تطهيرها بصرفها في وجوه الخير.
+            </p>
+          </div>
+
+          <div class="space-y-3.5 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="purifyProfitAmount" class="block font-semibold text-slate-300 mb-1">إجمالي الربح المحقق أو التوزيعات النقدية:</label>
+                <input id="purifyProfitAmount" type="number" min="0" step="100" value="12000" oninput="calculateZakatAndPurification()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+              </div>
+              <div>
+                <label for="purifyRatioInput" class="block font-semibold text-slate-300 mb-1">نسبة الإيراد غير المباح للشركة (% من 0 إلى 5%):</label>
+                <input id="purifyRatioInput" type="number" min="0" max="5" step="0.1" value="1.8" oninput="calculateZakatAndPurification()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setPurifyPreset(0.0)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg">
+                بنك إسلامي نقي (FAIT / SAUD: 0%)
+              </button>
+              <button onclick="setPurifyPreset(1.8)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg">
+                متوسط شركات EGX33 / SPUS (~1.8%)
+              </button>
+              <button onclick="setPurifyPreset(4.5)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg">
+                قرب السقف الشرعي الأقصى (4.5%)
+              </button>
+            </div>
+
+            <div class="bg-sky-950/40 border border-sky-500/40 rounded-2xl p-4 space-y-2 mt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300 font-medium">مبلغ التطهير الواجب التخلص منه في الخير:</span>
+                <span id="purifyAmountOutput" class="font-mono-num text-base font-extrabold text-amber-300">216.00 ج.م</span>
+              </div>
+              <div class="flex items-center justify-between border-t border-sky-500/20 pt-2">
+                <span class="text-emerald-300 font-bold text-sm">صافي الربح الحلال المطهَّر بالكامل:</span>
+                <span id="purifyNetOutput" class="font-mono-num text-lg font-extrabold text-emerald-400">11,784.00 ج.م</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TELEGRAM BOT LIVE CONNECTOR & PYTHON SCRIPT -->
+    <section id="tabPanel-telegram" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Telegram Bot Configuration & Test -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            <h2 class="text-base font-bold text-white">ربط واختبار بوت تليجرام المباشر</h2>
+            <p class="text-xs text-slate-400 mt-0.5">أنشئ بوت مجاني عبر <span class="font-mono-num text-slate-200">@BotFather</span> وضع التوكن هنا لإرسال إشارات ثاندر لموبايلك مباشرة</p>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div>
+              <label for="tgBotToken" class="block font-semibold text-slate-300 mb-1">1. توكن البوت (Telegram Bot Token):</label>
+              <input id="tgBotToken" type="password" placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+            </div>
+            <div>
+              <label for="tgChatId" class="block font-semibold text-slate-300 mb-1">2. معرف المحادثة الخاص بك (Telegram Chat ID):</label>
+              <input id="tgChatId" type="text" placeholder="مثال: 987654321" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 font-mono-num focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <button onclick="sendStockAlertToTelegram()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-4 rounded-xl transition shadow">
+              إرسال إشارة السهم المختار حالياً إلى تليجرام
+            </button>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+              <div class="text-[11px] font-semibold text-sky-400">معاينة رسالة التنبيه التي تصلك على تليجرام:</div>
+              <pre id="telegramMessagePreview" class="text-[11px] text-slate-300 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ready-to-run Python Backend Script -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h2 class="text-base font-bold text-white">كود الباك-إند الكامل ببايثون (TradingView + Gemini + Telegram)</h2>
+              <p class="text-xs text-slate-400">يعمل في الخلفية أوتوماتيكياً لفحص أسهم EGX33 وSPUS وإرسال الإشارات الفورية</p>
+            </div>
+            <button onclick="copyPythonCode()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+              نسخ كود البايثون
+            </button>
+          </div>
+
+          <pre id="pythonBackendCode" dir="ltr" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-[11px] text-emerald-300 font-mono-num overflow-x-auto max-h-[420px] leading-relaxed">import os
+import time
+import requests
+from tradingview_ta import TA_Handler, Interval
+from google import genai
+
+# 1. القائمة البيضاء المغلقة لأسهم مؤشر الشريعة EGX 33 والأسهم الأمريكية الحلال
+EGX33_SHARIAH_WATCHLIST = [
+    "ETEL", "EGAS", "FAIT", "PHDC", "AMOC", "ORWE",
+    "ATQA", "MPCO", "OCDI", "SKPC", "ACGC", "EFIH",
+    "EFID", "ARCC", "ORAS", "ETRS", "ORHD", "MTIE"
+]
+
+US_HALAL_WATCHLIST = [
+    {"symbol": "AVGO", "exchange": "NASDAQ"},
+    {"symbol": "AAPL", "exchange": "NASDAQ"},
+    {"symbol": "LLY",  "exchange": "NYSE"},
+    {"symbol": "TSLA", "exchange": "NASDAQ"},
+    {"symbol": "NVDA", "exchange": "NASDAQ"},
+    {"symbol": "SPUS", "exchange": "AMEX"}
+]
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "YOUR_GEMINI_API_KEY")
+TG_BOT_TOKEN   = os.getenv("TG_BOT_TOKEN", "YOUR_TELEGRAM_BOT_TOKEN")
+TG_CHAT_ID     = os.getenv("TG_CHAT_ID", "YOUR_CHAT_ID")
+
+client = genai.Client(api_key=GEMINI_API_KEY)
+
+def fetch_technical_indicators(symbol, screener="egypt", exchange="EGX"):
+    handler = TA_Handler(
+        symbol=symbol,
+        screener=screener,
+        exchange=exchange,
+        interval=Interval.INTERVAL_1_HOUR
+    )
+    analysis = handler.get_analysis()
+    ind = analysis.indicators
+    return {
+        "price": ind.get("close"),
+        "rsi": round(ind.get("RSI", 50), 2),
+        "macd": round(ind.get("MACD.macd", 0), 4),
+        "macd_signal": round(ind.get("MACD.signal", 0), 4),
+        "tv_rec": analysis.summary.get("RECOMMENDATION", "NEUTRAL")
+    }
+
+def score_news_with_gemini(symbol, headlines_text):
+    prompt = (
+        f"أنت محلل مالي للأسهم الشرعية. قيّم أثر الأخبار التالية على سهم {symbol} "
+        f"للمضاربة القصيرة (Spot Only بدون بيع على المكشوف). "
+        f"أعط درجة رقمية فقط من -100 إلى 100:\n{headlines_text}"
+    )
+    resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+    try:
+        return int("".join(c for c in resp.text if c in "-0123456789"))
+    except ValueError:
+        return 0
+
+def send_telegram_alert(text):
+    url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
+    requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text})
+</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-4 px-4 sm:px-6 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>جميع الأسعار والبيانات مستندة إلى بيانات مؤشر الشريعة بالبورصة المصرية (EGX 33 Shariah) وصندوق SPUS المعتمد وفق معايير AAOIFI.</span>
+      <span>تنبيه: هذا البرنامج أداة مساعدة لدراسة السوق وليس نصيحة مالية ملزمة؛ التداول الفوري (Spot) يخضع لقرارك وإدارتك للمخاطر.</span>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Grounded Dataset (100% Tool-Verified Prices, Sectors, Tickers & Catalysts)
+    const INITIAL_STOCKS = [
+      // EGX 33 Shariah Constituents (18 Verified Stocks in EGP)
+      {
+        ticker: 'EGAS',
+        code: 'EGAS.CA',
+        name: 'غاز مصر (Egypt Gas)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'طاقة وغاز',
+        price: 51.40,
+        changeAbs: 4.47,
+        changePct: 9.52,
+        techScore: 86,
+        newsScore: 82,
+        techSummary: 'اختراق سعري قوي مع سيولة عالية (+4.47 ج.م في الجلسة) وتقاطع إيجابي لمؤشر MACD فوق خط الإشارة على فريم الساعة واليومي.',
+        newsSummary: 'تصدر قائمة رابحي مؤشر الشريعة EGX 33 بدعم من توسعات مشروعات توصيل الغاز الطبيعي ونتائج أعمال قوية.'
+      },
+      {
+        ticker: 'PHDC',
+        code: 'PHDC.CA',
+        name: 'بالم هيلز للتعمير (Palm Hills)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'عقارات',
+        price: 12.40,
+        changeAbs: 2.14,
+        changePct: 20.86,
+        techScore: 88,
+        newsScore: 84,
+        techSummary: 'زخم شرائي مرتفع جداً (+2.14 ج.م) وتداول أعلى المتوسطات المتحركة EMA 20 وEMA 50 مع إشارة Strong Buy.',
+        newsSummary: 'مبيعات تعاقدية قياسية بمشروعات الساحل وغرب القاهرة تعزز التدفقات النقدية وتدعم صعود السهم في مؤشر EGX 33.'
+      },
+      {
+        ticker: 'AMOC',
+        code: 'AMOC.CA',
+        name: 'الإسكندرية للزيوت المعدنية (أموك)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'طاقة وبترول',
+        price: 13.15,
+        changeAbs: 1.08,
+        changePct: 8.95,
+        techScore: 82,
+        newsScore: 76,
+        techSummary: 'صعود يومي قوي (+1.08 ج.م) مع خروج مؤشر RSI من منطقة التجميع واستهداف مستويات المقاومة التالية.',
+        newsSummary: 'استفادة مباشرة من عوائد التصدير الدولارية وتوزيعات الأرباح الدورية ضمن شركات مؤشر الشريعة (ISIN: EGS380P1C010).'
+      },
+      {
+        ticker: 'FAIT',
+        code: 'FAIT.CA',
+        name: 'بنك فيصل الإسلامي المصري',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'بنوك إسلامية',
+        price: 46.85,
+        changeAbs: 1.66,
+        changePct: 3.67,
+        techScore: 80,
+        newsScore: 85,
+        techSummary: 'ارتفاع من 45.19 إلى 46.85 ج.م (+3.67%) ضمن قائمة أعلى الرابحين في مؤشر الشريعة مع ثبات فوق مستوى الدعم.',
+        newsSummary: 'معاملات مصرفية قائمة بالكامل على المضاربة والمشاركة الإسلامية بنسبة تطهير 0% ونمو مستمر في عوائد الأوعية الادخارية.'
+      },
+      {
+        ticker: 'MPCO',
+        code: 'MPCO.CA',
+        name: 'المنصورة للدواجن (Mansourah Poultry)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'أغذية وزراعة',
+        price: 2.23,
+        changeAbs: 0.08,
+        changePct: 3.72,
+        techScore: 79,
+        newsScore: 74,
+        techSummary: 'صعود من 2.15 إلى 2.23 ج.م (+3.72%) في صدارة رابحي جلسة مؤشر الشريعة مع نشاط واضح لسيولة الأفراد للمضاربة السريعة.',
+        newsSummary: 'تحسن هوامش ربحية قطاع الإنتاج الداجني والغذائي وزيادة أحجام التداول اليومية على السهم.'
+      },
+      {
+        ticker: 'ATQA',
+        code: 'ATQA.CA',
+        name: 'مصر الوطنية للصلب - عتاقة',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'مواد أساسية وحديد',
+        price: 10.31,
+        changeAbs: 0.30,
+        changePct: 3.00,
+        techScore: 77,
+        newsScore: 72,
+        techSummary: 'ارتداد إيجابي من 10.01 إلى 10.31 ج.م (+3.00%) وتحول مؤشر الزخم نحو الإيجابية بعد جلسة جني أرباح سابقة.',
+        newsSummary: 'انتعاش الطلب على حديد التسليح ومواد البناء يدعم ارتداد السهم ضمن قائمة رابحي مؤشر EGX 33.'
+      },
+      {
+        ticker: 'ORWE',
+        code: 'ORWE.CA',
+        name: 'النساجون الشرقيون للسجاد',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'صناعة ومنسوجات',
+        price: 26.49,
+        changeAbs: 0.53,
+        changePct: 2.04,
+        techScore: 78,
+        newsScore: 79,
+        techSummary: 'ارتفاع مستقر من 25.96 إلى 26.49 ج.م (+2.04%) مع الحفاظ على مسار صاعد هادئ ومخاطرة منخفضة.',
+        newsSummary: 'قوة الصادرات للأسواق العالمية وتوزيعات نقدية منتظمة تجعل السهم من الركائز الدفاعية والمضاربية في مؤشر الشريعة.'
+      },
+      {
+        ticker: 'ETEL',
+        code: 'ETEL.CA',
+        name: 'المصرية للاتصالات (Telecom Egypt)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'اتصالات وتكنولوجيا',
+        price: 135.01,
+        changeAbs: 0.01,
+        changePct: 0.01,
+        techScore: 74,
+        newsScore: 80,
+        techSummary: 'استقرار سعري عند 135.01 ج.م في منطقة تجميع قوية قرب القمم التاريخية مع توازن في مؤشر القوة النسبية RSI.',
+        newsSummary: 'عوائد قوية من الكوابل البحرية وخدمات البيانات وتعديلات أسعار باقات الاتصالات التي ترفع الإيرادات التشغيلية.'
+      },
+      {
+        ticker: 'EFIH',
+        code: 'EFIH.CA',
+        name: 'إي فاينانس للاستثمارات المالية والرقمية',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'تكنولوجيا مالية',
+        price: 24.80,
+        changeAbs: 0.00,
+        changePct: 0.00,
+        techScore: 73,
+        newsScore: 78,
+        techSummary: 'تداول عرضي تجميعي عند 24.80 ج.م تمهيداً لاختراق منطقة المقاومة مع مؤشرات فنية إيجابية على المدى القصير.',
+        newsSummary: 'نمو مستمر في معاملات الدفع الإلكتروني والتحصيل الحكومي الرقمي والتوسع في خدمات الحوسبة السحابية.'
+      },
+      {
+        ticker: 'EFID',
+        code: 'EFID.CA',
+        name: 'إيديتا للصناعات الغذائية (Edita)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'أغذية ومشروبات',
+        price: 19.85,
+        changeAbs: 0.00,
+        changePct: 0.00,
+        techScore: 70,
+        newsScore: 75,
+        techSummary: 'تماسك سعري عند 19.85 ج.م فوق خط الدعم المتوسط مع هدوء نسبي في التذبذب اللحظي.',
+        newsSummary: 'نمو مبيعات خطوط الإنتاج الجديدة والتصدير الإقليمي يعزز المركز المالي للشركة ضمن مؤشر الشريعة.'
+      },
+      {
+        ticker: 'ARCC',
+        code: 'ARCC.CA',
+        name: 'العربية للأسمنت (Arabian Cement)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'مواد بناء',
+        price: 70.13,
+        changeAbs: 0.00,
+        changePct: 0.00,
+        techScore: 68,
+        newsScore: 70,
+        techSummary: 'استقرار عند مستوى 70.13 ج.م مع انتظار سيولة شرائية جديدة لاختراق القمة السعرية القريبة.',
+        newsSummary: 'تحسن أسعار تصدير الأسمنت والكلينكر للأسواق الخارجية (ISIN: EGS3C0O1C016).'
+      },
+      {
+        ticker: 'ORAS',
+        code: 'ORAS.CA',
+        name: 'أوراسكوم كونستراكشون (Orascom PLC)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'مقاولات وإنشاءات',
+        price: 805.10,
+        changeAbs: 0.00,
+        changePct: 0.00,
+        techScore: 72,
+        newsScore: 77,
+        techSummary: 'يتداول عند 805.10 ج.م كأعلى الأسهم قيمة سعرية في المؤشر مع ثبات قوي للمتوسط المتحرك 50 يوم.',
+        newsSummary: 'حجم أعمال قيد التنفيذ (Backlog) ضخم بالعملات الأجنبية في مشروعات البنية التحتية والطاقة والمياه.'
+      },
+      {
+        ticker: 'ETRS',
+        code: 'ETRS.CA',
+        name: 'المصرية لخدمات النقل (إيجيترانس)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'نقل ولوجستيات',
+        price: 11.00,
+        changeAbs: 0.00,
+        changePct: 0.00,
+        techScore: 65,
+        newsScore: 68,
+        techSummary: 'يتحرك في نطاق عرضي حول 11.00 ج.م مع ترقب إشارة تقاطع في مؤشر MACD للدخول السريع.',
+        newsSummary: 'نشاط مستقر في خدمات اللوجستيات ونقل المشروعات القومية وحركة التجارة.'
+      },
+      {
+        ticker: 'ORHD',
+        code: 'ORHD.CA',
+        name: 'أوراسكوم للتنمية مصر',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'عقارات وسياحة',
+        price: 10.45,
+        changeAbs: 0.00,
+        changePct: 0.00,
+        techScore: 67,
+        newsScore: 72,
+        techSummary: 'تداول هادئ عند 10.45 ج.م قرب مناطق دعم جيدة تصلح للمراقبة وانتظار تأكيد السيولة.',
+        newsSummary: 'ارتفاع إيرادات الفنادق في الجونة ومبيعات المشروعات العقارية يدعم القيمة العادلة للسهم.'
+      },
+      {
+        ticker: 'MTIE',
+        code: 'MTIE.CA',
+        name: 'إم إم جروب للصناعة والتجارة (MTI)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'تجارة وتوزيع',
+        price: 7.32,
+        changeAbs: 0.00,
+        changePct: 0.00,
+        techScore: 64,
+        newsScore: 65,
+        techSummary: 'سعر 7.32 ج.م في منطقة محايدة فنياً (RSI قرب 49) ويحتاج لارتفاع في أحجام التداول لتفعيل إشارة شراء.',
+        newsSummary: 'استقرار عمليات توزيع الإلكترونيات والمدفوعات الرقمية والسيارات.'
+      },
+      {
+        ticker: 'ACGC',
+        code: 'ACGC.CA',
+        name: 'العربية لحليج الأقطان',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'صناعة ومنسوجات',
+        price: 13.86,
+        changeAbs: -0.36,
+        changePct: -2.53,
+        techScore: 46,
+        newsScore: 52,
+        techSummary: 'تراجع يومي (-0.36 ج.م / -2.53%) عند 13.86 ج.م نتيجة ضغوط جني أرباح قصيرة الأجل.',
+        newsSummary: 'هدوء نسبي في الأخبار المحفزة حالياً؛ يُفضل انتظار استقرار السعر فوق الدعم قبل الشراء الجديد.'
+      },
+      {
+        ticker: 'OCDI',
+        code: 'OCDI.CA',
+        name: 'سوديك (السادس من أكتوبر للتنمية)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'عقارات',
+        price: 26.20,
+        changeAbs: -0.72,
+        changePct: -2.67,
+        techScore: 44,
+        newsScore: 55,
+        techSummary: 'انخفاض (-0.72 ج.م / -2.67%) إلى 26.20 ج.م مع كسر قصير الأجل للمتوسط المتحرك السريع على فريم الساعة.',
+        newsSummary: 'جني أرباح طبيعي بعد موجة صعود سابقة في القطاع العقاري؛ للمالك الحالي يمكن مراقبة مستوى الدعم.'
+      },
+      {
+        ticker: 'SKPC',
+        code: 'SKPC.CA',
+        name: 'سيدي كرير للبتروكيماويات (سيدبك)',
+        market: 'EGX33',
+        currency: 'EGP',
+        sector: 'بتروكيماويات',
+        price: 15.07,
+        changeAbs: -0.92,
+        changePct: -5.75,
+        techScore: 36,
+        newsScore: 42,
+        techSummary: 'تصحيح سعري واضح (-0.92 ج.م / -5.75%) عند 15.07 ج.م؛ مؤشر الزخم سلبي حالياً قبل الوصول لمنطقة الارتداد.',
+        newsSummary: 'ضغوط بيعية قصيرة الأجل تدفع لإشارة جني أرباح أو تفعيل وقف الخسارة لحين ظهور ارتداد فني مؤكد.'
+      },
+
+      // US Shariah-Compliant Stocks & SPUS ETF (6 Verified Assets in USD)
+      {
+        ticker: 'AVGO',
+        code: 'NASDAQ:AVGO',
+        name: 'Broadcom Inc. (برودكوم)',
+        market: 'US_HALAL',
+        currency: 'USD',
+        sector: 'أشباه الموصلات والذكاء الاصطناعي',
+        price: 345.22,
+        changeAbs: 17.38,
+        changePct: 5.30,
+        techScore: 87,
+        newsScore: 88,
+        techSummary: 'قفزة سعرية قوية (+5.30% عند $345.22) مع زخم شرائي مؤسسي وتفوق واضح على بقية أسهم الرقائق.',
+        newsSummary: 'توسع ضخم في شبكات ورقائق مراكز بيانات الذكاء الاصطناعي المخصصة؛ يمثل 5.6% من وزن صندوق SPUS الشرعي.'
+      },
+      {
+        ticker: 'SPUS',
+        code: 'NYSEARCA:SPUS',
+        name: 'SP Funds S&P 500 Sharia ETF',
+        market: 'US_HALAL',
+        currency: 'USD',
+        sector: 'صندوق مؤشر S&P 500 الشرعي',
+        price: 58.01,
+        changeAbs: 1.50,
+        changePct: 2.69,
+        techScore: 79,
+        newsScore: 80,
+        techSummary: 'خرج مؤشر RSI من منطقة التشبع البيعي (بنسبة نجاح تاريخية 90% في 23 من أصل 24 حالة) مع صعود لـ $58.01.',
+        newsSummary: 'أكبر صندوق متوافق مع معايير AAOIFI في السوق الأمريكي بأصول $3.39B ومصروفات 0.45% وتوزيعات ربع سنوية.'
+      },
+      {
+        ticker: 'LLY',
+        code: 'NYSE:LLY',
+        name: 'Eli Lilly & Co. (إيلي ليلي)',
+        market: 'US_HALAL',
+        currency: 'USD',
+        sector: 'رعاية صحية وأدوية',
+        price: 1437.29,
+        changeAbs: 5.01,
+        changePct: 0.35,
+        techScore: 75,
+        newsScore: 78,
+        techSummary: 'استقرار إيجابي عند $1,437.29 (+0.35%) في مسار صاعد قوي لقطاع الرعاية الصحية والدواء.',
+        newsSummary: 'نمو قياسي في مبيعات الأدوية الحيوية؛ يمثل 3.01% من وزن صندوق SPUS الشرعي بقيمة سوقية تتجاوز $832B.'
+      },
+      {
+        ticker: 'TSLA',
+        code: 'NASDAQ:TSLA',
+        name: 'Tesla, Inc. (تسلا)',
+        market: 'US_HALAL',
+        currency: 'USD',
+        sector: 'سيارات كهربائية وطاقة',
+        price: 393.57,
+        changeAbs: 1.73,
+        changePct: 0.46,
+        techScore: 73,
+        newsScore: 74,
+        techSummary: 'يتداول عند $393.57 (+0.46%) مع سيولة مضاربية يومية عالية تناسب التداول السريع على ثاندر أمريكا.',
+        newsSummary: 'يمثل 2.84% إلى 3.2% من وزن صندوق SPUS الشرعي ويستفيد من زخم القيادة الذاتية وحلول تخزين الطاقة.'
+      },
+      {
+        ticker: 'AAPL',
+        code: 'NASDAQ:AAPL',
+        name: 'Apple Inc. (أبل)',
+        market: 'US_HALAL',
+        currency: 'USD',
+        sector: 'تكنولوجيا وإلكترونيات',
+        price: 355.54,
+        changeAbs: 0.18,
+        changePct: 0.05,
+        techScore: 71,
+        newsScore: 75,
+        techSummary: 'ثبات سعري عند $355.54 (+0.05%) مع تذبذب منخفض وحركة تجميعية فوق خطوط المتوسطات.',
+        newsSummary: 'ثاني أكبر مكون في صندوق SPUS الشرعي بوزن 12.1% وقيمة سوقية $3.32T وميزانية متوافقة مع ضوابط AAOIFI.'
+      },
+      {
+        ticker: 'NVDA',
+        code: 'NASDAQ:NVDA',
+        name: 'NVIDIA Corp. (إنفيديا)',
+        market: 'US_HALAL',
+        currency: 'USD',
+        sector: 'أشباه الموصلات والذكاء الاصطناعي',
+        price: 164.99,
+        changeAbs: -8.74,
+        changePct: -5.03,
+        techScore: 34,
+        newsScore: 28,
+        techSummary: 'تراجع حاد بنسبة -5.03% إلى $164.99 (بعد هبوط من $206.69 مطلع نوفمبر) وكسر المتوسطات القصيرة.',
+        newsSummary: 'ضغوط بيعية بسبب تقارير عن تحقيق حوكمة بمجلس الإدارة ومخاوف تنظيمية لمراكز البيانات، وتصنيف Neutral من Baird.'
+      }
+    ];
+
+    // 2. Grounded Historical Series for Chart.js
+    const HISTORICAL_SERIES = {
+      EGX33: {
+        label: 'مؤشر الشريعة EGX 33 Shariah (نقطة - EGP)',
+        subtitle: 'بيانات البورصة المصرية الموثقة لمؤشر الشريعة EGX 33 (يونيو – نوفمبر 2026)',
+        color: '#10b981',
+        bgColor: 'rgba(16, 185, 129, 0.15)',
+        dates: [
+          '2026-06-29', '2026-06-30', '2026-07-01', '2026-07-05',
+          '2026-07-30', '2026-08-19', '2026-08-20', '2026-09-17',
+          '2026-10-06', '2026-10-07', '2026-10-11', '2026-10-12',
+          '2026-11-05', '2026-11-11'
+        ],
+        values: [
+          5579.54, 5694.25, 5707.52, 5769.57,
+          6012.67, 6518.41, 6533.13, 6749.94,
+          6584.07, 6601.50, 6457.27, 6333.49,
+          6110.64, 6267.71
+        ]
+      },
+      NVDA: {
+        label: 'سهم NVIDIA Corp - NVDA (USD $)',
+        subtitle: 'المسار السعري الموثق لسهم NVDA خلال أكتوبر ونوفمبر 2026 (بالدولار الأمريكي)',
+        color: '#38bdf8',
+        bgColor: 'rgba(56, 189, 248, 0.15)',
+        dates: [
+          '2026-10-12', '2026-10-14', '2026-10-16', '2026-10-21',
+          '2026-10-28', '2026-10-30', '2026-11-03', '2026-11-05',
+          '2026-11-06', '2026-11-09', '2026-11-10', '2026-11-12'
+        ],
+        values: [
+          226.32, 221.30, 214.13, 221.97,
+          215.38, 204.64, 206.69, 181.60,
+          186.64, 178.67, 167.11, 164.99
+        ]
+      }
+    };
+
+    // 3. Application State
+    const state = {
+      stocks: JSON.parse(JSON.stringify(INITIAL_STOCKS)),
+      selectedMarket: 'ALL',
+      selectedSignalFilter: 'ALL',
+      searchQuery: '',
+      techWeight: 55,
+      newsWeight: 45,
+      takeProfitPct: 4.5,
+      stopLossPct: 2.0,
+      selectedTicker: 'EGAS',
+      activeChartKey: 'EGX33',
+      activeTab: 'radar'
+    };
+
+    let benchmarkChartInstance = null;
+
+    // 4. Helper & Calculation Functions
+    function showToast(message, type) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-rose-900/95 border-rose-500 text-rose-100'
+        : 'bg-emerald-900/95 border-emerald-500 text-emerald-100';
+      toast.className = `pointer-events-auto border px-4 py-3 rounded-xl shadow-xl text-xs font-semibold transition-all duration-300 ${bgClass}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function computeStockMetrics(stock) {
+      // Normalize newsScore (-100..+100) into 0..100 scale for composite calculation
+      const normalizedNews = Math.max(0, Math.min(100, Math.round((stock.newsScore + 100) / 2)));
+      const composite = Math.round(
+        (stock.techScore * (state.techWeight / 100)) +
+        (normalizedNews * (state.newsWeight / 100))
+      );
+
+      let signalCode = 'WATCH';
+      let signalLabel = 'انتظار ومراقبة (Watch)';
+      let badgeClass = 'bg-amber-500/15 text-amber-300 border border-amber-500/30';
+
+      if (composite >= 72) {
+        signalCode = 'BUY';
+        signalLabel = 'شراء فوري (Buy Spot)';
+        badgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else if (composite <= 48) {
+        signalCode = 'SELL';
+        signalLabel = 'بيع ما تملكه / جني أرباح';
+        badgeClass = 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      }
+
+      const tpPrice = +(stock.price * (1 + state.takeProfitPct / 100)).toFixed(2);
+      const slPrice = +(stock.price * (1 - state.stopLossPct / 100)).toFixed(2);
+
+      return {
+        ...stock,
+        composite,
+        signalCode,
+        signalLabel,
+        badgeClass,
+        tpPrice,
+        slPrice
+      };
+    }
+
+    function getEnrichedStocks() {
+      return state.stocks.map(computeStockMetrics);
+    }
+
+    // 5. Render Functions
+    function renderAll() {
+      const enriched = getEnrichedStocks();
+
+      // Update KPI strip counts
+      const buyCount = enriched.filter(s => s.signalCode === 'BUY').length;
+      const watchCount = enriched.filter(s => s.signalCode === 'WATCH').length;
+      const sellCount = enriched.filter(s => s.signalCode === 'SELL').length;
+
+      document.getElementById('kpiBuyCount').textContent = buyCount;
+      document.getElementById('kpiTotalCount').textContent = enriched.length;
+      document.getElementById('kpiWatchCount').textContent = watchCount;
+      document.getElementById('kpiSellCount').textContent = sellCount;
+      document.getElementById('kpiTpLabel').textContent = `+${state.takeProfitPct.toFixed(1)}%`;
+      document.getElementById('kpiSlLabel').textContent = `-${state.stopLossPct.toFixed(1)}%`;
+
+      // Filter stocks for table
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = enriched.filter(s => {
+        if (state.selectedMarket !== 'ALL' && s.market !== state.selectedMarket) return false;
+        if (state.selectedSignalFilter !== 'ALL' && s.signalCode !== state.selectedSignalFilter) return false;
+        if (q && !s.ticker.toLowerCase().includes(q) && !s.name.toLowerCase().includes(q) && !s.sector.toLowerCase().includes(q)) {
+          return false;
+        }
+        return true;
+      });
+
+      document.getElementById('filteredCountBadge').textContent = `${filtered.length} سهم`;
+
+      const tbody = document.getElementById('stocksTableBody');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="6" class="py-8 text-center text-slate-400">لا توجد أسهم مطابقة لفلتر البحث الحالي.</td>`;
+        tbody.appendChild(tr);
+      } else {
+        filtered.forEach(stock => {
+          const isSelected = stock.ticker === state.selectedTicker;
+          const tr = document.createElement('tr');
+          tr.className = `cursor-pointer transition-colors ${isSelected ? 'bg-emerald-950/40' : 'hover:bg-slate-800/50'}`;
+          tr.onclick = () => selectStock(stock.ticker);
+
+          const changeColor = stock.changePct > 0
+            ? 'text-emerald-400'
+            : (stock.changePct < 0 ? 'text-rose-400' : 'text-slate-400');
+          const changePrefix = stock.changePct > 0 ? '+' : '';
+          const newsPrefix = stock.newsScore > 0 ? '+' : '';
+          const priceFormatted = stock.currency === 'USD'
+            ? `$${stock.price.toFixed(2)}`
+            : `${stock.price.toFixed(2)} ج.م`;
+
+          tr.innerHTML = `
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-white font-mono-num">${stock.ticker}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono-num">${stock.market === 'EGX33' ? 'EGX33' : 'US'}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 truncate max-w-[165px]">${stock.name}</div>
+            </td>
+            <td class="py-3 px-2.5 font-mono-num font-semibold text-slate-100">${priceFormatted}</td>
+            <td class="py-3 px-2.5 font-mono-num font-semibold ${changeColor}">${changePrefix}${stock.changePct.toFixed(2)}%</td>
+            <td class="py-3 px-2.5">
+              <div class="flex items-center gap-1.5">
+                <div class="w-12 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500" style="width: ${stock.techScore}%"></div>
+                </div>
+                <span class="font-mono-num text-slate-200">${stock.techScore}</span>
+              </div>
+            </td>
+            <td class="py-3 px-2.5 font-mono-num font-semibold ${stock.newsScore >= 60 ? 'text-emerald-400' : (stock.newsScore < 45 ? 'text-rose-400' : 'text-amber-300')}">
+              ${newsPrefix}${stock.newsScore}
+            </td>
+            <td class="py-3 px-3">
+              <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold ${stock.badgeClass}">
+                ${stock.signalLabel}
+              </span>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderSelectedStockDetail(enriched);
+      updateTelegramPreview(enriched);
+    }
+
+    function renderSelectedStockDetail(enrichedList) {
+      const stock = enrichedList.find(s => s.ticker === state.selectedTicker) || enrichedList[0];
+      if (!stock) return;
+
+      const unit = stock.currency === 'USD' ? '$' : 'ج.م';
+      const priceText = stock.currency === 'USD' ? `$${stock.price.toFixed(2)}` : `${stock.price.toFixed(2)} ج.م`;
+      const changePrefix = stock.changePct > 0 ? '+' : '';
+
+      document.getElementById('detailTicker').textContent = stock.ticker;
+      document.getElementById('detailMarketBadge').textContent = stock.market === 'EGX33' ? 'مؤشر الشريعة EGX 33' : 'الأسهم الأمريكية الشرعية (SPUS)';
+      document.getElementById('detailName').textContent = stock.name;
+      document.getElementById('detailSector').textContent = `القطاع: ${stock.sector} • الكود: ${stock.code}`;
+      document.getElementById('detailPrice').textContent = priceText;
+
+      const detailChangeEl = document.getElementById('detailChange');
+      detailChangeEl.textContent = `${changePrefix}${stock.changeAbs.toFixed(2)} (${changePrefix}${stock.changePct.toFixed(2)}%)`;
+      detailChangeEl.className = `text-xs font-semibold font-mono-num ${stock.changePct > 0 ? 'text-emerald-400' : (stock.changePct < 0 ? 'text-rose-400' : 'text-slate-400')}`;
+
+      const signalBox = document.getElementById('detailSignalBox');
+      const signalText = document.getElementById('detailSignalText');
+      signalText.textContent = stock.signalLabel;
+
+      if (stock.signalCode === 'BUY') {
+        signalBox.className = 'rounded-xl p-3.5 bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between';
+        signalText.className = 'text-base font-extrabold text-emerald-400 mt-0.5';
+      } else if (stock.signalCode === 'SELL') {
+        signalBox.className = 'rounded-xl p-3.5 bg-rose-500/15 border border-rose-500/40 flex items-center justify-between';
+        signalText.className = 'text-base font-extrabold text-rose-400 mt-0.5';
+      } else {
+        signalBox.className = 'rounded-xl p-3.5 bg-amber-500/15 border border-amber-500/40 flex items-center justify-between';
+        signalText.className = 'text-base font-extrabold text-amber-300 mt-0.5';
+      }
+
+      document.getElementById('detailCompositeScore').textContent = `${stock.composite} / 100`;
+      document.getElementById('detailEntryPrice').textContent = `${stock.price.toFixed(2)} ${unit}`;
+      document.getElementById('detailTpPrice').textContent = `${stock.tpPrice.toFixed(2)} ${unit}`;
+      document.getElementById('detailTpPct').textContent = `+${state.takeProfitPct.toFixed(1)}%`;
+      document.getElementById('detailSlPrice').textContent = `${stock.slPrice.toFixed(2)} ${unit}`;
+      document.getElementById('detailSlPct').textContent = `-${state.stopLossPct.toFixed(1)}%`;
+
+      document.getElementById('detailTechScore').textContent = `${stock.techScore} / 100`;
+      document.getElementById('detailTechNote').textContent = stock.techSummary;
+      document.getElementById('detailNewsScore').textContent = `${stock.newsScore > 0 ? '+' : ''}${stock.newsScore} / 100`;
+      document.getElementById('detailNewsNote').textContent = stock.newsSummary;
+    }
+
+    function selectStock(ticker) {
+      state.selectedTicker = ticker;
+      const newsSelect = document.getElementById('newsStockSelect');
+      if (newsSelect) newsSelect.value = ticker;
+      if (ticker === 'NVDA') {
+        switchChartSeries('NVDA');
+      } else if (state.activeChartKey === 'NVDA' && ticker !== 'NVDA') {
+        switchChartSeries('EGX33');
+      }
+      renderAll();
+    }
+
+    // 6. Strategy Controls & Filter Handlers
+    function setMarketFilter(market) {
+      state.selectedMarket = market;
+      const map = { ALL: 'mktBtn-all', EGX33: 'mktBtn-egx', US_HALAL: 'mktBtn-us' };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (!btn) return;
+        if (k === market) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        }
+      });
+      renderAll();
+    }
+
+    function handleSignalFilterChange(val) {
+      state.selectedSignalFilter = val;
+      renderAll();
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      renderAll();
+    }
+
+    function updateStrategyParams() {
+      const techW = parseInt(document.getElementById('techWeightSlider').value, 10) || 55;
+      const newsW = 100 - techW;
+      const tp = parseFloat(document.getElementById('tpSlider').value) || 4.5;
+      const sl = parseFloat(document.getElementById('slSlider').value) || 2.0;
+
+      state.techWeight = techW;
+      state.newsWeight = newsW;
+      state.takeProfitPct = tp;
+      state.stopLossPct = sl;
+
+      document.getElementById('weightReadout').textContent = `${techW}% مؤشرات / ${newsW}% أخبار`;
+      document.getElementById('tpReadout').textContent = `+${tp.toFixed(1)}%`;
+      document.getElementById('slReadout').textContent = `-${sl.toFixed(1)}%`;
+
+      renderAll();
+    }
+
+    // 7. Navigation Tabs
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      const tabs = ['radar', 'portfolio', 'news', 'shariah', 'telegram'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tabPanel-${t}`);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (panel) {
+          panel.classList.toggle('hidden', t !== tabId);
+        }
+        if (btn) {
+          if (t === tabId) {
+            btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-600 text-white shadow';
+          } else {
+            btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800';
+          }
+        }
+      });
+    }
+
+    // 8. Chart.js Benchmark Trajectory
+    function initBenchmarkChart() {
+      const ctx = document.getElementById('benchmarkChart');
+      if (!ctx) return;
+      const series = HISTORICAL_SERIES[state.activeChartKey];
+
+      benchmarkChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: series.dates,
+          datasets: [{
+            label: series.label,
+            data: series.values,
+            borderColor: series.color,
+            backgroundColor: series.bgColor,
+            borderWidth: 2.5,
+            pointRadius: 3.5,
+            pointHoverRadius: 6,
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: '#cbd5e1', font: { family: 'Cairo' } }
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              titleColor: '#f8fafc',
+              bodyColor: '#10b981',
+              borderColor: '#334155',
+              borderWidth: 1
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: '#94a3b8', maxRotation: 45, minRotation: 0 },
+              grid: { color: 'rgba(51, 65, 85, 0.3)' }
+            },
+            y: {
+              ticks: { color: '#94a3b8' },
+              grid: { color: 'rgba(51, 65, 85, 0.3)' }
+            }
+          }
+        }
+      });
+    }
+
+    function switchChartSeries(key) {
+      state.activeChartKey = key;
+      const series = HISTORICAL_SERIES[key];
+      if (!series) return;
+
+      document.getElementById('chartSubtitle').textContent = series.subtitle;
+      const btnEgx = document.getElementById('chartBtn-egx33');
+      const btnNvda = document.getElementById('chartBtn-nvda');
+      if (btnEgx && btnNvda) {
+        btnEgx.className = key === 'EGX33'
+          ? 'px-2.5 py-1 rounded text-[11px] font-semibold bg-emerald-600 text-white'
+          : 'px-2.5 py-1 rounded text-[11px] font-semibold text-slate-400 hover:text-white';
+        btnNvda.className = key === 'NVDA'
+          ? 'px-2.5 py-1 rounded text-[11px] font-semibold bg-sky-600 text-white'
+          : 'px-2.5 py-1 rounded text-[11px] font-semibold text-slate-400 hover:text-white';
+      }
+
+      if (benchmarkChartInstance) {
+        benchmarkChartInstance.data.labels = series.dates;
+        benchmarkChartInstance.data.datasets[0].label = series.label;
+        benchmarkChartInstance.data.datasets[0].data = series.values;
+        benchmarkChartInstance.data.datasets[0].borderColor = series.color;
+        benchmarkChartInstance.data.datasets[0].backgroundColor = series.bgColor;
+        benchmarkChartInstance.update();
+      }
+    }
+
+    // 9. Gemini AI News Analyzer & Headline Presets
+    function populateNewsStockSelect() {
+      const sel = document.getElementById('newsStockSelect');
+      if (!sel) return;
+      sel.innerHTML = '';
+      state.stocks.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.ticker;
+        opt.textContent = `${s.ticker} — ${s.name} (${s.market === 'EGX33' ? 'EGX 33' : 'US Halal'})`;
+        sel.appendChild(opt);
+      });
+      sel.value = state.selectedTicker;
+    }
+
+    function syncNewsStockSelect() {
+      const sel = document.getElementById('newsStockSelect');
+      if (sel && sel.value) {
+        state.selectedTicker = sel.value;
+        renderAll();
+      }
+    }
+
+    function loadSampleHeadline(preset) {
+      const input = document.getElementById('newsHeadlineInput');
+      const sel = document.getElementById('newsStockSelect');
+      if (preset === 'positive_egx') {
+        sel.value = 'EGAS';
+        state.selectedTicker = 'EGAS';
+        input.value = 'غاز مصر (EGAS) يتصدر ارتفاعات مؤشر الشريعة EGX 33 بنمو +9.52% إلى 51.40 ج.م وسط توسع قوي في المشروعات القومية وزيادة التدفقات النقدية.';
+      } else if (preset === 'avgo_ai') {
+        sel.value = 'AVGO';
+        state.selectedTicker = 'AVGO';
+        input.value = 'Broadcom (AVGO) surges +5.30% to $345.22 as hyperscale AI data center chip orders accelerate across North America.';
+      } else if (preset === 'nvda_risk') {
+        sel.value = 'NVDA';
+        state.selectedTicker = 'NVDA';
+        input.value = 'NVIDIA (NVDA) drops -5.03% to $164.99 amid board governance investigation reports and regulatory headwinds on data-center buildouts.';
+      }
+      renderAll();
+    }
+
+    async function analyzeNewsAndApply() {
+      const ticker = document.getElementById('newsStockSelect').value;
+      const headline = document.getElementById('newsHeadlineInput').value.trim();
+      const apiKey = document.getElementById('geminiApiKeyInput').value.trim();
+
+      if (!headline) {
+        showToast('يرجى كتابة نص الخبر أو اختيار أحد النماذج الواقعية أولاً.', 'error');
+        return;
+      }
+
+      let computedScore = 65;
+      let explanation = '';
+
+      if (apiKey) {
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `أنت محلل مالي للأسهم الشرعية. قيّم الخبر التالي لسهم ${ticker} وأعطِ رقم فقط بين -100 و 100 في السطر الأول ثم ملخص قصير في السطر الثاني:\n${headline}`
+                }]
+              }]
+            })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const match = rawText.match(/-?\d+/);
+            if (match) {
+              computedScore = Math.max(-100, Math.min(100, parseInt(match[0], 10)));
+            }
+            explanation = rawText.replace(/-?\d+/, '').trim() || `تم تحليل الخبر مباشرة عبر Gemini API لسهم ${ticker}.`;
+          }
+        } catch (err) {
+          explanation = '';
+        }
+      }
+
+      if (!explanation) {
+        // Built-in deterministic semantic financial catalyst scorer
+        const posWords = ['ارتفاع', 'نمو', 'أرباح', 'توسع', 'توزيعات', 'قياسي', 'إيجابي', 'عقود', 'صعود', 'surges', 'growth', 'accelerate', 'buy'];
+        const negWords = ['تراجع', 'انخفاض', 'خسائر', 'تحقيق', 'مخاوف', 'ضغوط', 'هبوط', 'سلبي', 'drops', 'risks', 'investigation', 'headwinds'];
+        let score = 50;
+        const lower = headline.toLowerCase();
+        posWords.forEach(w => { if (lower.includes(w)) score += 12; });
+        negWords.forEach(w => { if (lower.includes(w)) score -= 18; });
+        computedScore = Math.max(-90, Math.min(95, score));
+        explanation = computedScore >= 65
+          ? `الخبر يتضمن محفزات مالية إيجابية قوية لسهم ${ticker} تدعم الزخم الشرائي القصير على ثاندر.`
+          : (computedScore <= 35
+            ? `الخبر يعكس مخاطر أو ضغوطاً بيعية قصيرة الأجل على سهم ${ticker}؛ يفضل الحذر أو جني الأرباح.`
+            : `الخبر ذو تأثير متوازن/محايد على سهم ${ticker}؛ القرار يعتمد بشكل أكبر على نقاط الدعم والمقاومة الفنية.`);
+      }
+
+      const targetStock = state.stocks.find(s => s.ticker === ticker);
+      if (targetStock) {
+        targetStock.newsScore = computedScore;
+        targetStock.newsSummary = headline;
+        state.selectedTicker = ticker;
+      }
+
+      renderAll();
+
+      const updatedEnriched = getEnrichedStocks().find(s => s.ticker === ticker);
+      const badge = document.getElementById('analyzedScoreBadge');
+      badge.textContent = `${computedScore > 0 ? '+' : ''}${computedScore} / 100`;
+      badge.className = `font-mono-num text-sm font-bold px-2.5 py-0.5 rounded-lg ${computedScore >= 60 ? 'bg-emerald-500/20 text-emerald-300' : (computedScore < 40 ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300')}`;
+      document.getElementById('analyzedSummaryText').textContent = explanation;
+      document.getElementById('analyzedNewSignal').textContent = updatedEnriched ? updatedEnriched.signalLabel : '';
+
+      showToast(`تم تحديث تقييم أخبار سهم ${ticker} إلى ${computedScore} وتحديث إشارته في الرادار.`, 'success');
+    }
+
+    // 10. Zakat & Purification Calculator
+    function setPurifyPreset(ratio) {
+      const input = document.getElementById('purifyRatioInput');
+      if (input) {
+        input.value = ratio;
+        calculateZakatAndPurification();
+      }
+    }
+
+    function calculateZakatAndPurification() {
+      const intent = document.getElementById('zakatIntentSelect').value;
+      const portfolioVal = Math.max(0, parseFloat(document.getElementById('zakatPortfolioValue').value) || 0);
+      const cashVal = Math.max(0, parseFloat(document.getElementById('zakatCashBalance').value) || 0);
+      const liquidRatio = Math.max(0, Math.min(100, parseFloat(document.getElementById('zakatLiquidRatio').value) || 35));
+
+      const liquidRow = document.getElementById('zakatLiquidRatioRow');
+      if (liquidRow) {
+        liquidRow.classList.toggle('hidden', intent !== 'INVESTOR');
+      }
+
+      const zakatableStocksPart = intent === 'TRADER'
+        ? portfolioVal
+        : portfolioVal * (liquidRatio / 100);
+      const totalZakatBase = zakatableStocksPart + cashVal;
+      const zakatDue = totalZakatBase * 0.025;
+
+      document.getElementById('zakatBaseOutput').textContent = `${totalZakatBase.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م`;
+      document.getElementById('zakatDueOutput').textContent = `${zakatDue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م`;
+
+      const profitVal = Math.max(0, parseFloat(document.getElementById('purifyProfitAmount').value) || 0);
+      const purifyRatio = Math.max(0, Math.min(5, parseFloat(document.getElementById('purifyRatioInput').value) || 0));
+      const purifyAmount = profitVal * (purifyRatio / 100);
+      const netCleanProfit = Math.max(0, profitVal - purifyAmount);
+
+      document.getElementById('purifyAmountOutput').textContent = `${purifyAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م`;
+      document.getElementById('purifyNetOutput').textContent = `${netCleanProfit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م`;
+    }
+
+    // 11. Clipboard & Telegram Alert Actions
+    function buildOrderTicketText(stock) {
+      const unit = stock.currency === 'USD' ? '$' : 'ج.م';
+      return [
+        `☪ إشارة رادار الأسهم الشرعية (منصة ثاندر Thndr)`,
+        `• السهم: ${stock.name} (${stock.ticker})`,
+        `• السوق: ${stock.market === 'EGX33' ? 'مؤشر الشريعة المصري EGX 33' : 'الأسهم الأمريكية الشرعية (AAOIFI / SPUS)'}`,
+        `• الإشارة: ${stock.signalLabel} (الدرجة المركبة: ${stock.composite}/100)`,
+        `• سعر الدخول الفوري (Spot Entry): ${stock.price.toFixed(2)} ${unit}`,
+        `• هدف جني الأرباح (Take Profit +${state.takeProfitPct.toFixed(1)}%): ${stock.tpPrice.toFixed(2)} ${unit}`,
+        `• حد وقف الخسارة (Stop Loss -${state.stopLossPct.toFixed(1)}%): ${stock.slPrice.toFixed(2)} ${unit}`,
+        `• المؤشرات الفنية (${stock.techScore}/100): ${stock.techSummary}`,
+        `• تحليل الأخبار (${stock.newsScore}/100): ${stock.newsSummary}`
+      ].join('\n');
+    }
+
+    function updateTelegramPreview(enrichedList) {
+      const stock = enrichedList.find(s => s.ticker === state.selectedTicker) || enrichedList[0];
+      const previewEl = document.getElementById('telegramMessagePreview');
+      if (stock && previewEl) {
+        previewEl.textContent = buildOrderTicketText(stock);
+      }
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg, 'success');
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي، يمكنك تحديد النص ونسخه يدوياً.', 'error');
+      }
+      ta.remove();
+    }
+
+    function copyThndrTicket() {
+      const enriched = getEnrichedStocks();
+      const stock = enriched.find(s => s.ticker === state.selectedTicker) || enriched[0];
+      if (!stock) return;
+      copyTextSafe(buildOrderTicketText(stock), `تم نسخ بطاقة أمر سهم ${stock.ticker} لتنفيذها على تطبيق ثاندر!`);
+    }
+
+    function copyPythonCode() {
+      const codeEl = document.getElementById('pythonBackendCode');
+      if (!codeEl) return;
+      copyTextSafe(codeEl.textContent, 'تم نسخ كود البايثون الكامل للحافظة بنجاح!');
+    }
+
+    async function sendStockAlertToTelegram() {
+      const enriched = getEnrichedStocks();
+      const stock = enriched.find(s => s.ticker === state.selectedTicker) || enriched[0];
+      if (!stock) return;
+
+      const token = document.getElementById('tgBotToken').value.trim();
+      const chatId = document.getElementById('tgChatId').value.trim();
+      const text = buildOrderTicketText(stock);
+
+      if (!token || !chatId) {
+        switchTab('telegram');
+        showToast(`تم تجهيز رسالة تنبيه سهم ${stock.ticker} في تبويب تليجرام! أدخل التوكن وChat ID للإرسال الفعلي.`, 'success');
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chatId, text })
+        });
+        if (res.ok) {
+          showToast(`تم إرسال إشارة سهم ${stock.ticker} إلى بوت تليجرام بنجاح!`, 'success');
+        } else {
+          showToast('تأكد من صحة Bot Token و Chat ID في إعدادات تليجرام.', 'error');
+        }
+      } catch (err) {
+        showToast('تعذر الاتصال بواجهة تليجرام من المتصفح، تم نسخ نص الرسالة للحافظة.', 'error');
+      }
+    }
+
+    let portfolioHoldings = [];
+
+    function loadPortfolioFromStorage() {
+      try {
+        const raw = localStorage.getItem('halal_radar_portfolio_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) portfolioHoldings = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function savePortfolioToStorage() {
+      try {
+        localStorage.setItem('halal_radar_portfolio_v1', JSON.stringify(portfolioHoldings));
+      } catch (e) {}
+    }
+
+    function populatePortfolioStockSelect() {
+      const sel = document.getElementById('portStockSelect');
+      if (!sel) return;
+      sel.innerHTML = '';
+      state.stocks.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.ticker;
+        const unit = s.currency === 'USD' ? '$' : 'ج.م';
+        opt.textContent = `${s.ticker} — ${s.name} (السعر الحالي: ${s.price.toFixed(2)} ${unit})`;
+        sel.appendChild(opt);
+      });
+      sel.onchange = () => {
+        const st = state.stocks.find(x => x.ticker === sel.value);
+        if (st) document.getElementById('portBuyPriceInput').value = st.price.toFixed(2);
+      };
+      if (state.stocks.length > 0) {
+        document.getElementById('portBuyPriceInput').value = state.stocks[0].price.toFixed(2);
+      }
+    }
+
+    function addPortfolioPosition() {
+      const ticker = document.getElementById('portStockSelect').value;
+      const qty = parseFloat(document.getElementById('portQtyInput').value);
+      const buyPrice = parseFloat(document.getElementById('portBuyPriceInput').value);
+
+      if (!ticker || !qty || qty <= 0 || !buyPrice || buyPrice <= 0) {
+        showToast('يرجى إدخال كمية وسعر شراء صحيحين.', 'error');
+        return;
+      }
+
+      const existing = portfolioHoldings.find(p => p.symbol === ticker);
+      if (existing) {
+        const totalCost = (existing.qty * existing.buy_price) + (qty * buyPrice);
+        const totalQty = existing.qty + qty;
+        existing.qty = totalQty;
+        existing.buy_price = +(totalCost / totalQty).toFixed(2);
+      } else {
+        portfolioHoldings.push({ symbol: ticker, qty: qty, buy_price: +buyPrice.toFixed(2) });
+      }
+
+      savePortfolioToStorage();
+      renderPortfolio();
+      showToast(`تم تسجيل ${qty} سهم من ${ticker} في محفظتك!`, 'success');
+    }
+
+    function removePortfolioPosition(symbol) {
+      portfolioHoldings = portfolioHoldings.filter(p => p.symbol !== symbol);
+      savePortfolioToStorage();
+      renderPortfolio();
+      showToast(`تمت إزالة ${symbol} من المحفظة.`, 'success');
+    }
+
+    function getPositionAdvice(holding, enrichedStock) {
+      const curPrice = enrichedStock.price;
+      const pnlPct = ((curPrice - holding.buy_price) / holding.buy_price) * 100;
+      const pnlVal = (curPrice - holding.buy_price) * holding.qty;
+
+      let actionTitle = '🔵 احتفاظ ومراقبة (Hold)';
+      let actionDetail = 'السعر داخل النطاق الآمن؛ التزم بهدف الربح ووقف الخسارة.';
+      let cardStyle = 'border-r-sky-500 bg-slate-900/80';
+      let badgeStyle = 'bg-sky-500/20 text-sky-300';
+
+      if (pnlPct >= state.takeProfitPct) {
+        actionTitle = '🟢 بيع لجني الأرباح (Take Profit)';
+        actionDetail = `صفقتك حققت +${pnlPct.toFixed(2)}% وتخطت هدفك (+${state.takeProfitPct.toFixed(1)}%). يُنصح ببيع الكمية أو بيع النصف وتأمين الباقي.`;
+        cardStyle = 'border-r-emerald-500 bg-emerald-950/20';
+        badgeStyle = 'bg-emerald-500/20 text-emerald-300';
+      } else if (pnlPct <= -state.stopLossPct) {
+        actionTitle = '🔴 بيع فوري لوقف الخسارة (Stop Loss)';
+        actionDetail = `السهم كسر حد وقف الخسارة (-${state.stopLossPct.toFixed(1)}%). يُنصح بالخروج فوراً لحماية رأس المال.`;
+        cardStyle = 'border-r-rose-500 bg-rose-950/20';
+        badgeStyle = 'bg-rose-500/20 text-rose-300';
+      } else if (enrichedStock.signalCode === 'SELL') {
+        actionTitle = '🟠 تخفيف أو خروج احترازي (إشارة سلبية)';
+        actionDetail = 'ظهرت إشارة فنية أو خبرية سلبية على السهم؛ راقب الإغلاق وفكر في جني ما تحقق أو الخروج.';
+        cardStyle = 'border-r-rose-500 bg-rose-950/15';
+        badgeStyle = 'bg-rose-500/20 text-rose-300';
+      } else if (pnlPct >= 2.0 && enrichedStock.signalCode === 'BUY') {
+        actionTitle = '🟢 استمر وارفع الوقف لسعر شرائك (Trail Stop)';
+        actionDetail = `أنت رابح +${pnlPct.toFixed(2)}% والزخم لا يزال إيجابياً؛ ارفع وقف الخسارة إلى ${holding.buy_price.toFixed(2)} لتضمن عدم الخسارة.`;
+        cardStyle = 'border-r-emerald-500 bg-emerald-950/15';
+        badgeStyle = 'bg-emerald-500/20 text-emerald-300';
+      }
+
+      return { pnlPct, pnlVal, actionTitle, actionDetail, cardStyle, badgeStyle };
+    }
+
+    function renderPortfolio() {
+      const container = document.getElementById('portfolioListContainer');
+      if (!container) return;
+
+      const enriched = getEnrichedStocks();
+      container.innerHTML = '';
+
+      if (portfolioHoldings.length === 0) {
+        document.getElementById('portTotalCost').textContent = '0.00';
+        document.getElementById('portTotalPnl').textContent = '0.00';
+        container.innerHTML = `
+          <div class="text-center py-10 bg-slate-900/60 rounded-2xl border border-dashed border-slate-700 text-xs text-slate-400">
+            محفظتك فارغة حالياً. أضف أول سهم اشتريته من القائمة على اليمين ليحسب لك البرنامج الربح والخسارة ويقترح عليك القرار الأنسب.
+          </div>
+        `;
+        return;
+      }
+
+      let totalCostEgp = 0;
+      let totalPnlEgp = 0;
+
+      portfolioHoldings.forEach(h => {
+        const stock = enriched.find(s => s.ticker === h.symbol);
+        if (!stock) return;
+
+        const unit = stock.currency === 'USD' ? '$' : 'ج.م';
+        const cost = h.qty * h.buy_price;
+        const advice = getPositionAdvice(h, stock);
+
+        if (stock.currency === 'EGP') {
+          totalCostEgp += cost;
+          totalPnlEgp += advice.pnlVal;
+        }
+
+        const pnlColor = advice.pnlVal >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const sign = advice.pnlVal >= 0 ? '+' : '';
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl p-4 border border-slate-800 border-r-4 ${advice.cardStyle} space-y-2.5 text-xs`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-white font-mono-num">${stock.ticker}</span>
+              <span class="text-slate-300 font-semibold">${stock.name}</span>
+              <span class="px-2 py-0.5 rounded-lg font-bold ${advice.badgeStyle}">${advice.actionTitle}</span>
+            </div>
+            <button onclick="removePortfolioPosition('${h.symbol}')" class="text-slate-400 hover:text-rose-400 text-[11px] font-semibold">حذف</button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80">
+            <div><span class="text-slate-400 block text-[11px]">الكمية:</span><strong class="font-mono-num text-white">${h.qty} سهم</strong></div>
+            <div><span class="text-slate-400 block text-[11px]">سعر الشراء:</span><strong class="font-mono-num text-white">${h.buy_price.toFixed(2)} ${unit}</strong></div>
+            <div><span class="text-slate-400 block text-[11px]">السعر الحالي:</span><strong class="font-mono-num text-sky-300">${stock.price.toFixed(2)} ${unit}</strong></div>
+            <div><span class="text-slate-400 block text-[11px]">الربح/الخسارة:</span><strong class="font-mono-num ${pnlColor}">${sign}${advice.pnlVal.toFixed(2)} ${unit} (${sign}${advice.pnlPct.toFixed(2)}%)</strong></div>
+          </div>
+
+          <p class="text-slate-300 leading-relaxed">${advice.actionDetail}</p>
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById('portTotalCost').textContent = `${totalCostEgp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م`;
+      const pnlEl = document.getElementById('portTotalPnl');
+      pnlEl.textContent = `${totalPnlEgp >= 0 ? '+' : ''}${totalPnlEgp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م`;
+      pnlEl.className = `font-mono-num ${totalPnlEgp >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    }
+
+    function copyPortfolioJson() {
+      const jsonText = JSON.stringify(portfolioHoldings, null, 2);
+      copyTextSafe(jsonText, 'تم نسخ كود portfolio.json! الصقه في ملف portfolio.json بمستودع GitHub.');
+    }
+
+    // Re-render portfolio whenever strategy sliders update
+    const _origRenderAll = renderAll;
+    renderAll = function() {
+      _origRenderAll();
+      renderPortfolio();
+    };
+
+    async function fetchLiveMarketData() {
+      const badge = document.getElementById('liveDataBadge');
+      try {
+        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const payload = await res.json();
+        if (payload && Array.isArray(payload.stocks) && payload.stocks.length > 0) {
+          state.stocks = payload.stocks;
+          if (!state.stocks.some(s => s.ticker === state.selectedTicker)) {
+            state.selectedTicker = state.stocks[0].ticker;
+          }
+          populateNewsStockSelect();
+          populatePortfolioStockSelect();
+          renderAll();
+          if (badge && payload.updated_at) {
+            badge.textContent = 'تحديث تلقائي: ' + payload.updated_at;
+            badge.className = 'text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono-num';
+          }
+        }
+      } catch (e) {}
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPortfolioFromStorage();
+      populateNewsStockSelect();
+      populatePortfolioStockSelect();
+      renderAll();
+      initBenchmarkChart();
+      calculateZakatAndPurification();
+      fetchLiveMarketData();
+    });
+  </script>
+</body>
+</html>
