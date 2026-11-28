@@ -3,9 +3,15 @@ name: Halal Stock Scanner
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/30 10-14 * * 0-4'
+    # البورصة المصرية (الأحد-الخميس): 10:15 ص، 12:15 م، 2:00 م بتوقيت القاهرة
+    - cron: '15 10,12 * * 0-4'
       timezone: 'Africa/Cairo'
-    - cron: '*/30 16-23 * * 1-5'
+    - cron: '0 14 * * 0-4'
+      timezone: 'Africa/Cairo'
+    # السوق الأمريكي (الإثنين-الجمعة): 5:00 م، 8:00 م، 10:30 م بتوقيت القاهرة
+    - cron: '0 17,20 * * 1-5'
+      timezone: 'Africa/Cairo'
+    - cron: '30 22 * * 1-5'
       timezone: 'Africa/Cairo'
 
 jobs:
@@ -13,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
           cache: 'pip'
