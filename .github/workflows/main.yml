@@ -14,6 +14,9 @@ on:
     - cron: '30 22 * * 1-5'
       timezone: 'Africa/Cairo'
 
+permissions:
+  contents: write
+
 jobs:
   scan_and_alert:
     runs-on: ubuntu-latest
@@ -37,4 +40,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          MY_PORTFOLIO: ${{ secrets.MY_PORTFOLIO }}
         run: python scanner.py
+
+      - name: Commit and push updated data.json for GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --staged --quiet || (git commit -m "Update live market data.json" && git push)
