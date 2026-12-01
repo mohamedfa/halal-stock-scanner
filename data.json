@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 23:29 Cairo",
+  "updated_at": "2026-12-01 03:08 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -12,9 +12,9 @@
       "changeAbs": 0.49,
       "changePct": 0.99,
       "techScore": 95,
-      "newsScore": 70,
+      "newsScore": 62,
       "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 57.6 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "نمو الأرباح بنسبة 7.5% يعزز النظرة الإيجابية للسهم ويدعم زخم الصعود."
+      "newsSummary": "بيانات الشركة - آراب فاينانس"
     },
     {
       "ticker": "PHDC",
@@ -27,9 +27,9 @@
       "changeAbs": -0.08,
       "changePct": -0.71,
       "techScore": 46,
-      "newsScore": 75,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.4 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "عملية شراء أسهم الخزينة تعكس ثقة الإدارة وتدعم السعر، والبورصة تسجل قمة قياسية مما يخلق بيئة إيجابية."
+      "newsSummary": "بالم هيلز للتعمير تشتري 500 ألف سهم خزينة - Mubasher"
     },
     {
       "ticker": "AMOC",
@@ -42,9 +42,9 @@
       "changeAbs": 0.1,
       "changePct": 0.84,
       "techScore": 63,
-      "newsScore": 65,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 44.2 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "الإعلان عن توزيع كوبون نقدي يمثل محفزاً إيجابياً لجذب المستثمرين على المدى القصير."
+      "newsSummary": "مباشر | البورصة تعلن نهاية حق وموعد توزيع كوبون \"أموك\" - Mubasher"
     },
     {
       "ticker": "FAIT",
@@ -57,9 +57,9 @@
       "changeAbs": 0.23,
       "changePct": 0.47,
       "techScore": 95,
-      "newsScore": 10,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 66.7 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "السهم يختبر حاجزاً نفسياً مهماً، مما قد يشير إلى احتمالية تحرك قوي في أي من الاتجاهين، ويستدعي المراقبة."
+      "newsSummary": "مباشر — الأخبار المالية والأسواق والرؤى الاستثمارية - Mubasher"
     },
     {
       "ticker": "MPCO",
@@ -72,9 +72,9 @@
       "changeAbs": 0.0,
       "changePct": 0.0,
       "techScore": 62,
-      "newsScore": 60,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 52.1 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "موافقة الرقابة المالية على زيادة رأس المال بالاكتتاب مؤشر إيجابي لتعزيز المركز المالي ودعم خطط التوسع."
+      "newsSummary": "مباشر | المنصورة للدواجن تعلن دراسة الجدوى الخاصة بزيادة رأسمال الشركة - Mubasher"
     },
     {
       "ticker": "ATQA",
@@ -87,9 +87,9 @@
       "changeAbs": -0.02,
       "changePct": -0.21,
       "techScore": 46,
-      "newsScore": 85,
+      "newsScore": 62,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.6 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "السهم من بين الأكثر ارتفاعاً مدفوعاً بتنفيذ عرض \"حديد عز\"، مما يشير إلى زخم إيجابي قوي."
+      "newsSummary": "بيانات الشركة - آراب فاينانس"
     },
     {
       "ticker": "ORWE",
@@ -102,9 +102,9 @@
       "changeAbs": 0.19,
       "changePct": 0.78,
       "techScore": 84,
-      "newsScore": 65,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 53.2 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "قرار الجمعية العمومية بتوزيع كوبون نقدي يعزز جاذبية السهم للمستثمرين على المدى القصير."
+      "newsSummary": "عمومية النساجون الشرقيون تقرر توزيع كوبون نقدي على المساهمين - Mubasher"
     },
     {
       "ticker": "ETEL",
@@ -117,9 +117,9 @@
       "changeAbs": 0.59,
       "changePct": 0.44,
       "techScore": 40,
-      "newsScore": 95,
+      "newsScore": 62,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 36.0 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "أرباح قياسية بنمو 88% وتجاوز رأسمال الشركة لأول مرة في تاريخها يجعل السهم نجم البورصة ويدفع بزخمه بقوة."
+      "newsSummary": "مباشر | أرباح المصرية للاتصالات تقفز 88% وتتجاوز 24 مليار جنيه في 9 أشهر - Mubasher"
     },
     {
       "ticker": "EFIH",
@@ -132,9 +132,9 @@
       "changeAbs": -0.2,
       "changePct": -0.8,
       "techScore": 41,
-      "newsScore": 80,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 48.2 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "الإعلان عن القيمة العادلة تمهيداً لصفقة استحواذ بالإضافة إلى توزيع كوبون نقدي يمنح السهم زخماً إيجابياً قوياً."
+      "newsSummary": "\"إي فاينانس\" تعلن القيمة العادلة لسهم الشركة تمهيداً لصفقة الاستحواذ - Mubasher"
     },
     {
       "ticker": "EFID",
@@ -147,9 +147,9 @@
       "changeAbs": 0.33,
       "changePct": 1.56,
       "techScore": 95,
-      "newsScore": 70,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 61.8 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "تحديد موعد توزيع الأسهم المجانية يمثل محفزاً إيجابياً ويدعم جاذبية السهم."
+      "newsSummary": "بيانات الشركة - آراب فاينانس"
     },
     {
       "ticker": "ARCC",
@@ -162,9 +162,9 @@
       "changeAbs": -0.35,
       "changePct": -0.52,
       "techScore": 84,
-      "newsScore": 85,
+      "newsScore": 62,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 53.2 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "نمو الأرباح القوي بنسبة تزيد عن 20%، بالإضافة إلى اقتراح توزيع كوبون نقدي، يعطي زخماً صاعداً ممتازاً للسهم."
+      "newsSummary": "مباشر | العربية للأسمنت تقترح توزيع كوبون نقدي للمساهمين - Mubasher"
     },
     {
       "ticker": "ORAS",
@@ -177,9 +177,9 @@
       "changeAbs": 1.5,
       "changePct": 0.19,
       "techScore": 45,
-      "newsScore": 75,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 50.5 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "إتمام صفقة الاندماج الكبرى وبدء مشروع جديد يعزز من مكانة الشركة وآفاق نموها، مما يدعم الزخم الإيجابي."
+      "newsSummary": "\"أوراسكوم كونستراكشون\" تعلن إتمام صفقة الاندماج مع \"OCI\" وتُصدر 97.2 مليون سهم - Mubasher"
     },
     {
       "ticker": "ETRS",
@@ -192,9 +192,9 @@
       "changeAbs": 0.0,
       "changePct": 0.0,
       "techScore": 35,
-      "newsScore": 90,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 46.3 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "تلقي عرض استحواذ يتضمن شطب السهم من البورصة يمثل محفزاً إيجابياً قوياً للغاية ويدعم ارتفاع سعره."
+      "newsSummary": "\"إيجيترانس\" تتلقى عرض شراء للاستحواذ على أسهمها وشطبها من البورصة - Mubasher"
     },
     {
       "ticker": "ORHD",
@@ -207,9 +207,9 @@
       "changeAbs": -0.05,
       "changePct": -0.46,
       "techScore": 84,
-      "newsScore": 80,
+      "newsScore": 74,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 63.4 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "ارتفاع الأرباح وتوزيع الأسهم المجانية يعززان معاً من الجاذبية الاستثمارية للسهم ويدعمان زخمه الصعودي."
+      "newsSummary": "مباشر | أوراسكوم للتنمية مصر تعلن نهاية حق وموعد توزيع الأسهم المجانية - Mubasher"
     },
     {
       "ticker": "MTIE",
@@ -222,9 +222,9 @@
       "changeAbs": 0.02,
       "changePct": 0.29,
       "techScore": 84,
-      "newsScore": 70,
+      "newsScore": 62,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 56.5 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "صعود الأرباح إلى 641.5 مليون جنيه يعكس أداءً مالياً قوياً ويدعم زخم السهم الإيجابي."
+      "newsSummary": "مباشر | أرباح \"إم إم جروب\" تصعد إلى 641.5 مليون جنيه في النصف الأول من 2026 - Mubasher"
     },
     {
       "ticker": "ACGC",
@@ -237,9 +237,9 @@
       "changeAbs": -0.09,
       "changePct": -0.66,
       "techScore": 40,
-      "newsScore": 75,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 43.8 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "إقرار قيد أسهم زيادة رأس المال وتوزيع الأسهم المجانية يمنحان السهم زخماً إيجابياً."
+      "newsSummary": "مباشر | اليوم.. نهاية الحق في توزيع الأسهم المجانية لشركة العربية لحليج الأقطان - Mubasher"
     },
     {
       "ticker": "OCDI",
@@ -252,9 +252,9 @@
       "changeAbs": 0.05,
       "changePct": 0.2,
       "techScore": 84,
-      "newsScore": 0,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 60.4 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "لا يوجد أخبار محددة ذات تأثير مباشر على الزخم القصير للسهم."
+      "newsSummary": "بيانات الشركة - آراب فاينانس"
     },
     {
       "ticker": "SKPC",
@@ -267,9 +267,9 @@
       "changeAbs": 0.03,
       "changePct": 0.2,
       "techScore": 84,
-      "newsScore": 10,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 60.6 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "السهم يختبر حاجزاً نفسياً مهماً، مما قد يشير إلى احتمالية تحرك قوي في أي من الاتجاهين، ويستدعي المراقبة."
+      "newsSummary": "مباشر | سهم سيدي كرير للبتروكيماويات يختبر حاجزاً نفسياً مهماً - Mubasher"
     },
     {
       "ticker": "AVGO",
@@ -282,9 +282,9 @@
       "changeAbs": -2.19,
       "changePct": -0.67,
       "techScore": 62,
-      "newsScore": 80,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 60.8 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "ارتفاع السهم اليوم يعكس زخماً إيجابياً قوياً، ربما مدفوعاً بأخبار جوهرية للشركة."
+      "newsSummary": "Why Broadcom Stock Popped Today - Yahoo Finance"
     },
     {
       "ticker": "SPUS",
@@ -297,9 +297,9 @@
       "changeAbs": -0.13,
       "changePct": -0.24,
       "techScore": 62,
-      "newsScore": 0,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 59.0 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "لا يوجد أخبار محددة ذات تأثير مباشر على الزخم القصير لصندوق المؤشر المتداول."
+      "newsSummary": "SP Funds ETFs Review: SPUS, SPTE, SPWO, SPRE, SPSK (2026) - Islamic Finance Guru"
     },
     {
       "ticker": "LLY",
@@ -312,9 +312,9 @@
       "changeAbs": -12.92,
       "changePct": -0.92,
       "techScore": 84,
-      "newsScore": 40,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 51.7 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "صفقات الاستحواذ الأخيرة للشركة يمكن أن تعزز من قيمتها على المدى المتوسط، مما يعطي إشارة إيجابية للسهم."
+      "newsSummary": "What Is The True Hidden Price Of Eli Lilly Stock? - Trefis"
     },
     {
       "ticker": "TSLA",
@@ -327,9 +327,9 @@
       "changeAbs": 0.04,
       "changePct": 0.01,
       "techScore": 84,
-      "newsScore": 90,
+      "newsScore": 62,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 71.6 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "ترقية السهم وأخبار عن احتمالية الاندماج مع سبيس إكس تدعم ارتفاعه اليوم وتخلق زخماً إيجابياً قوياً جداً."
+      "newsSummary": "Tesla Upgraded For 'Speeding Toward A Merger' With SpaceX - Investor's Business Daily"
     },
     {
       "ticker": "AAPL",
@@ -342,9 +342,9 @@
       "changeAbs": -3.7,
       "changePct": -1.04,
       "techScore": 35,
-      "newsScore": 85,
+      "newsScore": 62,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 47.0 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "نمو الإيرادات وزيادة مهل تسليم منتجات الآيفون يشيران إلى طلب قوي وأداء مالي جيد، مما يدعم الزخم الإيجابي."
+      "newsSummary": "Apple Revenue Rose 12%, but the Stock Gained 32%. What Has to Go Right Next? - Yahoo Finance"
     },
     {
       "ticker": "NVDA",
@@ -357,9 +357,9 @@
       "changeAbs": 2.34,
       "changePct": 1.56,
       "techScore": 84,
-      "newsScore": 20,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 53.7 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "اهتمام المتداولين الكبير وتوقعات بتحركات سعرية قد تشير إلى زخم، لكن لا توجد أخبار محددة تدعم اتجاهاً واضحاً."
+      "newsSummary": "NVIDIA Is Down 28% in a Month Despite Cathie Wood’s 25% Return Forecast as Jensen Huang Heads to Congress: Is NVDA Stock a Buy or Sell Now? "
     }
   ]
 }
