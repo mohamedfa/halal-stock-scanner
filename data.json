@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 12:19 Cairo",
+  "updated_at": "2026-12-03 16:33 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -8,13 +8,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "طاقة وغاز",
-      "price": 50.67,
-      "changeAbs": 0.02,
-      "changePct": 0.04,
-      "techScore": 78,
+      "price": 49.05,
+      "changeAbs": 0.18,
+      "changePct": 0.37,
+      "techScore": 40,
       "newsScore": 65,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 54.6 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "توزيع أرباح وزيادة رأس المال بأسهم مجانية يدعم الزخم الإيجابي."
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "توزيع أرباح وزيادة رأس المال بأسهم مجانية يدعمان الزخم الإيجابي للسهم."
     },
     {
       "ticker": "PHDC",
@@ -23,13 +23,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "عقارات",
-      "price": 11.26,
+      "price": 11.14,
       "changeAbs": 0.01,
       "changePct": 0.09,
-      "techScore": 35,
+      "techScore": 40,
       "newsScore": 60,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 45.8 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "شراء أسهم خزينة بالتزامن مع قمم قياسية للبورصة يدعم السهم."
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.9 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "شراء أسهم خزينة ودعم صعود السوق العام يعززان الثقة قصيرة الأجل."
     },
     {
       "ticker": "AMOC",
@@ -38,13 +38,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "طاقة وبترول",
-      "price": 12.08,
-      "changeAbs": -0.01,
-      "changePct": -0.08,
-      "techScore": 41,
+      "price": 11.79,
+      "changeAbs": -0.12,
+      "changePct": -1.01,
+      "techScore": 25,
       "newsScore": 55,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 46.0 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "مقترحات توزيع الكوبون النقدي وتحديد الحق تعزز الجاذبية قصيرة الأجل."
+      "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 35.3 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "مقترحات وتحديد مواعيد لتوزيعات نقدية ترفع من جاذبية السهم للمستثمرين."
     },
     {
       "ticker": "FAIT",
@@ -53,13 +53,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "بنوك إسلامية",
-      "price": 48.51,
-      "changeAbs": 0.01,
-      "changePct": 0.02,
-      "techScore": 74,
-      "newsScore": 75,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 49.1 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "قفزة قوية في الأرباح بنحو 4 أضعاف وتوزيعات نقدية قوية."
+      "price": 47.6,
+      "changeAbs": -1.3,
+      "changePct": -2.66,
+      "techScore": 40,
+      "newsScore": 50,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "خطط توزيع أرباح نقدية جيدة تدعم استقرار الزخم الشرائي."
     },
     {
       "ticker": "MPCO",
@@ -68,13 +68,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "أغذية وزراعة",
-      "price": 1.95,
-      "changeAbs": -0.01,
-      "changePct": -0.51,
+      "price": 2.0,
+      "changeAbs": 0.0,
+      "changePct": 0.0,
       "techScore": 84,
       "newsScore": 60,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 54.9 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "موافقة الرقابة المالية على زيادة رأس المال وإضافة نشاط جديد."
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 67.7 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
+      "newsSummary": "موافقات الرقابة المالية لزيادة رأس المال وإضافة أنشطة جديدة إيجابية للزخم."
     },
     {
       "ticker": "ATQA",
@@ -83,13 +83,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "مواد أساسية وحديد",
-      "price": 9.71,
-      "changeAbs": 0.03,
-      "changePct": 0.31,
-      "techScore": 62,
-      "newsScore": 50,
-      "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 50.0 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "أخبار عامة ومتابعة دورية دون محفز استثنائي قوي للزخم الفوري."
+      "price": 10.14,
+      "changeAbs": -0.18,
+      "changePct": -1.74,
+      "techScore": 84,
+      "newsScore": 0,
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 64.9 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
+      "newsSummary": "لا توجد أخبار جوهرية مؤثرة بشكل مباشر على الزخم الحالي."
     },
     {
       "ticker": "ORWE",
@@ -98,13 +98,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "صناعة ومنسوجات",
-      "price": 24.16,
-      "changeAbs": -0.24,
-      "changePct": -0.98,
+      "price": 23.93,
+      "changeAbs": -0.07,
+      "changePct": -0.29,
       "techScore": 25,
       "newsScore": 80,
-      "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 41.7 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "قفزة استثنائية في الأرباح بنسبة 54% مع إعلان صرف الكوبون."
+      "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 36.2 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "قفزة قوية في الأرباح بنسبة 54% واقتراب موعد صرف الكوبون يدعمان زخماً إيجابياً قوياً."
     },
     {
       "ticker": "ETEL",
@@ -113,13 +113,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "اتصالات وتكنولوجيا",
-      "price": 131.3,
-      "changeAbs": 0.0,
-      "changePct": 0.0,
+      "price": 130.72,
+      "changeAbs": 0.04,
+      "changePct": 0.03,
       "techScore": 46,
       "newsScore": 85,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 36.4 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "قفزة قوية بـ 8% مع سيولة عالية وتوزيعات أرباح مرتقبة."
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 34.6 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
+      "newsSummary": "قفزة للسهم بـ 8% مع سيولة عالية واقتراب توزيع الكوبون يعكسان زخماً ممتازاً."
     },
     {
       "ticker": "EFIH",
@@ -128,13 +128,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "تكنولوجيا مالية",
-      "price": 23.95,
-      "changeAbs": 0.01,
-      "changePct": 0.04,
+      "price": 24.0,
+      "changeAbs": 0.22,
+      "changePct": 0.93,
       "techScore": 40,
-      "newsScore": 65,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 36.7 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "إعلان القيمة العادلة تمهيداً لصفقة استحواذ ومواعيد توزيع الكوبونات."
+      "newsScore": 60,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.4 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "إعلان القيمة العادلة لصفقة استحواذ واقتراب توزيع الأرباح يدعمان السهم."
     },
     {
       "ticker": "EFID",
@@ -143,13 +143,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "أغذية ومشروبات",
-      "price": 21.49,
-      "changeAbs": -0.01,
-      "changePct": -0.05,
-      "techScore": 74,
-      "newsScore": 60,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 51.1 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "تحديد مواعيد توزيع الأسهم المجانية يدعم اهتمام المستثمرين."
+      "price": 21.0,
+      "changeAbs": -0.26,
+      "changePct": -1.22,
+      "techScore": 40,
+      "newsScore": 30,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 39.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "توزيع أسهم مجانية يقابله بيع من أحد الصناديق، مما يخلق أثراً متوازناً."
     },
     {
       "ticker": "ARCC",
@@ -158,13 +158,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "مواد بناء",
-      "price": 67.65,
-      "changeAbs": -0.05,
-      "changePct": -0.07,
-      "techScore": 74,
-      "newsScore": 65,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 50.5 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "نمو الأرباح بـ 20.3% واستثمارات جديدة لزيادة الإنتاج (طاحونة عمودية)."
+      "price": 67.09,
+      "changeAbs": -0.41,
+      "changePct": -0.61,
+      "techScore": 40,
+      "newsScore": 75,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.1 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "نمو الأرباح بـ 20.3% وتوزيعات نقدية ضخمة تعزز الإيجابية."
     },
     {
       "ticker": "ORAS",
@@ -173,13 +173,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "مقاولات وإنشاءات",
-      "price": 743.98,
-      "changeAbs": -4.82,
-      "changePct": -0.64,
-      "techScore": 20,
-      "newsScore": 70,
-      "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 22.4 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "إتمام صفقة الاندماج مع OCI وإصدار أسهم جديدة مع مشاريع كبرى."
+      "price": 738.0,
+      "changeAbs": 0.1,
+      "changePct": 0.01,
+      "techScore": 35,
+      "newsScore": 65,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 20.5 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "إتمام صفقة الاندماج وإصدار أسهم جديدة مع مشروعات استراتيجية يدعم النظرة الإيجابية."
     },
     {
       "ticker": "ETRS",
@@ -188,13 +188,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "نقل ولوجستيات",
-      "price": 10.94,
+      "price": 11.0,
       "changeAbs": 0.03,
       "changePct": 0.27,
-      "techScore": 35,
-      "newsScore": 60,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 46.4 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "توزيع أرباح نقدية إلى جانب تلقي عرض استحواذ وشطب محتمل."
+      "techScore": 84,
+      "newsScore": 70,
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 51.2 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
+      "newsSummary": "توزيع أرباح وتلقي عرض شراء للاستحواذ والشطب يعززان الزخم السعري بقوة."
     },
     {
       "ticker": "ORHD",
@@ -203,13 +203,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "عقارات وسياحة",
-      "price": 11.09,
-      "changeAbs": 0.01,
-      "changePct": 0.09,
+      "price": 11.06,
+      "changeAbs": -0.06,
+      "changePct": -0.54,
       "techScore": 78,
-      "newsScore": 70,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 59.6 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "نمو قوي للأرباح إلى 4.7 مليار جنيه وتوزيعات مجانية قريبة."
+      "newsScore": 75,
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 56.8 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "نمو قوي للأرباح وتوزيعات مجانية قريبة تدعم الزخم الشرائي."
     },
     {
       "ticker": "MTIE",
@@ -218,13 +218,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "تجارة وتوزيع",
-      "price": 6.7,
+      "price": 6.63,
       "changeAbs": 0.0,
       "changePct": 0.0,
-      "techScore": 35,
+      "techScore": 40,
       "newsScore": 65,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 45.9 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "نمو الأرباح وتوسعات إقليمية بالسعودية تعزز ثقة السوق."
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.1 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "نمو الأرباح في النصف الأول وتوسعات إقليمية تدعم السهم إيجابياً."
     },
     {
       "ticker": "ACGC",
@@ -233,13 +233,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "صناعة ومنسوجات",
-      "price": 13.53,
-      "changeAbs": 0.01,
-      "changePct": 0.07,
+      "price": 13.5,
+      "changeAbs": -0.01,
+      "changePct": -0.07,
       "techScore": 40,
       "newsScore": 60,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.7 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "نمو قوي للأرباح المستقلة وشراء أسهم خزينة."
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "نمو استثنائي للأرباح المستقلة وشراء أسهم خزينة يعززان الثقة."
     },
     {
       "ticker": "OCDI",
@@ -248,13 +248,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "عقارات",
-      "price": 25.8,
-      "changeAbs": 0.11,
-      "changePct": 0.43,
-      "techScore": 95,
-      "newsScore": 60,
-      "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 64.7 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "إجراءات دمج وتوزيع أسهم ناتجة عن الاندماج تدعم السهم."
+      "price": 25.81,
+      "changeAbs": 0.12,
+      "changePct": 0.47,
+      "techScore": 89,
+      "newsScore": 55,
+      "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 63.7 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "تحديد مواعيد توزيع الأسهم الناتجة عن الاندماج يدعم استقرار السهم."
     },
     {
       "ticker": "SKPC",
@@ -263,13 +263,13 @@
       "market": "EGX33",
       "currency": "EGP",
       "sector": "بتروكيماويات",
-      "price": 14.88,
-      "changeAbs": 0.04,
-      "changePct": 0.27,
+      "price": 14.77,
+      "changeAbs": -0.01,
+      "changePct": -0.07,
       "techScore": 40,
-      "newsScore": 65,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.7 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "توزيعات نقدية جديدة واختبار مستويات سعرية مهمة."
+      "newsScore": 60,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.0 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "قرارات توزيع الكوبون النقدي واختبار حاجز نفسي تدعم الزخم الإيجابي."
     },
     {
       "ticker": "AVGO",
@@ -282,9 +282,9 @@
       "changeAbs": -2.64,
       "changePct": -0.77,
       "techScore": 78,
-      "newsScore": 40,
+      "newsScore": 10,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 61.6 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "تخفيض طفيف للقيمة العادلة وسط حذر تقييم تفاؤل الذكاء الاصطناعي."
+      "newsSummary": "تخفيض طفيف في القيمة العادلة مع ترقب نتائج الأعمال يقابل بحذر."
     },
     {
       "ticker": "SPUS",
@@ -297,9 +297,9 @@
       "changeAbs": -0.2,
       "changePct": -0.36,
       "techScore": 56,
-      "newsScore": 50,
+      "newsScore": 0,
       "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 56.3 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "أداء مستقر يعكس حركة مؤشر الأسهم الشرعية العامة دون مفاجآت."
+      "newsSummary": "أخبار عامة ومتابعة لأداء المؤشر الإسلامي دون تأثير سعري مباشر."
     },
     {
       "ticker": "LLY",
@@ -312,9 +312,9 @@
       "changeAbs": 2.46,
       "changePct": 0.17,
       "techScore": 95,
-      "newsScore": 55,
+      "newsScore": 40,
       "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 56.2 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "رفع سقف التوقعات الإدارية وسط أداء تنافسي في قطاع الرعاية الصحية."
+      "newsSummary": "نمو محفظة الأعصاب وتفاؤل الإدارة يدعمان الأداء المالي."
     },
     {
       "ticker": "TSLA",
@@ -327,9 +327,9 @@
       "changeAbs": -2.66,
       "changePct": -0.62,
       "techScore": 78,
-      "newsScore": 70,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 67.8 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "زخم قوي وارتفاع الأسعار بدعم من تكهنات الاندماج مع SpaceX."
+      "newsSummary": "تداولات قوية وترقب لاندماجات محتملة يغذي المضاربات الإيجابية بحذر."
     },
     {
       "ticker": "AAPL",
@@ -342,9 +342,9 @@
       "changeAbs": -0.64,
       "changePct": -0.18,
       "techScore": 35,
-      "newsScore": 50,
+      "newsScore": 20,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 45.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "أخبار تداول وتحليلات روتينية دون محفزات سعرية حادة."
+      "newsSummary": "تعديلات طفيفة ومتباينة في التقييمات من المحللين."
     },
     {
       "ticker": "NVDA",
@@ -357,9 +357,9 @@
       "changeAbs": -0.61,
       "changePct": -0.4,
       "techScore": 20,
-      "newsScore": 35,
+      "newsScore": -30,
       "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 48.0 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "اختبار مستويات دعم هامة وضغوط بيعية مؤقتة."
+      "newsSummary": "ضغوط بيعية واختبار لدعم أدنى مستوى سنوي يخلقان زخماً سلبياً قصيراً."
     }
   ]
 }
