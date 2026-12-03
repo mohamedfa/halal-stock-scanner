@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 18:58 Cairo",
+  "updated_at": "2026-12-03 22:39 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -12,9 +12,9 @@
       "changeAbs": 0.18,
       "changePct": 0.37,
       "techScore": 40,
-      "newsScore": 62,
+      "newsScore": 60,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "عمومية غاز مصر تقر توزيع أرباح بقيمة 0.5 جنيه للسهم عن 2025 - آراب فاينانس"
+      "newsSummary": "توزيع أرباح وزيادة رأس المال بأسهم مجانية يدعمان الزخم الإيجابي القصير."
     },
     {
       "ticker": "PHDC",
@@ -27,9 +27,9 @@
       "changeAbs": 0.01,
       "changePct": 0.09,
       "techScore": 40,
-      "newsScore": 50,
+      "newsScore": 55,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.9 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "مباشر | بالم هيلز للتعمير تشتري 4 ملايين سهم خزينة - Mubasher"
+      "newsSummary": "شراء أسهم خزينة مع صداء السوق العام يدعم السهم إيجابياً."
     },
     {
       "ticker": "AMOC",
@@ -42,9 +42,9 @@
       "changeAbs": -0.12,
       "changePct": -1.01,
       "techScore": 25,
-      "newsScore": 50,
+      "newsScore": 40,
       "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 35.3 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "مباشر | البورصة تعلن نهاية حق وموعد توزيع كوبون \"أموك\" - Mubasher"
+      "newsSummary": "اقتراح توزيع كوبون ومواعيد استحقاقه تدعم جاذبية السهم قصيرة الأجل."
     },
     {
       "ticker": "FAIT",
@@ -59,7 +59,7 @@
       "techScore": 40,
       "newsScore": 50,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "تحديد موعد نهاية الحق وتوزيع كوبون فيصل الإسلامي - آراب فاينانس"
+      "newsSummary": "خطط توزيع أرباح نقدية جيدة تعزز ثقة المستثمرين في السهم."
     },
     {
       "ticker": "MPCO",
@@ -72,9 +72,9 @@
       "changeAbs": 0.0,
       "changePct": 0.0,
       "techScore": 84,
-      "newsScore": 50,
+      "newsScore": -20,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 67.7 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "\"المنصورة للدواجن\" تحصل على موافقة الرقابة المالية لزيادة رأس المال عبر الاكتتاب - Mubasher"
+      "newsSummary": "التحول للخسائر خلال 9 أشهر يضغط على الزخم رغم موافقة زيادة رأس المال."
     },
     {
       "ticker": "ATQA",
@@ -87,9 +87,9 @@
       "changeAbs": -0.18,
       "changePct": -1.74,
       "techScore": 84,
-      "newsScore": 50,
+      "newsScore": 0,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 64.9 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "معلومات وتحديثات مصر الوطنية للصلب - عتاقة - الشرق بلومبرغ"
+      "newsSummary": "لا توجد أخبار جوهرية مؤثرة بشكل مباشر على الزخم الحالي."
     },
     {
       "ticker": "ORWE",
@@ -102,9 +102,9 @@
       "changeAbs": -0.07,
       "changePct": -0.29,
       "techScore": 25,
-      "newsScore": 62,
+      "newsScore": 75,
       "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 36.2 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "مباشر | أرباح \"النساجون الشرقيون\" تقفز 54% لتسجل 2.7 مليار جنيه خلال 9 أشهر - Mubasher"
+      "newsSummary": "قفزة قوية في الأرباح بنسبة 54% مع قرب صرف الكوبون تدعم زخماً إيجابياً قوياً."
     },
     {
       "ticker": "ETEL",
@@ -117,9 +117,9 @@
       "changeAbs": 0.04,
       "changePct": 0.03,
       "techScore": 46,
-      "newsScore": 50,
+      "newsScore": 80,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 34.6 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "مباشر | البورصة تعلن نهاية حق وموعد توزيع كوبون المصرية للاتصالات - Mubasher"
+      "newsSummary": "قفزة سعرية بـ 8% مع سيولة عالية واقتراب توزيع الكوبون تعكس زخماً قوياً جداً."
     },
     {
       "ticker": "EFIH",
@@ -134,7 +134,7 @@
       "techScore": 40,
       "newsScore": 50,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.4 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "\"إي فاينانس\" تعلن القيمة العادلة لسهم الشركة تمهيداً لصفقة الاستحواذ - Mubasher"
+      "newsSummary": "تحديد القيمة العادلة ومواعيد توزيعات الأرباح تدعم الاستقرار والزخم الإيجابي."
     },
     {
       "ticker": "EFID",
@@ -147,9 +147,9 @@
       "changeAbs": -0.26,
       "changePct": -1.22,
       "techScore": 40,
-      "newsScore": 50,
+      "newsScore": 10,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 39.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "\"إيديتا\" تحدد نهاية الحق وموعد توزيع الأسهم المجانية - Mubasher"
+      "newsSummary": "بيع أسهم خزينة من قبل صندوق استثماري يقابله توزيع أسهم مجانية بتأثير متوازن."
     },
     {
       "ticker": "ARCC",
@@ -162,9 +162,9 @@
       "changeAbs": -0.41,
       "changePct": -0.61,
       "techScore": 40,
-      "newsScore": 62,
+      "newsScore": 65,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.1 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "مباشر | ​عمومية \"العربية للأسمنت\" تقرر توزيع 1.59 مليار جنيه على المساهمين - Mubasher"
+      "newsSummary": "توزيعات أرباح ضخمة وخطط توسعية بإنشاء طاحونة جديدة تدعم السهم بقوة."
     },
     {
       "ticker": "ORAS",
@@ -177,9 +177,9 @@
       "changeAbs": 0.1,
       "changePct": 0.01,
       "techScore": 35,
-      "newsScore": 50,
+      "newsScore": 60,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 20.5 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "\"أوراسكوم كونستراكشون\" تعلن إتمام صفقة الاندماج مع \"OCI\" وتُصدر 97.2 مليون سهم - Mubasher"
+      "newsSummary": "إتمام صفقة الاندماج مع OCI وإصدار أسهم جديدة يعزز من النشاط الاستثماري."
     },
     {
       "ticker": "ETRS",
@@ -192,9 +192,9 @@
       "changeAbs": 0.03,
       "changePct": 0.27,
       "techScore": 84,
-      "newsScore": 62,
+      "newsScore": 45,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 51.2 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "ايجيترانس تقرر توزيع أرباح على المساهمين بواقع 0.25 جنيه لكل سهم - آراب فاينانس"
+      "newsSummary": "توزيع أرباح وعرض شراء محتمل للاستحواذ والشطب يدعمان الحركة السعرية."
     },
     {
       "ticker": "ORHD",
@@ -207,9 +207,9 @@
       "changeAbs": -0.06,
       "changePct": -0.54,
       "techScore": 78,
-      "newsScore": 62,
+      "newsScore": 70,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 56.8 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "مباشر | أوراسكوم للتنمية مصر تعلن نهاية حق وموعد توزيع الأسهم المجانية - Mubasher"
+      "newsSummary": "ارتفاع الأرباح إلى 4.7 مليار جنيه وتوزيعات مجانية قريبة تدعم الزخم الإيجابي."
     },
     {
       "ticker": "MTIE",
@@ -222,9 +222,9 @@
       "changeAbs": 0.0,
       "changePct": 0.0,
       "techScore": 40,
-      "newsScore": 62,
+      "newsScore": 0,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.1 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "إم إم جروب تحدد رأسمال مال تابعة لها بالسعودية بـ200 مليون جنيه - آراب فاينانس"
+      "newsSummary": "الأخبار العامة المتاحة لا تقدم محفزات فورية قوية مباشرة للسهم."
     },
     {
       "ticker": "ACGC",
@@ -237,9 +237,9 @@
       "changeAbs": -0.01,
       "changePct": -0.07,
       "techScore": 40,
-      "newsScore": 74,
+      "newsScore": 55,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "%142 نموًا بأرباح العربية لحليج الأقطان المستقلة بنهاية مارس 2024 - آراب فاينانس"
+      "newsSummary": "نمو قوي بالأرباح بنسبة 142% وشراء أسهم خزينة يعززان النظرة الإيجابية."
     },
     {
       "ticker": "OCDI",
@@ -254,7 +254,7 @@
       "techScore": 89,
       "newsScore": 50,
       "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 63.7 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "معلومات وتحديثات السادس من أكتوبر للتنمية والاستثمار - الشرق بلومبرغ"
+      "newsSummary": "تحديد مواعيد توزيع أسهم ناتجة عن دمج شركات يدعم الزخم الإيجابي."
     },
     {
       "ticker": "SKPC",
@@ -267,9 +267,9 @@
       "changeAbs": -0.01,
       "changePct": -0.07,
       "techScore": 40,
-      "newsScore": 50,
+      "newsScore": 55,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.0 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "مباشر | سهم سيدي كرير للبتروكيماويات يختبر حاجزاً نفسياً مهماً - Mubasher"
+      "newsSummary": "اختبار حواجز نفسية واقرار توزيعات نقدية يعززان الاهتمام الشرائي بالسهم."
     },
     {
       "ticker": "AVGO",
@@ -278,13 +278,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 344.21,
-      "changeAbs": -0.01,
-      "changePct": -0.0,
+      "price": 342.72,
+      "changeAbs": 0.8,
+      "changePct": 0.23,
       "techScore": 78,
-      "newsScore": 50,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 64.6 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "Broadcom (AVGO) Stock Gets Fair Value Trim As AI Optimism Meets Valuation Caution - Yahoo Finance"
+      "newsScore": 20,
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 61.1 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "تفاؤل بشأن الذكاء الاصطناعي يقابله حذر تقييمي، بزخم إيجابي طفيف."
     },
     {
       "ticker": "SPUS",
@@ -293,13 +293,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "صندوق S&P 500 الشرعي",
-      "price": 55.66,
-      "changeAbs": 0.03,
-      "changePct": 0.05,
+      "price": 55.61,
+      "changeAbs": 0.09,
+      "changePct": 0.17,
       "techScore": 78,
       "newsScore": 50,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 61.7 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "SP FUNDS S&P 500 SHARIA INDUSTRY EXCLUSIONS ETF (SPUS) - Moomoo"
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 58.9 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "لا توجد أخبار طارئة اليوم؛ الاعتماد على المؤشرات الفنية."
     },
     {
       "ticker": "LLY",
@@ -308,13 +308,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "رعاية صحية وأدوية",
-      "price": 1381.52,
-      "changeAbs": -0.76,
-      "changePct": -0.05,
-      "techScore": 40,
-      "newsScore": 50,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.7 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "Eli Lilly and Company Stock: Is LLY Outperforming the Healthcare Sector? - Yahoo Finance"
+      "price": 1390.95,
+      "changeAbs": 1.6,
+      "changePct": 0.11,
+      "techScore": 35,
+      "newsScore": -10,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 47.3 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "تراجع السهم رغم رفع توقعات الإيرادات يعكس جني أرباح وضغوط قصيرة."
     },
     {
       "ticker": "TSLA",
@@ -323,13 +323,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "سيارات كهربائية وطاقة",
-      "price": 425.59,
-      "changeAbs": 0.14,
-      "changePct": 0.03,
+      "price": 424.84,
+      "changeAbs": -0.22,
+      "changePct": -0.05,
       "techScore": 78,
-      "newsScore": 50,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 68.9 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "TSLA Stock Soaring Over $420 Could Make Tesla, SpaceX Merger Trickier, Warns Ross Gerber: ‘Just Merge and - Benzinga"
+      "newsScore": 30,
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 63.7 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "أنباء محتملة حول محادثات الاندماج مع سبيس إكس تخلق زخماً ومضاربات قوية."
     },
     {
       "ticker": "AAPL",
@@ -338,13 +338,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "تكنولوجيا وإلكترونيات",
-      "price": 345.58,
-      "changeAbs": -0.11,
-      "changePct": -0.03,
+      "price": 346.1,
+      "changeAbs": -0.05,
+      "changePct": -0.01,
       "techScore": 40,
-      "newsScore": 50,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 31.3 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "Apple (AAPL) Stock Sees Modest Fair Value Lift As Analysts Split On Margins - Yahoo Finance"
+      "newsScore": 10,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 33.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "تضارب آراء المحللين حول الهوامش وقضايا تجارية يعطي زخماً محايداً مائلاً للإيجابية الطفيفة."
     },
     {
       "ticker": "NVDA",
@@ -353,13 +353,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 150.75,
-      "changeAbs": 0.61,
-      "changePct": 0.41,
-      "techScore": 35,
-      "newsScore": 47,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 46.8 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "Nvidia Falls As Jensen Huang Makes Surprise Appearance At Event - Investor's Business Daily"
+      "price": 149.71,
+      "changeAbs": 0.46,
+      "changePct": 0.31,
+      "techScore": 40,
+      "newsScore": -35,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.9 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "استمرار التراجع وضغوط بيعية وتصحيح مستمر خلال الأشهر الأخيرة يضغط على الزخم."
     }
   ]
 }
