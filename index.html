@@ -184,8 +184,8 @@
             <select id="signalFilterSelect" onchange="handleSignalFilterChange(this.value)" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500">
               <option value="ALL">كل الإشارات</option>
               <option value="BUY">شراء فوري (Buy Spot)</option>
-              <option value="WATCH">انتظار ومراقبة (Watch)</option>
-              <option value="SELL">بيع ما تملكه / جني أرباح (Sell)</option>
+              <option value="WATCH">محايد</option>
+              <option value="SELL">بيع / بيع قوي</option>
             </select>
             <div class="relative flex-1 sm:w-56">
               <input id="stockSearchInput" type="text" oninput="handleSearchInput(this.value)" placeholder="ابحث بكود السهم على ثاندر (مثل ETEL أو NVDA)..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg pr-3 pl-8 py-2 focus:outline-none focus:border-emerald-500">
@@ -198,9 +198,9 @@
           <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-800/80">
             <div class="flex items-center justify-between text-xs mb-1.5">
               <span class="text-slate-300 font-medium">توازن المعادلة (مؤشرات فنية مقابل أخبار)</span>
-              <span id="weightReadout" class="font-mono-num text-emerald-400 font-semibold">55% مؤشرات / 45% أخبار</span>
+              <span id="weightReadout" class="font-mono-num text-emerald-400 font-semibold">الأخبار ±8 نقطة على الدرجة الفنية</span>
             </div>
-            <input id="techWeightSlider" type="range" min="20" max="80" step="5" value="55" oninput="updateStrategyParams()" class="w-full cursor-pointer">
+            <input id="techWeightSlider" type="range" min="20" max="80" step="5" value="55" disabled title="ثابت: الأخبار ±8 نقطة" oninput="updateStrategyParams()" class="w-full cursor-pointer">
             <div class="flex justify-between text-[11px] text-slate-500 mt-1">
               <span>تركيز أكبر على الأخبار</span>
               <span>تركيز أكبر على المؤشرات</span>
@@ -210,9 +210,9 @@
           <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-800/80">
             <div class="flex items-center justify-between text-xs mb-1.5">
               <span class="text-slate-300 font-medium">هدف جني الأرباح للمضاربة (Take Profit)</span>
-              <span id="tpReadout" class="font-mono-num text-emerald-400 font-semibold">+4.5%</span>
+              <span id="tpReadout" class="font-mono-num text-emerald-400 font-semibold">+15.0%</span>
             </div>
-            <input id="tpSlider" type="range" min="2.0" max="10.0" step="0.5" value="4.5" oninput="updateStrategyParams()" class="w-full cursor-pointer">
+            <input id="tpSlider" type="range" min="2.0" max="20.0" step="0.5" value="15" oninput="updateStrategyParams()" class="w-full cursor-pointer">
             <div class="flex justify-between text-[11px] text-slate-500 mt-1">
               <span>مضاربة سريعة (+2%)</span>
               <span>موجة قصيرة (+10%)</span>
@@ -222,9 +222,9 @@
           <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-800/80">
             <div class="flex items-center justify-between text-xs mb-1.5">
               <span class="text-slate-300 font-medium">حد وقف الخسارة الصارم (Stop Loss)</span>
-              <span id="slReadout" class="font-mono-num text-rose-400 font-semibold">-2.0%</span>
+              <span id="slReadout" class="font-mono-num text-rose-400 font-semibold">-7.0%</span>
             </div>
-            <input id="slSlider" type="range" min="1.0" max="5.0" step="0.5" value="2.0" oninput="updateStrategyParams()" class="w-full cursor-pointer">
+            <input id="slSlider" type="range" min="1.0" max="10.0" step="0.5" value="7" oninput="updateStrategyParams()" class="w-full cursor-pointer">
             <div class="flex justify-between text-[11px] text-slate-500 mt-1">
               <span>حماية مشددة (-1%)</span>
               <span>مرونة تقلب (-5%)</span>
@@ -1168,8 +1168,8 @@ def send_telegram_alert(text):
       searchQuery: '',
       techWeight: 55,
       newsWeight: 45,
-      takeProfitPct: 4.5,
-      stopLossPct: 2.0,
+      takeProfitPct: 15.0,
+      stopLossPct: 7.0,
       selectedTicker: 'EGAS',
       activeChartKey: 'EGX33',
       activeTab: 'radar'
@@ -1195,24 +1195,32 @@ def send_telegram_alert(text):
     }
 
     function computeStockMetrics(stock) {
-      // Normalize newsScore (-100..+100) into 0..100 scale for composite calculation
+      // الدرجة المركبة = الفني + تعديل صغير من الأخبار (±8 نقطة). لو data.json فيه الدرجة جاهزة من السكنر نستخدمها.
       const normalizedNews = Math.max(0, Math.min(100, Math.round((stock.newsScore + 100) / 2)));
-      const composite = Math.round(
-        (stock.techScore * (state.techWeight / 100)) +
-        (normalizedNews * (state.newsWeight / 100))
-      );
+      const composite = (typeof stock.composite === 'number')
+        ? stock.composite
+        : Math.max(0, Math.min(100, Math.round(stock.techScore + 0.16 * (normalizedNews - 50))));
 
+      // خمس فئات: شراء قوي >= 90 | شراء 72-89 | محايد 43-71 | بيع 33-42 | بيع قوي <= 32
       let signalCode = 'WATCH';
-      let signalLabel = 'انتظار ومراقبة (Watch)';
-      let badgeClass = 'bg-amber-500/15 text-amber-300 border border-amber-500/30';
+      let signalLabel = 'محايد';
+      let badgeClass = 'bg-slate-500/15 text-slate-300 border border-slate-500/30';
 
-      if (composite >= 72) {
+      if (composite >= 90) {
         signalCode = 'BUY';
-        signalLabel = 'شراء فوري (Buy Spot)';
+        signalLabel = 'شراء قوي';
+        badgeClass = 'bg-emerald-500/30 text-emerald-200 border border-emerald-400/60';
+      } else if (composite >= 72) {
+        signalCode = 'BUY';
+        signalLabel = 'شراء';
         badgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-      } else if (composite <= 48) {
+      } else if (composite <= 32) {
         signalCode = 'SELL';
-        signalLabel = 'بيع ما تملكه / جني أرباح';
+        signalLabel = 'بيع قوي';
+        badgeClass = 'bg-rose-500/30 text-rose-200 border border-rose-400/60';
+      } else if (composite <= 42) {
+        signalCode = 'SELL';
+        signalLabel = 'بيع';
         badgeClass = 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
       }
 
@@ -1408,15 +1416,15 @@ def send_telegram_alert(text):
     function updateStrategyParams() {
       const techW = parseInt(document.getElementById('techWeightSlider').value, 10) || 55;
       const newsW = 100 - techW;
-      const tp = parseFloat(document.getElementById('tpSlider').value) || 4.5;
-      const sl = parseFloat(document.getElementById('slSlider').value) || 2.0;
+      const tp = parseFloat(document.getElementById('tpSlider').value) || 15;
+      const sl = parseFloat(document.getElementById('slSlider').value) || 7;
 
       state.techWeight = techW;
       state.newsWeight = newsW;
       state.takeProfitPct = tp;
       state.stopLossPct = sl;
 
-      document.getElementById('weightReadout').textContent = `${techW}% مؤشرات / ${newsW}% أخبار`;
+      
       document.getElementById('tpReadout').textContent = `+${tp.toFixed(1)}%`;
       document.getElementById('slReadout').textContent = `-${sl.toFixed(1)}%`;
 
