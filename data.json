@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 11:24 Cairo",
+  "updated_at": "2026-12-05 00:11 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -12,9 +12,20 @@
       "changeAbs": 0.18,
       "changePct": 0.37,
       "techScore": 40,
-      "newsScore": 60,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.42,
+        "p_up_cal": 0.496,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "إقرار توزيع كوبون نقدي يعزز جاذبية السهم للمستثمرين على المدى القصير."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "PHDC",
@@ -27,9 +38,20 @@
       "changeAbs": 0.01,
       "changePct": 0.09,
       "techScore": 40,
-      "newsScore": 65,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.547,
+        "p_up_cal": 0.518,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.9 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "شراء أسهم خزينة يدعم سعر السهم بالتزامن مع قمم قياسية للبورصة."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "AMOC",
@@ -42,9 +64,20 @@
       "changeAbs": -0.12,
       "changePct": -1.01,
       "techScore": 25,
-      "newsScore": 70,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.513,
+        "p_up_cal": 0.512,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 25,
+      "band": "STRONG_SELL",
+      "bandLabel": "بيع قوي",
       "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 35.3 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "مقترحات توزيعات نقدية قوية ومواعيد استحقاق تدعم الزخم الإيجابي."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "FAIT",
@@ -57,9 +90,20 @@
       "changeAbs": -1.3,
       "changePct": -2.66,
       "techScore": 40,
-      "newsScore": 65,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.487,
+        "p_up_cal": 0.507,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "اعتزام البنك توزيع أرباح نقدية جيدة يعزز ثقة المساهمين."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "MPCO",
@@ -72,9 +116,20 @@
       "changeAbs": 0.0,
       "changePct": 0.0,
       "techScore": 84,
-      "newsScore": -20,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.46,
+        "p_up_cal": 0.503,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 84,
+      "band": "BUY",
+      "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 67.7 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "التحول للخسائر في 9 أشهر يضغط على الزخم رغم موافقة زيادة رأس المال."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "ATQA",
@@ -87,9 +142,20 @@
       "changeAbs": -0.18,
       "changePct": -1.74,
       "techScore": 84,
-      "newsScore": 50,
+      "newsScore": 0,
+      "newsCount": 1,
+      "analog": {
+        "p_up_raw": 0.387,
+        "p_up_cal": 0.49,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 84,
+      "band": "BUY",
+      "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 64.9 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "لا توجد أخبار طارئة اليوم؛ الاعتماد على المؤشرات الفنية."
+      "newsSummary": "«عتاقة» توضح موقفها من الفوز برخصة إنتاج البليت بطاقة 500 ألف طن سنويًا (أموال الغد) | 1 خبر"
     },
     {
       "ticker": "ORWE",
@@ -102,9 +168,20 @@
       "changeAbs": -0.07,
       "changePct": -0.29,
       "techScore": 25,
-      "newsScore": 85,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.52,
+        "p_up_cal": 0.513,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 25,
+      "band": "STRONG_SELL",
+      "bandLabel": "بيع قوي",
       "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 36.2 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "قفزة قوية بالأرباح بنسبة 54% مع قرب استحقاق التوزيعات النقدية."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "ETEL",
@@ -117,9 +194,20 @@
       "changeAbs": 0.04,
       "changePct": 0.03,
       "techScore": 46,
-      "newsScore": 90,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.5,
+        "p_up_cal": 0.51,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 46,
+      "band": "NEUTRAL",
+      "bandLabel": "محايد",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 34.6 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "أداء استثنائي وأرباح رأسمالية ضخمة وقرب توزيع الأرباح يدعم الزخم."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "EFIH",
@@ -132,9 +220,20 @@
       "changeAbs": 0.22,
       "changePct": 0.93,
       "techScore": 40,
-      "newsScore": 70,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.553,
+        "p_up_cal": 0.519,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.4 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "تحديد القيمة العادلة لصفقة استحواذ ومواعيد توزيعات تدعم السهم."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "EFID",
@@ -147,9 +246,20 @@
       "changeAbs": -0.26,
       "changePct": -1.22,
       "techScore": 40,
-      "newsScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.5,
+        "p_up_cal": 0.51,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 39.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "توزيع أسهم مجانية يدعم السهم إيجابياً رغم عمليات بيع من أحد الصناديق."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "ARCC",
@@ -162,9 +272,20 @@
       "changeAbs": -0.41,
       "changePct": -0.61,
       "techScore": 40,
-      "newsScore": 75,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.427,
+        "p_up_cal": 0.497,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.1 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "توزيعات نقدية ضخمة واستثمارات لزيادة الإنتاج تدعم النظرة الإيجابية."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "ORAS",
@@ -177,9 +298,14 @@
       "changeAbs": 0.1,
       "changePct": 0.01,
       "techScore": 35,
-      "newsScore": 60,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": null,
+      "composite": 35,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 20.5 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "إدراج أسهم جديدة والتوسع في مشاريع جديدة يعزز النشاط التشغيلي."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "ETRS",
@@ -192,9 +318,20 @@
       "changeAbs": 0.03,
       "changePct": 0.27,
       "techScore": 84,
-      "newsScore": 55,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.513,
+        "p_up_cal": 0.512,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 84,
+      "band": "BUY",
+      "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 51.2 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "توزيعات أرباح ومهلة جديدة لعرض استحواذ تقدم زخماً مضاربياً."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "ORHD",
@@ -207,9 +344,20 @@
       "changeAbs": -0.06,
       "changePct": -0.54,
       "techScore": 78,
-      "newsScore": 65,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.467,
+        "p_up_cal": 0.504,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 78,
+      "band": "BUY",
+      "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 56.8 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "قرب موعد آخر حق لتوزيع الأسهم المجانية يخلق طلباً قصير الأجل."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "MTIE",
@@ -222,9 +370,20 @@
       "changeAbs": 0.0,
       "changePct": 0.0,
       "techScore": 40,
-      "newsScore": 50,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.5,
+        "p_up_cal": 0.51,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.1 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "لا توجد أخبار طارئة اليوم؛ الاعتماد على المؤشرات الفنية."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "ACGC",
@@ -237,9 +396,20 @@
       "changeAbs": -0.01,
       "changePct": -0.07,
       "techScore": 40,
-      "newsScore": 70,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.447,
+        "p_up_cal": 0.501,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "نمو قوي بالأرباح المستقلة بنسبة 142% وشراء أسهم خزينة يدعم السهم."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "OCDI",
@@ -252,9 +422,20 @@
       "changeAbs": 0.12,
       "changePct": 0.47,
       "techScore": 89,
-      "newsScore": 60,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.487,
+        "p_up_cal": 0.507,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 89,
+      "band": "BUY",
+      "bandLabel": "شراء",
       "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 63.7 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "تحديد مواعيد توزيع أسهم الدمج يدعم استقرار وزخم السهم."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "SKPC",
@@ -267,9 +448,404 @@
       "changeAbs": -0.01,
       "changePct": -0.07,
       "techScore": 40,
-      "newsScore": 65,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.473,
+        "p_up_cal": 0.505,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.0 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "إقرار توزيعات نقدية واختبار حاجز نفسي هام يفتح باب الصعود."
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "TMGH",
+      "code": "TMGH.CA",
+      "name": "طلعت مصطفى (TMG Holding)",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "عقارات",
+      "price": 87.5,
+      "changeAbs": 0.49,
+      "changePct": 0.56,
+      "techScore": 78,
+      "newsScore": 0,
+      "newsCount": 2,
+      "analog": {
+        "p_up_raw": 0.493,
+        "p_up_cal": 0.508,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 78,
+      "band": "BUY",
+      "bandLabel": "شراء",
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 66.6 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "Talaat Moustafa Group plans 7,000-dunam economic city in Baghdad (Daily News Egypt) | 2 خبر"
+    },
+    {
+      "ticker": "ADIB",
+      "code": "ADIB.CA",
+      "name": "مصرف أبوظبي الإسلامي - مصر",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "بنوك إسلامية",
+      "price": 47.6,
+      "changeAbs": 0.11,
+      "changePct": 0.23,
+      "techScore": 52,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.433,
+        "p_up_cal": 0.498,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 52,
+      "band": "NEUTRAL",
+      "bandLabel": "محايد",
+      "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 50.9 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "EGAL",
+      "code": "EGAL.CA",
+      "name": "مصر للألومنيوم",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "صناعة ومعادن",
+      "price": 296.51,
+      "changeAbs": 0.51,
+      "changePct": 0.17,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.613,
+        "p_up_cal": 0.529,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "ISPH",
+      "code": "ISPH.CA",
+      "name": "ابن سينا فارما",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "أدوية",
+      "price": 10.03,
+      "changeAbs": -0.05,
+      "changePct": -0.5,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.393,
+        "p_up_cal": 0.491,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 39.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "MASR",
+      "code": "MASR.CA",
+      "name": "مدينة مصر للإسكان والتعمير",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "عقارات",
+      "price": 6.54,
+      "changeAbs": -0.04,
+      "changePct": -0.61,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.44,
+        "p_up_cal": 0.499,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.0 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "RMDA",
+      "code": "RMDA.CA",
+      "name": "العاشر من رمضان للصناعات الدوائية (رميدا)",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "أدوية",
+      "price": 5.1,
+      "changeAbs": -0.01,
+      "changePct": -0.2,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.567,
+        "p_up_cal": 0.521,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 42.7 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "JUFO",
+      "code": "JUFO.CA",
+      "name": "جهينة للصناعات الغذائية",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "أغذية ومشروبات",
+      "price": 22.09,
+      "changeAbs": 0.11,
+      "changePct": 0.5,
+      "techScore": 35,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.54,
+        "p_up_cal": 0.516,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 35,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 48.4 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "CLHO",
+      "code": "CLHO.CA",
+      "name": "مستشفى كليوباترا",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "رعاية صحية",
+      "price": 14.29,
+      "changeAbs": -0.03,
+      "changePct": -0.21,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.48,
+        "p_up_cal": 0.506,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.0 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "MCQE",
+      "code": "MCQE.CA",
+      "name": "مصر للأسمنت - قنا",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "مواد بناء",
+      "price": 179.7,
+      "changeAbs": 1.7,
+      "changePct": 0.96,
+      "techScore": 78,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.427,
+        "p_up_cal": 0.497,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 78,
+      "band": "BUY",
+      "bandLabel": "شراء",
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 55.7 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "ICFC",
+      "code": "ICFC.CA",
+      "name": "الدولية للأسمدة والكيماويات",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "كيماويات وأسمدة",
+      "price": 27.44,
+      "changeAbs": -0.21,
+      "changePct": -0.76,
+      "techScore": 78,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.413,
+        "p_up_cal": 0.495,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 78,
+      "band": "BUY",
+      "bandLabel": "شراء",
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 52.2 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "LCSW",
+      "code": "LCSW.CA",
+      "name": "ليسيكو مصر",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "سيراميك وصحي",
+      "price": 40.0,
+      "changeAbs": 1.12,
+      "changePct": 2.88,
+      "techScore": 52,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.487,
+        "p_up_cal": 0.507,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 52,
+      "band": "NEUTRAL",
+      "bandLabel": "محايد",
+      "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 47.5 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "GOUR",
+      "code": "GOUR.CA",
+      "name": "جورميه إيجيبت",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "أغذية ومشروبات",
+      "price": 13.7,
+      "changeAbs": 0.29,
+      "changePct": 2.16,
+      "techScore": 84,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": null,
+      "composite": 84,
+      "band": "BUY",
+      "bandLabel": "شراء",
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 51.6 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "RACC",
+      "code": "RACC.CA",
+      "name": "راية لخدمات مراكز الاتصالات",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "خدمات اتصالات",
+      "price": 8.37,
+      "changeAbs": 0.04,
+      "changePct": 0.48,
+      "techScore": 95,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.527,
+        "p_up_cal": 0.514,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 95,
+      "band": "STRONG_BUY",
+      "bandLabel": "شراء قوي",
+      "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 63.6 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "SAUD",
+      "code": "SAUD.CA",
+      "name": "بنك البركة مصر",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "بنوك إسلامية",
+      "price": 21.9,
+      "changeAbs": -0.06,
+      "changePct": -0.27,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.48,
+        "p_up_cal": 0.506,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.9 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+    },
+    {
+      "ticker": "IFAP",
+      "code": "IFAP.CA",
+      "name": "الدولية للمحاصيل الزراعية",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "زراعة",
+      "price": 15.82,
+      "changeAbs": -0.05,
+      "changePct": -0.32,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.48,
+        "p_up_cal": 0.506,
+        "base": 0.512,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 42.5 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "AVGO",
@@ -278,28 +854,18 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 344.07,
-      "changeAbs": 2.12,
-      "changePct": 0.62,
-      "techScore": 78,
-      "newsScore": 70,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 62.7 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "نمو قطاع الذكاء الاصطناعي وتقييمات إيجابية تدعم السهم قبل النتائج."
-    },
-    {
-      "ticker": "SPUS",
-      "code": "AMEX:SPUS",
-      "name": "SP Funds S&P 500 Sharia ETF",
-      "market": "US_HALAL",
-      "currency": "USD",
-      "sector": "صندوق S&P 500 الشرعي",
-      "price": 55.64,
-      "changeAbs": 0.05,
-      "changePct": 0.09,
-      "techScore": 78,
-      "newsScore": 50,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 59.6 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "أداء مستقر ومتوافق مع مؤشر الأسهم الشرعية الكبرى."
+      "price": 316.91,
+      "changeAbs": 2.61,
+      "changePct": 0.83,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": null,
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 37.5 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "LLY",
@@ -308,13 +874,18 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "رعاية صحية وأدوية",
-      "price": 1390.82,
-      "changeAbs": -1.37,
-      "changePct": -0.1,
-      "techScore": 35,
-      "newsScore": -10,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 47.2 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "تراجع طفيف للسهم بعد رفع توقعات الإيرادات بشكل لم يلبي التوقعات القصوى."
+      "price": 1423.49,
+      "changeAbs": 2.67,
+      "changePct": 0.19,
+      "techScore": 84,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": null,
+      "composite": 84,
+      "band": "BUY",
+      "bandLabel": "شراء",
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 59.2 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "TSLA",
@@ -323,13 +894,18 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "سيارات كهربائية وطاقة",
-      "price": 424.65,
-      "changeAbs": -0.51,
-      "changePct": -0.12,
-      "techScore": 78,
-      "newsScore": 50,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 63.1 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "استقرار سعري مع ترقب لتوجهات السوق وأخبار الاندماجات المحتملة."
+      "price": 410.5,
+      "changeAbs": 1.45,
+      "changePct": 0.35,
+      "techScore": 79,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": null,
+      "composite": 79,
+      "band": "BUY",
+      "bandLabel": "شراء",
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 41.8 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "AAPL",
@@ -338,13 +914,18 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "تكنولوجيا وإلكترونيات",
-      "price": 346.76,
-      "changeAbs": 0.79,
-      "changePct": 0.23,
+      "price": 345.69,
+      "changeAbs": 1.11,
+      "changePct": 0.32,
       "techScore": 40,
-      "newsScore": -15,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 37.5 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "مخاوف من المبالغة في التقييم (Overvalued) تضغط على الزخم قصير الأجل."
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": null,
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 38.5 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "NVDA",
@@ -353,13 +934,18 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 150.5,
-      "changeAbs": 0.8,
-      "changePct": 0.54,
-      "techScore": 20,
-      "newsScore": 20,
-      "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 47.2 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "السهم يختبر مستويات دعم هامة وسط انقسام المحللين حول تقييمات الذكاء الاصطناعي."
+      "price": 138.63,
+      "changeAbs": 1.09,
+      "changePct": 0.79,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCount": 0,
+      "analog": null,
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 32.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     }
   ]
 }

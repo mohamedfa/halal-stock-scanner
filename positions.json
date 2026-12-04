@@ -1,0 +1,122 @@
+{
+  "ATQA": {
+    "entry_price": 10.14,
+    "entry_score": 84,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "مصر الوطنية للصلب - عتاقة",
+    "sl_price": 9.43,
+    "symbol": "ATQA",
+    "tp_price": 11.66
+  },
+  "ETRS": {
+    "entry_price": 11.0,
+    "entry_score": 84,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "المصرية لخدمات النقل (إيجيترانس)",
+    "sl_price": 10.23,
+    "symbol": "ETRS",
+    "tp_price": 12.65
+  },
+  "GOUR": {
+    "entry_price": 13.7,
+    "entry_score": 84,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "جورميه إيجيبت",
+    "sl_price": 12.74,
+    "symbol": "GOUR",
+    "tp_price": 15.75
+  },
+  "ICFC": {
+    "entry_price": 27.44,
+    "entry_score": 78,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "الدولية للأسمدة والكيماويات",
+    "sl_price": 25.52,
+    "symbol": "ICFC",
+    "tp_price": 31.56
+  },
+  "LLY": {
+    "entry_price": 1423.49,
+    "entry_score": 84,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "US_HALAL",
+    "name": "Eli Lilly & Co. (إيلي ليلي)",
+    "sl_price": 1323.85,
+    "symbol": "LLY",
+    "tp_price": 1637.01
+  },
+  "MCQE": {
+    "entry_price": 179.7,
+    "entry_score": 78,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "مصر للأسمنت - قنا",
+    "sl_price": 167.12,
+    "symbol": "MCQE",
+    "tp_price": 206.65
+  },
+  "MPCO": {
+    "entry_price": 2.0,
+    "entry_score": 84,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "المنصورة للدواجن",
+    "sl_price": 1.86,
+    "symbol": "MPCO",
+    "tp_price": 2.3
+  },
+  "OCDI": {
+    "entry_price": 25.81,
+    "entry_score": 89,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "سوديك للتنمية والاستثمار",
+    "sl_price": 24.0,
+    "symbol": "OCDI",
+    "tp_price": 29.68
+  },
+  "ORHD": {
+    "entry_price": 11.06,
+    "entry_score": 78,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "أوراسكوم للتنمية مصر",
+    "sl_price": 10.29,
+    "symbol": "ORHD",
+    "tp_price": 12.72
+  },
+  "RACC": {
+    "entry_price": 8.37,
+    "entry_score": 95,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "راية لخدمات مراكز الاتصالات",
+    "sl_price": 7.78,
+    "symbol": "RACC",
+    "tp_price": 9.63
+  },
+  "TMGH": {
+    "entry_price": 87.5,
+    "entry_score": 78,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "EGX33",
+    "name": "طلعت مصطفى (TMG Holding)",
+    "sl_price": 81.38,
+    "symbol": "TMGH",
+    "tp_price": 100.62
+  },
+  "TSLA": {
+    "entry_price": 410.5,
+    "entry_score": 79,
+    "entry_time": "2026-12-05T00:11:47+02:00",
+    "market": "US_HALAL",
+    "name": "Tesla Inc. (تسلا)",
+    "sl_price": 381.76,
+    "symbol": "TSLA",
+    "tp_price": 472.07
+  }
+}
