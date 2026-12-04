@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 22:39 Cairo",
+  "updated_at": "2026-12-04 11:24 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -14,7 +14,7 @@
       "techScore": 40,
       "newsScore": 60,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "توزيع أرباح وزيادة رأس المال بأسهم مجانية يدعمان الزخم الإيجابي القصير."
+      "newsSummary": "إقرار توزيع كوبون نقدي يعزز جاذبية السهم للمستثمرين على المدى القصير."
     },
     {
       "ticker": "PHDC",
@@ -27,9 +27,9 @@
       "changeAbs": 0.01,
       "changePct": 0.09,
       "techScore": 40,
-      "newsScore": 55,
+      "newsScore": 65,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.9 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "شراء أسهم خزينة مع صداء السوق العام يدعم السهم إيجابياً."
+      "newsSummary": "شراء أسهم خزينة يدعم سعر السهم بالتزامن مع قمم قياسية للبورصة."
     },
     {
       "ticker": "AMOC",
@@ -42,9 +42,9 @@
       "changeAbs": -0.12,
       "changePct": -1.01,
       "techScore": 25,
-      "newsScore": 40,
+      "newsScore": 70,
       "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 35.3 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "اقتراح توزيع كوبون ومواعيد استحقاقه تدعم جاذبية السهم قصيرة الأجل."
+      "newsSummary": "مقترحات توزيعات نقدية قوية ومواعيد استحقاق تدعم الزخم الإيجابي."
     },
     {
       "ticker": "FAIT",
@@ -57,9 +57,9 @@
       "changeAbs": -1.3,
       "changePct": -2.66,
       "techScore": 40,
-      "newsScore": 50,
+      "newsScore": 65,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "خطط توزيع أرباح نقدية جيدة تعزز ثقة المستثمرين في السهم."
+      "newsSummary": "اعتزام البنك توزيع أرباح نقدية جيدة يعزز ثقة المساهمين."
     },
     {
       "ticker": "MPCO",
@@ -74,7 +74,7 @@
       "techScore": 84,
       "newsScore": -20,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 67.7 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "التحول للخسائر خلال 9 أشهر يضغط على الزخم رغم موافقة زيادة رأس المال."
+      "newsSummary": "التحول للخسائر في 9 أشهر يضغط على الزخم رغم موافقة زيادة رأس المال."
     },
     {
       "ticker": "ATQA",
@@ -87,9 +87,9 @@
       "changeAbs": -0.18,
       "changePct": -1.74,
       "techScore": 84,
-      "newsScore": 0,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 64.9 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "لا توجد أخبار جوهرية مؤثرة بشكل مباشر على الزخم الحالي."
+      "newsSummary": "لا توجد أخبار طارئة اليوم؛ الاعتماد على المؤشرات الفنية."
     },
     {
       "ticker": "ORWE",
@@ -102,9 +102,9 @@
       "changeAbs": -0.07,
       "changePct": -0.29,
       "techScore": 25,
-      "newsScore": 75,
+      "newsScore": 85,
       "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 36.2 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "قفزة قوية في الأرباح بنسبة 54% مع قرب صرف الكوبون تدعم زخماً إيجابياً قوياً."
+      "newsSummary": "قفزة قوية بالأرباح بنسبة 54% مع قرب استحقاق التوزيعات النقدية."
     },
     {
       "ticker": "ETEL",
@@ -117,9 +117,9 @@
       "changeAbs": 0.04,
       "changePct": 0.03,
       "techScore": 46,
-      "newsScore": 80,
+      "newsScore": 90,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 34.6 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "قفزة سعرية بـ 8% مع سيولة عالية واقتراب توزيع الكوبون تعكس زخماً قوياً جداً."
+      "newsSummary": "أداء استثنائي وأرباح رأسمالية ضخمة وقرب توزيع الأرباح يدعم الزخم."
     },
     {
       "ticker": "EFIH",
@@ -132,9 +132,9 @@
       "changeAbs": 0.22,
       "changePct": 0.93,
       "techScore": 40,
-      "newsScore": 50,
+      "newsScore": 70,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.4 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "تحديد القيمة العادلة ومواعيد توزيعات الأرباح تدعم الاستقرار والزخم الإيجابي."
+      "newsSummary": "تحديد القيمة العادلة لصفقة استحواذ ومواعيد توزيعات تدعم السهم."
     },
     {
       "ticker": "EFID",
@@ -147,9 +147,9 @@
       "changeAbs": -0.26,
       "changePct": -1.22,
       "techScore": 40,
-      "newsScore": 10,
+      "newsScore": 40,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 39.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "بيع أسهم خزينة من قبل صندوق استثماري يقابله توزيع أسهم مجانية بتأثير متوازن."
+      "newsSummary": "توزيع أسهم مجانية يدعم السهم إيجابياً رغم عمليات بيع من أحد الصناديق."
     },
     {
       "ticker": "ARCC",
@@ -162,9 +162,9 @@
       "changeAbs": -0.41,
       "changePct": -0.61,
       "techScore": 40,
-      "newsScore": 65,
+      "newsScore": 75,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.1 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "توزيعات أرباح ضخمة وخطط توسعية بإنشاء طاحونة جديدة تدعم السهم بقوة."
+      "newsSummary": "توزيعات نقدية ضخمة واستثمارات لزيادة الإنتاج تدعم النظرة الإيجابية."
     },
     {
       "ticker": "ORAS",
@@ -179,7 +179,7 @@
       "techScore": 35,
       "newsScore": 60,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 20.5 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "إتمام صفقة الاندماج مع OCI وإصدار أسهم جديدة يعزز من النشاط الاستثماري."
+      "newsSummary": "إدراج أسهم جديدة والتوسع في مشاريع جديدة يعزز النشاط التشغيلي."
     },
     {
       "ticker": "ETRS",
@@ -192,9 +192,9 @@
       "changeAbs": 0.03,
       "changePct": 0.27,
       "techScore": 84,
-      "newsScore": 45,
+      "newsScore": 55,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 51.2 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "توزيع أرباح وعرض شراء محتمل للاستحواذ والشطب يدعمان الحركة السعرية."
+      "newsSummary": "توزيعات أرباح ومهلة جديدة لعرض استحواذ تقدم زخماً مضاربياً."
     },
     {
       "ticker": "ORHD",
@@ -207,9 +207,9 @@
       "changeAbs": -0.06,
       "changePct": -0.54,
       "techScore": 78,
-      "newsScore": 70,
+      "newsScore": 65,
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 56.8 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "ارتفاع الأرباح إلى 4.7 مليار جنيه وتوزيعات مجانية قريبة تدعم الزخم الإيجابي."
+      "newsSummary": "قرب موعد آخر حق لتوزيع الأسهم المجانية يخلق طلباً قصير الأجل."
     },
     {
       "ticker": "MTIE",
@@ -222,9 +222,9 @@
       "changeAbs": 0.0,
       "changePct": 0.0,
       "techScore": 40,
-      "newsScore": 0,
+      "newsScore": 50,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.1 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "الأخبار العامة المتاحة لا تقدم محفزات فورية قوية مباشرة للسهم."
+      "newsSummary": "لا توجد أخبار طارئة اليوم؛ الاعتماد على المؤشرات الفنية."
     },
     {
       "ticker": "ACGC",
@@ -237,9 +237,9 @@
       "changeAbs": -0.01,
       "changePct": -0.07,
       "techScore": 40,
-      "newsScore": 55,
+      "newsScore": 70,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "نمو قوي بالأرباح بنسبة 142% وشراء أسهم خزينة يعززان النظرة الإيجابية."
+      "newsSummary": "نمو قوي بالأرباح المستقلة بنسبة 142% وشراء أسهم خزينة يدعم السهم."
     },
     {
       "ticker": "OCDI",
@@ -252,9 +252,9 @@
       "changeAbs": 0.12,
       "changePct": 0.47,
       "techScore": 89,
-      "newsScore": 50,
+      "newsScore": 60,
       "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 63.7 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "تحديد مواعيد توزيع أسهم ناتجة عن دمج شركات يدعم الزخم الإيجابي."
+      "newsSummary": "تحديد مواعيد توزيع أسهم الدمج يدعم استقرار وزخم السهم."
     },
     {
       "ticker": "SKPC",
@@ -267,9 +267,9 @@
       "changeAbs": -0.01,
       "changePct": -0.07,
       "techScore": 40,
-      "newsScore": 55,
+      "newsScore": 65,
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 41.0 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "اختبار حواجز نفسية واقرار توزيعات نقدية يعززان الاهتمام الشرائي بالسهم."
+      "newsSummary": "إقرار توزيعات نقدية واختبار حاجز نفسي هام يفتح باب الصعود."
     },
     {
       "ticker": "AVGO",
@@ -278,13 +278,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 342.72,
-      "changeAbs": 0.8,
-      "changePct": 0.23,
+      "price": 344.07,
+      "changeAbs": 2.12,
+      "changePct": 0.62,
       "techScore": 78,
-      "newsScore": 20,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 61.1 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "تفاؤل بشأن الذكاء الاصطناعي يقابله حذر تقييمي، بزخم إيجابي طفيف."
+      "newsScore": 70,
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 62.7 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "نمو قطاع الذكاء الاصطناعي وتقييمات إيجابية تدعم السهم قبل النتائج."
     },
     {
       "ticker": "SPUS",
@@ -293,13 +293,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "صندوق S&P 500 الشرعي",
-      "price": 55.61,
-      "changeAbs": 0.09,
-      "changePct": 0.17,
+      "price": 55.64,
+      "changeAbs": 0.05,
+      "changePct": 0.09,
       "techScore": 78,
       "newsScore": 50,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 58.9 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "لا توجد أخبار طارئة اليوم؛ الاعتماد على المؤشرات الفنية."
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 59.6 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "أداء مستقر ومتوافق مع مؤشر الأسهم الشرعية الكبرى."
     },
     {
       "ticker": "LLY",
@@ -308,13 +308,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "رعاية صحية وأدوية",
-      "price": 1390.95,
-      "changeAbs": 1.6,
-      "changePct": 0.11,
+      "price": 1390.82,
+      "changeAbs": -1.37,
+      "changePct": -0.1,
       "techScore": 35,
       "newsScore": -10,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 47.3 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "تراجع السهم رغم رفع توقعات الإيرادات يعكس جني أرباح وضغوط قصيرة."
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 47.2 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "تراجع طفيف للسهم بعد رفع توقعات الإيرادات بشكل لم يلبي التوقعات القصوى."
     },
     {
       "ticker": "TSLA",
@@ -323,13 +323,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "سيارات كهربائية وطاقة",
-      "price": 424.84,
-      "changeAbs": -0.22,
-      "changePct": -0.05,
+      "price": 424.65,
+      "changeAbs": -0.51,
+      "changePct": -0.12,
       "techScore": 78,
-      "newsScore": 30,
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 63.7 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "أنباء محتملة حول محادثات الاندماج مع سبيس إكس تخلق زخماً ومضاربات قوية."
+      "newsScore": 50,
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 63.1 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "استقرار سعري مع ترقب لتوجهات السوق وأخبار الاندماجات المحتملة."
     },
     {
       "ticker": "AAPL",
@@ -338,13 +338,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "تكنولوجيا وإلكترونيات",
-      "price": 346.1,
-      "changeAbs": -0.05,
-      "changePct": -0.01,
+      "price": 346.76,
+      "changeAbs": 0.79,
+      "changePct": 0.23,
       "techScore": 40,
-      "newsScore": 10,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 33.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "تضارب آراء المحللين حول الهوامش وقضايا تجارية يعطي زخماً محايداً مائلاً للإيجابية الطفيفة."
+      "newsScore": -15,
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 37.5 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "مخاوف من المبالغة في التقييم (Overvalued) تضغط على الزخم قصير الأجل."
     },
     {
       "ticker": "NVDA",
@@ -353,13 +353,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 149.71,
-      "changeAbs": 0.46,
-      "changePct": 0.31,
-      "techScore": 40,
-      "newsScore": -35,
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 44.9 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "استمرار التراجع وضغوط بيعية وتصحيح مستمر خلال الأشهر الأخيرة يضغط على الزخم."
+      "price": 150.5,
+      "changeAbs": 0.8,
+      "changePct": 0.54,
+      "techScore": 20,
+      "newsScore": 20,
+      "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 47.2 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "السهم يختبر مستويات دعم هامة وسط انقسام المحللين حول تقييمات الذكاء الاصطناعي."
     }
   ]
 }
