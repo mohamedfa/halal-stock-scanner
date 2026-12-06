@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 19:13 Cairo",
+  "updated_at": "2026-12-06 21:53 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -657,7 +657,7 @@
       "changePct": -0.43,
       "techScore": 40,
       "newsScore": 0,
-      "newsCount": 0,
+      "newsCount": 1,
       "analog": {
         "p_up_raw": 0.48,
         "p_up_cal": 0.506,
@@ -669,7 +669,7 @@
       "band": "SELL",
       "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 31.3 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
+      "newsSummary": "«كليوباترا»: افتتاح «كيدزانيا ويست كايرو» بالشيخ زايد خلال الربع الثالث من 2027 (أموال الغد) | 1 خبر"
     },
     {
       "ticker": "MCQE",
