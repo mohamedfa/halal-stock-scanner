@@ -19,6 +19,16 @@
     "symbol": "ICFC",
     "tp_price": 31.56
   },
+  "LCSW": {
+    "entry_price": 40.1,
+    "entry_score": 84,
+    "entry_time": "2026-12-06T11:28:36+02:00",
+    "market": "EGX33",
+    "name": "ليسيكو مصر",
+    "sl_price": 37.29,
+    "symbol": "LCSW",
+    "tp_price": 46.11
+  },
   "LLY": {
     "entry_price": 1423.49,
     "entry_score": 84,
