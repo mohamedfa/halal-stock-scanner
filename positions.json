@@ -1,13 +1,43 @@
 {
-  "ATQA": {
-    "entry_price": 10.14,
+  "AAPL": {
+    "entry_price": 349.46,
     "entry_score": 84,
-    "entry_time": "2026-12-05T00:11:47+02:00",
+    "entry_time": "2026-12-07T23:56:37+02:00",
+    "market": "US_HALAL",
+    "name": "Apple Inc. (أبل)",
+    "sl_price": 325.0,
+    "symbol": "AAPL",
+    "tp_price": 401.88
+  },
+  "ACGC": {
+    "entry_price": 13.63,
+    "entry_score": 84,
+    "entry_time": "2026-12-07T23:56:37+02:00",
     "market": "EGX33",
-    "name": "مصر الوطنية للصلب - عتاقة",
-    "sl_price": 9.43,
-    "symbol": "ATQA",
-    "tp_price": 11.66
+    "name": "العربية لحليج الأقطان",
+    "sl_price": 12.68,
+    "symbol": "ACGC",
+    "tp_price": 15.67
+  },
+  "ADIB": {
+    "entry_price": 47.7,
+    "entry_score": 78,
+    "entry_time": "2026-12-07T23:56:37+02:00",
+    "market": "EGX33",
+    "name": "مصرف أبوظبي الإسلامي - مصر",
+    "sl_price": 44.36,
+    "symbol": "ADIB",
+    "tp_price": 54.85
+  },
+  "ETRS": {
+    "entry_price": 11.01,
+    "entry_score": 84,
+    "entry_time": "2026-12-07T23:56:37+02:00",
+    "market": "EGX33",
+    "name": "المصرية لخدمات النقل (إيجيترانس)",
+    "sl_price": 10.24,
+    "symbol": "ETRS",
+    "tp_price": 12.66
   },
   "ICFC": {
     "entry_price": 27.44,
@@ -18,6 +48,16 @@
     "sl_price": 25.52,
     "symbol": "ICFC",
     "tp_price": 31.56
+  },
+  "IFAP": {
+    "entry_price": 16.12,
+    "entry_score": 84,
+    "entry_time": "2026-12-07T23:56:37+02:00",
+    "market": "EGX33",
+    "name": "الدولية للمحاصيل الزراعية",
+    "sl_price": 14.99,
+    "symbol": "IFAP",
+    "tp_price": 18.54
   },
   "ISPH": {
     "entry_price": 10.2,
@@ -79,6 +119,16 @@
     "symbol": "ORHD",
     "tp_price": 12.72
   },
+  "PHDC": {
+    "entry_price": 11.43,
+    "entry_score": 84,
+    "entry_time": "2026-12-07T23:56:37+02:00",
+    "market": "EGX33",
+    "name": "بالم هيلز للتعمير (Palm Hills)",
+    "sl_price": 10.63,
+    "symbol": "PHDC",
+    "tp_price": 13.14
+  },
   "RACC": {
     "entry_price": 8.37,
     "entry_score": 95,
@@ -89,6 +139,16 @@
     "symbol": "RACC",
     "tp_price": 9.63
   },
+  "SAUD": {
+    "entry_price": 22.57,
+    "entry_score": 84,
+    "entry_time": "2026-12-07T23:56:37+02:00",
+    "market": "EGX33",
+    "name": "بنك البركة مصر",
+    "sl_price": 20.99,
+    "symbol": "SAUD",
+    "tp_price": 25.96
+  },
   "TMGH": {
     "entry_price": 87.5,
     "entry_score": 78,
@@ -98,15 +158,5 @@
     "sl_price": 81.38,
     "symbol": "TMGH",
     "tp_price": 100.62
-  },
-  "TSLA": {
-    "entry_price": 410.5,
-    "entry_score": 79,
-    "entry_time": "2026-12-05T00:11:47+02:00",
-    "market": "US_HALAL",
-    "name": "Tesla Inc. (تسلا)",
-    "sl_price": 381.76,
-    "symbol": "TSLA",
-    "tp_price": 472.07
   }
 }
