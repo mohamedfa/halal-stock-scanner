@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 22:30 Cairo",
+  "updated_at": "2026-12-09 01:08 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -656,8 +656,8 @@
       "changeAbs": 0.03,
       "changePct": 0.23,
       "techScore": 35,
-      "newsScore": 99,
-      "newsCount": 1,
+      "newsScore": 0,
+      "newsCount": 0,
       "analog": {
         "p_up_raw": 0.487,
         "p_up_cal": 0.507,
@@ -665,11 +665,11 @@
         "n": 150,
         "lean": "NEUTRAL"
       },
-      "composite": 43,
-      "band": "NEUTRAL",
-      "bandLabel": "محايد",
+      "composite": 35,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 22.1 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "أرباح «مستشفى كليوباترا» تتراجع 23% إلى 647.8 مليون جنيه خلال 9 أشهر رغم نمو الإيرادات 31.5% (أموال الغد) | 1 خبر"
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "MCQE",
@@ -854,17 +854,17 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 310.4,
-      "changeAbs": 0.85,
-      "changePct": 0.27,
-      "techScore": 46,
+      "price": 312.05,
+      "changeAbs": 0.94,
+      "changePct": 0.3,
+      "techScore": 63,
       "newsScore": 0,
       "newsCount": 0,
       "analog": null,
-      "composite": 46,
+      "composite": 63,
       "band": "NEUTRAL",
       "bandLabel": "محايد",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 40.0 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
+      "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 43.1 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
@@ -874,17 +874,17 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "رعاية صحية وأدوية",
-      "price": 1427.06,
-      "changeAbs": -1.7,
-      "changePct": -0.12,
-      "techScore": 78,
+      "price": 1423.29,
+      "changeAbs": -5.76,
+      "changePct": -0.4,
+      "techScore": 52,
       "newsScore": 0,
       "newsCount": 0,
       "analog": null,
-      "composite": 78,
-      "band": "BUY",
-      "bandLabel": "شراء",
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 55.1 | زخم MACD هابط | السعر أعلى EMA20.",
+      "composite": 52,
+      "band": "NEUTRAL",
+      "bandLabel": "محايد",
+      "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 52.1 | زخم MACD هابط | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
@@ -894,9 +894,9 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "سيارات كهربائية وطاقة",
-      "price": 364.39,
-      "changeAbs": 3.55,
-      "changePct": 0.98,
+      "price": 364.46,
+      "changeAbs": -0.91,
+      "changePct": -0.25,
       "techScore": 40,
       "newsScore": 0,
       "newsCount": 0,
@@ -904,7 +904,7 @@
       "composite": 40,
       "band": "SELL",
       "bandLabel": "بيع",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 30.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 31.3 | زخم MACD هابط | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
@@ -914,9 +914,9 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "تكنولوجيا وإلكترونيات",
-      "price": 353.04,
-      "changeAbs": 0.7,
-      "changePct": 0.2,
+      "price": 354.03,
+      "changeAbs": 1.06,
+      "changePct": 0.3,
       "techScore": 84,
       "newsScore": 0,
       "newsCount": 0,
@@ -924,7 +924,7 @@
       "composite": 84,
       "band": "BUY",
       "bandLabel": "شراء",
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 62.6 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 65.1 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
@@ -934,9 +934,9 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 130.81,
-      "changeAbs": -0.59,
-      "changePct": -0.45,
+      "price": 129.72,
+      "changeAbs": -0.15,
+      "changePct": -0.12,
       "techScore": 46,
       "newsScore": 0,
       "newsCount": 0,
@@ -944,7 +944,7 @@
       "composite": 46,
       "band": "NEUTRAL",
       "bandLabel": "محايد",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 33.3 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 31.4 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     }
   ]
