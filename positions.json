@@ -9,16 +9,6 @@
     "symbol": "AAPL",
     "tp_price": 401.88
   },
-  "ACGC": {
-    "entry_price": 13.63,
-    "entry_score": 84,
-    "entry_time": "2026-12-07T23:56:37+02:00",
-    "market": "EGX33",
-    "name": "العربية لحليج الأقطان",
-    "sl_price": 12.68,
-    "symbol": "ACGC",
-    "tp_price": 15.67
-  },
   "ADIB": {
     "entry_price": 47.7,
     "entry_score": 78,
@@ -28,6 +18,26 @@
     "sl_price": 44.36,
     "symbol": "ADIB",
     "tp_price": 54.85
+  },
+  "EFID": {
+    "entry_price": 21.41,
+    "entry_score": 84,
+    "entry_time": "2026-12-08T22:30:34+02:00",
+    "market": "EGX33",
+    "name": "إيديتا للصناعات الغذائية (Edita)",
+    "sl_price": 19.91,
+    "symbol": "EFID",
+    "tp_price": 24.62
+  },
+  "ETEL": {
+    "entry_price": 134.75,
+    "entry_score": 95,
+    "entry_time": "2026-12-08T22:30:34+02:00",
+    "market": "EGX33",
+    "name": "المصرية للاتصالات (Telecom Egypt)",
+    "sl_price": 125.32,
+    "symbol": "ETEL",
+    "tp_price": 154.96
   },
   "ETRS": {
     "entry_price": 11.01,
@@ -48,16 +58,6 @@
     "sl_price": 25.52,
     "symbol": "ICFC",
     "tp_price": 31.56
-  },
-  "IFAP": {
-    "entry_price": 16.12,
-    "entry_score": 84,
-    "entry_time": "2026-12-07T23:56:37+02:00",
-    "market": "EGX33",
-    "name": "الدولية للمحاصيل الزراعية",
-    "sl_price": 14.99,
-    "symbol": "IFAP",
-    "tp_price": 18.54
   },
   "ISPH": {
     "entry_price": 10.2,
@@ -128,16 +128,6 @@
     "sl_price": 10.63,
     "symbol": "PHDC",
     "tp_price": 13.14
-  },
-  "RACC": {
-    "entry_price": 8.37,
-    "entry_score": 95,
-    "entry_time": "2026-12-05T00:11:47+02:00",
-    "market": "EGX33",
-    "name": "راية لخدمات مراكز الاتصالات",
-    "sl_price": 7.78,
-    "symbol": "RACC",
-    "tp_price": 9.63
   },
   "SAUD": {
     "entry_price": 22.57,
