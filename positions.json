@@ -9,15 +9,25 @@
     "symbol": "AAPL",
     "tp_price": 401.88
   },
-  "ADIB": {
-    "entry_price": 47.7,
-    "entry_score": 78,
-    "entry_time": "2026-12-07T23:56:37+02:00",
+  "ACGC": {
+    "entry_price": 13.56,
+    "entry_score": 84,
+    "entry_time": "2026-12-10T01:29:52+02:00",
     "market": "EGX33",
-    "name": "مصرف أبوظبي الإسلامي - مصر",
-    "sl_price": 44.36,
-    "symbol": "ADIB",
-    "tp_price": 54.85
+    "name": "العربية لحليج الأقطان",
+    "sl_price": 12.61,
+    "symbol": "ACGC",
+    "tp_price": 15.59
+  },
+  "AVGO": {
+    "entry_price": 316.44,
+    "entry_score": 84,
+    "entry_time": "2026-12-10T01:29:52+02:00",
+    "market": "US_HALAL",
+    "name": "Broadcom Inc. (برودكوم)",
+    "sl_price": 294.29,
+    "symbol": "AVGO",
+    "tp_price": 363.91
   },
   "EFID": {
     "entry_price": 21.41,
@@ -28,6 +38,16 @@
     "sl_price": 19.91,
     "symbol": "EFID",
     "tp_price": 24.62
+  },
+  "EFIH": {
+    "entry_price": 24.0,
+    "entry_score": 84,
+    "entry_time": "2026-12-10T01:29:52+02:00",
+    "market": "EGX33",
+    "name": "إي فاينانس للاستثمارات المالية",
+    "sl_price": 22.32,
+    "symbol": "EFIH",
+    "tp_price": 27.6
   },
   "ETEL": {
     "entry_price": 134.75,
@@ -49,6 +69,16 @@
     "symbol": "ETRS",
     "tp_price": 12.66
   },
+  "FAIT": {
+    "entry_price": 48.38,
+    "entry_score": 78,
+    "entry_time": "2026-12-10T01:29:52+02:00",
+    "market": "EGX33",
+    "name": "بنك فيصل الإسلامي المصري",
+    "sl_price": 44.99,
+    "symbol": "FAIT",
+    "tp_price": 55.64
+  },
   "ICFC": {
     "entry_price": 27.44,
     "entry_score": 78,
@@ -69,16 +99,6 @@
     "symbol": "ISPH",
     "tp_price": 11.73
   },
-  "LCSW": {
-    "entry_price": 40.1,
-    "entry_score": 84,
-    "entry_time": "2026-12-06T11:28:36+02:00",
-    "market": "EGX33",
-    "name": "ليسيكو مصر",
-    "sl_price": 37.29,
-    "symbol": "LCSW",
-    "tp_price": 46.11
-  },
   "LLY": {
     "entry_price": 1423.49,
     "entry_score": 84,
@@ -98,36 +118,6 @@
     "sl_price": 1.86,
     "symbol": "MPCO",
     "tp_price": 2.3
-  },
-  "OCDI": {
-    "entry_price": 25.81,
-    "entry_score": 89,
-    "entry_time": "2026-12-05T00:11:47+02:00",
-    "market": "EGX33",
-    "name": "سوديك للتنمية والاستثمار",
-    "sl_price": 24.0,
-    "symbol": "OCDI",
-    "tp_price": 29.68
-  },
-  "ORHD": {
-    "entry_price": 11.06,
-    "entry_score": 78,
-    "entry_time": "2026-12-05T00:11:47+02:00",
-    "market": "EGX33",
-    "name": "أوراسكوم للتنمية مصر",
-    "sl_price": 10.29,
-    "symbol": "ORHD",
-    "tp_price": 12.72
-  },
-  "PHDC": {
-    "entry_price": 11.43,
-    "entry_score": 84,
-    "entry_time": "2026-12-07T23:56:37+02:00",
-    "market": "EGX33",
-    "name": "بالم هيلز للتعمير (Palm Hills)",
-    "sl_price": 10.63,
-    "symbol": "PHDC",
-    "tp_price": 13.14
   },
   "SAUD": {
     "entry_price": 22.57,
