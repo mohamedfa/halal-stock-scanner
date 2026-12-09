@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 03:04 Cairo",
+  "updated_at": "2026-12-09 06:56 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -807,7 +807,7 @@
       "changePct": 0.0,
       "techScore": 84,
       "newsScore": 0,
-      "newsCount": 1,
+      "newsCount": 0,
       "analog": {
         "p_up_raw": 0.447,
         "p_up_cal": 0.5,
@@ -819,7 +819,7 @@
       "band": "BUY",
       "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 67.4 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "بنك البركة مصر يشارك في تمويل مشروع حماية شاطئ شرق الإسكندرية بقيمة 500 مليون جنيه (أموال الغد) | 1 خبر"
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "IFAP",
