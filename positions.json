@@ -9,16 +9,6 @@
     "symbol": "AAPL",
     "tp_price": 401.88
   },
-  "ACGC": {
-    "entry_price": 13.56,
-    "entry_score": 84,
-    "entry_time": "2026-12-10T01:29:52+02:00",
-    "market": "EGX33",
-    "name": "العربية لحليج الأقطان",
-    "sl_price": 12.61,
-    "symbol": "ACGC",
-    "tp_price": 15.59
-  },
   "AVGO": {
     "entry_price": 316.44,
     "entry_score": 84,
@@ -69,16 +59,6 @@
     "symbol": "ETRS",
     "tp_price": 12.66
   },
-  "FAIT": {
-    "entry_price": 48.38,
-    "entry_score": 78,
-    "entry_time": "2026-12-10T01:29:52+02:00",
-    "market": "EGX33",
-    "name": "بنك فيصل الإسلامي المصري",
-    "sl_price": 44.99,
-    "symbol": "FAIT",
-    "tp_price": 55.64
-  },
   "ICFC": {
     "entry_price": 27.44,
     "entry_score": 78,
@@ -89,15 +69,15 @@
     "symbol": "ICFC",
     "tp_price": 31.56
   },
-  "ISPH": {
-    "entry_price": 10.2,
+  "IFAP": {
+    "entry_price": 16.1,
     "entry_score": 78,
-    "entry_time": "2026-12-06T19:13:33+02:00",
+    "entry_time": "2026-12-10T10:57:22+02:00",
     "market": "EGX33",
-    "name": "ابن سينا فارما",
-    "sl_price": 9.49,
-    "symbol": "ISPH",
-    "tp_price": 11.73
+    "name": "الدولية للمحاصيل الزراعية",
+    "sl_price": 14.97,
+    "symbol": "IFAP",
+    "tp_price": 18.52
   },
   "LLY": {
     "entry_price": 1423.49,
@@ -118,6 +98,26 @@
     "sl_price": 1.86,
     "symbol": "MPCO",
     "tp_price": 2.3
+  },
+  "MTIE": {
+    "entry_price": 6.92,
+    "entry_score": 95,
+    "entry_time": "2026-12-10T10:57:22+02:00",
+    "market": "EGX33",
+    "name": "إم إم جروب (MTI)",
+    "sl_price": 6.44,
+    "symbol": "MTIE",
+    "tp_price": 7.96
+  },
+  "ORWE": {
+    "entry_price": 24.16,
+    "entry_score": 84,
+    "entry_time": "2026-12-10T10:57:22+02:00",
+    "market": "EGX33",
+    "name": "النساجون الشرقيون للسجاد",
+    "sl_price": 22.47,
+    "symbol": "ORWE",
+    "tp_price": 27.78
   },
   "SAUD": {
     "entry_price": 22.57,
