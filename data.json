@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 09:23 Cairo",
+  "updated_at": "2026-12-11 12:30 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -15,8 +15,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.52,
-        "p_up_cal": 0.512,
+        "p_up_raw": 0.493,
+        "p_up_cal": 0.508,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -41,8 +41,8 @@
       "newsScore": 33,
       "newsCount": 1,
       "analog": {
-        "p_up_raw": 0.413,
-        "p_up_cal": 0.494,
+        "p_up_raw": 0.46,
+        "p_up_cal": 0.502,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -67,8 +67,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.547,
-        "p_up_cal": 0.517,
+        "p_up_raw": 0.553,
+        "p_up_cal": 0.518,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -93,8 +93,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.467,
-        "p_up_cal": 0.503,
+        "p_up_raw": 0.48,
+        "p_up_cal": 0.506,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -119,8 +119,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.487,
-        "p_up_cal": 0.507,
+        "p_up_raw": 0.54,
+        "p_up_cal": 0.516,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -145,8 +145,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.58,
-        "p_up_cal": 0.523,
+        "p_up_raw": 0.5,
+        "p_up_cal": 0.509,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -171,8 +171,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.467,
-        "p_up_cal": 0.503,
+        "p_up_raw": 0.427,
+        "p_up_cal": 0.496,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -197,8 +197,8 @@
       "newsScore": 0,
       "newsCount": 1,
       "analog": {
-        "p_up_raw": 0.407,
-        "p_up_cal": 0.493,
+        "p_up_raw": 0.453,
+        "p_up_cal": 0.501,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -223,8 +223,8 @@
       "newsScore": 33,
       "newsCount": 1,
       "analog": {
-        "p_up_raw": 0.467,
-        "p_up_cal": 0.503,
+        "p_up_raw": 0.553,
+        "p_up_cal": 0.518,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -249,8 +249,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.427,
-        "p_up_cal": 0.497,
+        "p_up_raw": 0.42,
+        "p_up_cal": 0.495,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -321,8 +321,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.48,
-        "p_up_cal": 0.506,
+        "p_up_raw": 0.533,
+        "p_up_cal": 0.515,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -347,8 +347,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.5,
-        "p_up_cal": 0.509,
+        "p_up_raw": 0.453,
+        "p_up_cal": 0.501,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -373,8 +373,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.46,
-        "p_up_cal": 0.502,
+        "p_up_raw": 0.533,
+        "p_up_cal": 0.515,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -399,8 +399,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.46,
-        "p_up_cal": 0.502,
+        "p_up_raw": 0.467,
+        "p_up_cal": 0.503,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -425,8 +425,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.493,
-        "p_up_cal": 0.508,
+        "p_up_raw": 0.473,
+        "p_up_cal": 0.504,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -477,8 +477,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.587,
-        "p_up_cal": 0.524,
+        "p_up_raw": 0.607,
+        "p_up_cal": 0.527,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -503,8 +503,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.413,
-        "p_up_cal": 0.494,
+        "p_up_raw": 0.407,
+        "p_up_cal": 0.493,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -529,8 +529,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.593,
-        "p_up_cal": 0.525,
+        "p_up_raw": 0.607,
+        "p_up_cal": 0.527,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -555,8 +555,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.367,
-        "p_up_cal": 0.486,
+        "p_up_raw": 0.427,
+        "p_up_cal": 0.496,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -581,8 +581,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.453,
-        "p_up_cal": 0.501,
+        "p_up_raw": 0.527,
+        "p_up_cal": 0.513,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -607,8 +607,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.393,
-        "p_up_cal": 0.491,
+        "p_up_raw": 0.447,
+        "p_up_cal": 0.5,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -633,8 +633,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.54,
-        "p_up_cal": 0.516,
+        "p_up_raw": 0.427,
+        "p_up_cal": 0.496,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -659,8 +659,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.487,
-        "p_up_cal": 0.507,
+        "p_up_raw": 0.6,
+        "p_up_cal": 0.526,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -685,8 +685,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.487,
-        "p_up_cal": 0.507,
+        "p_up_raw": 0.493,
+        "p_up_cal": 0.508,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -711,8 +711,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.5,
-        "p_up_cal": 0.509,
+        "p_up_raw": 0.547,
+        "p_up_cal": 0.517,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -737,8 +737,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.48,
-        "p_up_cal": 0.506,
+        "p_up_raw": 0.547,
+        "p_up_cal": 0.517,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -783,8 +783,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.493,
-        "p_up_cal": 0.508,
+        "p_up_raw": 0.507,
+        "p_up_cal": 0.51,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -809,8 +809,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.473,
-        "p_up_cal": 0.505,
+        "p_up_raw": 0.433,
+        "p_up_cal": 0.498,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -835,8 +835,8 @@
       "newsScore": 0,
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.46,
-        "p_up_cal": 0.502,
+        "p_up_raw": 0.467,
+        "p_up_cal": 0.503,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
