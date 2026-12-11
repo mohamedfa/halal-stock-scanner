@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 03:37 Cairo",
+  "updated_at": "2026-12-11 07:20 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -220,8 +220,8 @@
       "changeAbs": 0.08,
       "changePct": 0.33,
       "techScore": 84,
-      "newsScore": 24,
-      "newsCount": 2,
+      "newsScore": 33,
+      "newsCount": 1,
       "analog": {
         "p_up_raw": 0.467,
         "p_up_cal": 0.503,
@@ -229,11 +229,11 @@
         "n": 150,
         "lean": "NEUTRAL"
       },
-      "composite": 86,
+      "composite": 87,
       "band": "BUY",
       "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 53.4 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "وزير التخطيط يبحث مع «إي فاينانس» تطوير تطبيق «شارك» والخريطة التفاعلية للمشروعات التنموية (أموال الغد) | 2 خبر"
+      "newsSummary": "وزير التخطيط يبحث مع «إي فاينانس» تطوير تطبيق «شارك» والخريطة التفاعلية للمشروعات التنموية (أموال الغد) | 1 خبر"
     },
     {
       "ticker": "EFID",
