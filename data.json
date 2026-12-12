@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 12:30 Cairo",
+  "updated_at": "2026-12-12 09:20 Cairo",
   "stocks": [
     {
       "ticker": "EGAS",
@@ -38,8 +38,8 @@
       "changeAbs": 0.04,
       "changePct": 0.36,
       "techScore": 40,
-      "newsScore": 33,
-      "newsCount": 1,
+      "newsScore": 0,
+      "newsCount": 0,
       "analog": {
         "p_up_raw": 0.46,
         "p_up_cal": 0.502,
@@ -47,11 +47,11 @@
         "n": 150,
         "lean": "NEUTRAL"
       },
-      "composite": 43,
-      "band": "NEUTRAL",
-      "bandLabel": "محايد",
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
       "techSummary": "توصية TradingView (SELL) | RSI(1H): 42.3 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "«بالم هيلز للتمور» تستهدف رفع إنتاجها إلى 10 آلاف طن بحلول 2030 والتوسع في السوق البرازيلي (أموال الغد) | 1 خبر"
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "AMOC",
@@ -195,7 +195,7 @@
       "changePct": -2.25,
       "techScore": 80,
       "newsScore": 0,
-      "newsCount": 1,
+      "newsCount": 0,
       "analog": {
         "p_up_raw": 0.453,
         "p_up_cal": 0.501,
@@ -207,7 +207,7 @@
       "band": "BUY",
       "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 50.6 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "المصرية للاتصالات تعين نائبين للرئيس التنفيذي (أموال الغد) | 1 خبر"
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "EFIH",
@@ -220,8 +220,8 @@
       "changeAbs": 0.08,
       "changePct": 0.33,
       "techScore": 84,
-      "newsScore": 33,
-      "newsCount": 1,
+      "newsScore": 0,
+      "newsCount": 0,
       "analog": {
         "p_up_raw": 0.553,
         "p_up_cal": 0.518,
@@ -229,11 +229,11 @@
         "n": 150,
         "lean": "NEUTRAL"
       },
-      "composite": 87,
+      "composite": 84,
       "band": "BUY",
       "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 53.4 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "وزير التخطيط يبحث مع «إي فاينانس» تطوير تطبيق «شارك» والخريطة التفاعلية للمشروعات التنموية (أموال الغد) | 1 خبر"
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "EFID",
@@ -299,13 +299,13 @@
       "changePct": -0.45,
       "techScore": 31,
       "newsScore": 0,
-      "newsCount": 1,
+      "newsCount": 0,
       "analog": null,
       "composite": 31,
       "band": "STRONG_SELL",
       "bandLabel": "بيع قوي",
       "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 38.4 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "EFG Hermes advises Orascom Construction on completed OCI combination (Daily News Egypt) | 1 خبر"
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
       "ticker": "ETRS",
@@ -854,9 +854,9 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 322.24,
-      "changeAbs": -2.62,
-      "changePct": -0.81,
+      "price": 350.7,
+      "changeAbs": 4.77,
+      "changePct": 1.38,
       "techScore": 84,
       "newsScore": 0,
       "newsCount": 0,
@@ -864,7 +864,7 @@
       "composite": 84,
       "band": "BUY",
       "bandLabel": "شراء",
-      "techSummary": "توصية TradingView (BUY) | RSI(1H): 54.3 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 70.6 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
@@ -874,17 +874,17 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "رعاية صحية وأدوية",
-      "price": 1369.77,
-      "changeAbs": 2.28,
-      "changePct": 0.17,
-      "techScore": 35,
+      "price": 1374.62,
+      "changeAbs": 2.42,
+      "changePct": 0.18,
+      "techScore": 40,
       "newsScore": 0,
       "newsCount": 0,
       "analog": null,
-      "composite": 35,
+      "composite": 40,
       "band": "SELL",
       "bandLabel": "بيع",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 25.1 | زخم MACD هابط | السعر أدنى EMA20.",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 36.1 | زخم MACD هابط | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
@@ -894,17 +894,17 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "سيارات كهربائية وطاقة",
-      "price": 347.77,
-      "changeAbs": 1.65,
-      "changePct": 0.48,
-      "techScore": 41,
+      "price": 349.08,
+      "changeAbs": 0.2,
+      "changePct": 0.06,
+      "techScore": 46,
       "newsScore": 0,
       "newsCount": 0,
       "analog": null,
-      "composite": 41,
-      "band": "SELL",
-      "bandLabel": "بيع",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 29.6 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
+      "composite": 46,
+      "band": "NEUTRAL",
+      "bandLabel": "محايد",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 37.7 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
@@ -914,17 +914,17 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "تكنولوجيا وإلكترونيات",
-      "price": 341.39,
-      "changeAbs": -0.36,
-      "changePct": -0.11,
-      "techScore": 40,
+      "price": 338.45,
+      "changeAbs": -1.04,
+      "changePct": -0.31,
+      "techScore": 25,
       "newsScore": 0,
       "newsCount": 0,
       "analog": null,
-      "composite": 40,
-      "band": "SELL",
-      "bandLabel": "بيع",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 33.1 | زخم MACD هابط | السعر أدنى EMA20.",
+      "composite": 25,
+      "band": "STRONG_SELL",
+      "bandLabel": "بيع قوي",
+      "techSummary": "توصية TradingView (STRONG_SELL) | RSI(1H): 31.2 | زخم MACD هابط | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     },
     {
@@ -934,9 +934,9 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 125.52,
-      "changeAbs": -0.96,
-      "changePct": -0.76,
+      "price": 127.41,
+      "changeAbs": -0.28,
+      "changePct": -0.22,
       "techScore": 46,
       "newsScore": 0,
       "newsCount": 0,
@@ -944,7 +944,7 @@
       "composite": 46,
       "band": "NEUTRAL",
       "bandLabel": "محايد",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 33.1 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 42.5 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50)."
     }
   ]
