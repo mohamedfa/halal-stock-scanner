@@ -19,36 +19,6 @@
     "symbol": "AVGO",
     "tp_price": 363.91
   },
-  "EFID": {
-    "entry_price": 21.41,
-    "entry_score": 84,
-    "entry_time": "2026-12-08T22:30:34+02:00",
-    "market": "EGX33",
-    "name": "إيديتا للصناعات الغذائية (Edita)",
-    "sl_price": 19.91,
-    "symbol": "EFID",
-    "tp_price": 24.62
-  },
-  "EFIH": {
-    "entry_price": 24.0,
-    "entry_score": 84,
-    "entry_time": "2026-12-10T01:29:52+02:00",
-    "market": "EGX33",
-    "name": "إي فاينانس للاستثمارات المالية",
-    "sl_price": 22.32,
-    "symbol": "EFIH",
-    "tp_price": 27.6
-  },
-  "ETEL": {
-    "entry_price": 134.75,
-    "entry_score": 95,
-    "entry_time": "2026-12-08T22:30:34+02:00",
-    "market": "EGX33",
-    "name": "المصرية للاتصالات (Telecom Egypt)",
-    "sl_price": 125.32,
-    "symbol": "ETEL",
-    "tp_price": 154.96
-  },
   "ETRS": {
     "entry_price": 11.01,
     "entry_score": 84,
@@ -58,36 +28,6 @@
     "sl_price": 10.24,
     "symbol": "ETRS",
     "tp_price": 12.66
-  },
-  "FAIT": {
-    "entry_price": 48.2,
-    "entry_score": 84,
-    "entry_time": "2026-12-11T03:37:43+02:00",
-    "market": "EGX33",
-    "name": "بنك فيصل الإسلامي المصري",
-    "sl_price": 44.83,
-    "symbol": "FAIT",
-    "tp_price": 55.43
-  },
-  "GOUR": {
-    "entry_price": 13.96,
-    "entry_score": 84,
-    "entry_time": "2026-12-11T03:37:43+02:00",
-    "market": "EGX33",
-    "name": "جورميه إيجيبت",
-    "sl_price": 12.98,
-    "symbol": "GOUR",
-    "tp_price": 16.05
-  },
-  "ICFC": {
-    "entry_price": 27.44,
-    "entry_score": 78,
-    "entry_time": "2026-12-05T00:11:47+02:00",
-    "market": "EGX33",
-    "name": "الدولية للأسمدة والكيماويات",
-    "sl_price": 25.52,
-    "symbol": "ICFC",
-    "tp_price": 31.56
   },
   "IFAP": {
     "entry_price": 16.1,
