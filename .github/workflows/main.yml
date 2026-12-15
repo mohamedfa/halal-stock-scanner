@@ -1,51 +1,79 @@
 name: Halal Stock Scanner
 
+# Explicit UTC windows; the runtime gate uses Cairo local time.
+# Repeated ticks give a delayed or dropped run another chance within its slot.
 on:
   workflow_dispatch:
   schedule:
-    # البورصة المصرية (الأحد-الخميس): 10:15 ص، 12:15 م، 2:00 م بتوقيت القاهرة
-    - cron: '15 10,12 * * 0-4'
-      timezone: 'Africa/Cairo'
-    - cron: '0 14 * * 0-4'
-      timezone: 'Africa/Cairo'
-    # السوق الأمريكي (الإثنين-الجمعة): 5:00 م، 8:00 م، 10:30 م بتوقيت القاهرة
-    - cron: '0 17,20 * * 1-5'
-      timezone: 'Africa/Cairo'
-    - cron: '30 22 * * 1-5'
-      timezone: 'Africa/Cairo'
+    # نافذة البورصة المصرية (10:00-14:30 القاهرة): بتغطي الشتاء (UTC+2) والصيف (UTC+3)
+    - cron: '7,22,37,52 7-12 * * 0-4'
+    # نافذة السوق الأمريكي (16:30-23:00 القاهرة): بتغطي الشتاء والصيف
+    - cron: '7,22,37,52 13-21 * * 1-5'
 
 permissions:
   contents: write
 
+# تشغيل واحد بس في نفس الوقت، عشان مفيش رسالتين متزامنتين ومفيش تعارض في الدفع
+concurrency:
+  group: halal-scan-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   scan_and_alert:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      # البوابة بتشتغل قبل تثبيت أي مكتبة (ثانية واحدة) عشان القرعات اللي بره الجلسة
+      # تتخطى من غير ما تستهلك دقايق تشغيل
+      - name: Session gate
+        id: gate
+        run: python3 slot_gate.py
+
       - name: Set up Python 3.11
+        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-python@v6
         with:
           python-version: '3.11'
           cache: 'pip'
 
       - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
         run: |
           pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Claim the active slot before sending
+        id: claim
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python3 slot_gate.py --claim
+          if [ -f state/last_slots.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/last_slots.json
+            if ! git diff --staged --quiet; then
+              git commit -m "Claim scanner slot"
+              git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+            fi
+          fi
+
       - name: Run EGX33 & US Halal Stock Scanner
+        if: steps.claim.outputs.run == 'true'
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCAN_MARKET: ${{ steps.claim.outputs.markets }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          MY_PORTFOLIO: ${{ secrets.MY_PORTFOLIO }}
         run: python scanner.py
 
-      - name: Commit and push updated data.json for GitHub Pages
+      - name: Publish market data
+        if: steps.claim.outputs.run == 'true'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json positions.json
-          git diff --staged --quiet || (git commit -m "Update live market data.json + open positions" && git push)
+          git add data.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Update live market data.json"
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          fi

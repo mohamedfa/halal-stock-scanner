@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-رادار الأسهم الحلال ومحرك إشارات ثاندر (EGX 33 Shariah & US Halal - Spot Only)
-- يسحب مؤشرات TradingView في طلبين مجمعين (get_multiple_analysis).
+رادار الأسهم الشرعية (EGX 33 Shariah & US Halal - Spot Only)
+
+الكود بيرتب الأسهم ويقيّمها. مش بيعرف هو ماسك إيه، ومش بيقول "اشتري" أو "بيع":
+- يسحب مؤشرات TradingView في طلبين مجمعين (get_multiple_analysis) + وقت آخر شمعة (1H).
 - يسحب أخبار أموال الغد وDaily News Egypt، يحوّلها لرقم، ويدمجها بوزن صغير مع الدرجة الفنية.
 - يحفظ كل النتائج في data.json لتحديث موقع GitHub Pages تلقائياً.
-- يرسل الإشارات القوية إلى تليجرام.
-- يتتبع الصفقات المفتوحة في positions.json حتى يعرف متى يخرج منها بدل ما يبعت
-  إشارة بيع لكل سهم درجته واطية حتى لو مش ماسكه.
+- يرسل تقرير ترتيب ودرجات إلى تليجرام، ومعه تاريخ الجلسة اللي الأسعار جاية منها.
+- لو مصدر فشل، الرسالة بتقول أنهي مصدر فشل بدل ما تسكت.
 
-قواعد الإشارة (النسخة اللي اتاختبرت على البيانات التاريخية):
-  • دخول عند الدرجة المركبة >= 72، وصفقة واحدة مفتوحة لكل سهم في نفس الوقت.
-  • خروج عند الدرجة المركبة <= 42، أو عند هدف +15%، أو وقف -7%، أو بعد 60 شمعة (1H).
-  • 89% من الصفقات في الاختبار خرجت بإشارة الدرجة، والهدف 15% اتحقق في 7.5% بس،
-    وده سبب إن الهدف الصغير 4.5% والوقف 2% كانوا بيقتلوا النظام.
+الفئات الخمس (نفس أرقام النسخة المختبرة، ومفيش أي تتبع لصفقات):
+  • 90 وفوق: شراء قوي | 72-89: شراء | 43-71: محايد | 33-42: بيع | 32 وتحت: بيع قوي.
+  • الفئة دي ترتيب للسهم في اللحظة دي، مش أمر تنفيذ ولا نصيحة بيع لسهم ماسكه.
 """
-
 from datetime import datetime, timezone, timedelta
 import json
 import os
 import re
+import sys
+import traceback
+from slot_gate import MARKETS, pick_slot
 import requests
 from tradingview_ta import get_multiple_analysis, Interval
 
@@ -96,16 +97,16 @@ US_HALAL_STOCKS = [
 # وزن الأخبار صغير: الأخبار بتتسعّر في نفس يوم نزولها (اختبار 1386 خبر 2023-2026)، فأقصى تأثير ±8 نقاط.
 NEWS_WEIGHT = float(os.getenv("NEWS_WEIGHT", "0.16"))  # 0.16 × (±50) = ±8 نقطة
 
-# --- قواعد الإشارة (النسخة المختبرة: هدف 15% / وقف 7% / خروج بالدرجة أو بالمدة) ---
-ENTRY_SCORE = int(os.getenv("ENTRY_SCORE", "72"))
-EXIT_SCORE = int(os.getenv("EXIT_SCORE", "42"))
-TAKE_PROFIT_PCT = float(os.getenv("TAKE_PROFIT_PCT", "15.0"))
-STOP_LOSS_PCT = float(os.getenv("STOP_LOSS_PCT", "7.0"))
-MAX_HOLD_CANDLES = int(os.getenv("MAX_HOLD_CANDLES", "60"))
-POSITIONS_FILE = os.getenv("POSITIONS_FILE", "positions.json")
+# --- حدود الفئات الخمس (نفس الأرقام المختبرة: 90 / 72 / 42 / 32) ---
+# دي حدود تصنيف السهم في الترتيب، مفيش هنا أي هدف ربح أو وقف خسارة أو مدة صفقة.
+BAND_STRONG_BUY = int(os.getenv("BAND_STRONG_BUY", "90"))
+BAND_BUY = int(os.getenv("ENTRY_SCORE", "72"))
+BAND_SELL = int(os.getenv("EXIT_SCORE", "42"))
+BAND_STRONG_SELL = int(os.getenv("BAND_STRONG_SELL", "32"))
 
-# مواعيد التداول بتوقيت القاهرة، عشان نحسب الشمعات (1H) اللي الصفقة قعدتها فعلاً
-# من غير ما نحسب الليل والأجازات. weekday: الإثنين = 0 ... الأحد = 6.
+# مواعيد التداول بتوقيت القاهرة. بنستخدمها عشان نعرف الجلسة اللي الأرقام جاية منها،
+# ونمنع إن أرقام جلسة مقفولة تتعرض على إنها جلسة النهاردة.
+# weekday: الإثنين = 0 ... الأحد = 6.
 MARKET_SESSIONS = {
     "EGX33": {"days": {6, 0, 1, 2, 3}, "open": (10, 0), "close": (14, 30)},   # الأحد-الخميس
     "US_HALAL": {"days": {0, 1, 2, 3, 4}, "open": (16, 30), "close": (23, 0)},  # الإثنين-الجمعة
@@ -120,29 +121,64 @@ TG_CHAT_ID = os.getenv("TG_CHAT_ID", "").strip()
 # ==============================================================================
 # 2. سحب المؤشرات الفنية في طلب واحد لكل سوق
 # ==============================================================================
-def fetch_market_technicals(stocks: list[dict], screener: str) -> dict[str, dict]:
+def fetch_market_technicals(stocks: list[dict], screener: str) -> tuple[dict, dict]:
+    """يرجع (بيانات كل سهم، حالة المصدر).
+
+    الحالة بتقول بصراحة: المصدر رجع بيانات ولا فشل، ووقت آخر شمعة (1H) اللي الأرقام دي
+    جاية منه — مش وقت تشغيل الكود.
+    """
     results = {}
+    meta = {
+        "ok": False,
+        "error": None,
+        "candle_time": None,   # datetime UTC لآخر شمعة راجعة من المصدر
+        "requested": len(stocks),
+        "returned": 0,
+        "missing": [],
+    }
     symbols = [f"{s['exchange']}:{s['symbol']}".upper() for s in stocks]
     try:
+        # "time" عمود إضافي من TradingView بيرجع وقت شمعة الساعة اللي الأرقام جاية منها.
         bulk_data = get_multiple_analysis(
             screener=screener,
             interval=Interval.INTERVAL_1_HOUR,
-            symbols=symbols
+            symbols=symbols,
+            additional_indicators=["time"],
+            timeout=20,
         )
     except Exception as exc:
+        meta["error"] = f"{type(exc).__name__}: {exc}"
         print(f"[WARN] تعذر السحب المجمع من TradingView لسوق {screener}: {exc}")
-        return results
+        return results, meta
 
+    if not bulk_data:
+        meta["error"] = "التريدينج فيو رجع رد فاضي من غير أي سهم"
+        print(f"[WARN] رد TradingView لسوق {screener} جه فاضي.")
+        return results, meta
+
+    candle_stamps = []
     for s in stocks:
         key = f"{s['exchange']}:{s['symbol']}".upper()
         analysis = bulk_data.get(key)
         if not analysis:
+            meta["missing"].append(s["symbol"])
             continue
 
         ind = analysis.indicators
         close_price = float(ind.get("close") or 0.0)
         if close_price <= 0:
+            meta["missing"].append(s["symbol"])
             continue
+
+        bar_ts = ind.get("time")
+        try:
+            stamp = datetime.fromtimestamp(int(bar_ts), tz=timezone.utc)
+            if stamp.year < 2000 or stamp > datetime.now(timezone.utc):
+                raise ValueError("Invalid candle timestamp")
+        except (TypeError, ValueError, OverflowError, OSError):
+            meta["missing"].append(s["symbol"])
+            continue
+        candle_stamps.append(int(bar_ts))
 
         open_price = float(ind.get("open") or close_price)
         change_pct = float(ind.get("change") if ind.get("change") is not None else ((close_price - open_price) / open_price * 100 if open_price else 0.0))
@@ -177,6 +213,7 @@ def fetch_market_technicals(stocks: list[dict], screener: str) -> dict[str, dict
 
         results[s["symbol"]] = {
             "price": round(close_price, 2),
+            "candle_at": stamp.astimezone(CAIRO_TZ).isoformat(),
             "changeAbs": round(change_abs, 2),
             "changePct": round(change_pct, 2),
             "rsi": round(rsi, 1),
@@ -185,7 +222,13 @@ def fetch_market_technicals(stocks: list[dict], screener: str) -> dict[str, dict
             "tech_summary": f"توصية TradingView ({rec}) | RSI(1H): {round(rsi, 1)} | {macd_text} | السعر {ema_text}."
         }
 
-    return results
+    meta["returned"] = len(results)
+    meta["ok"] = bool(results)
+    if candle_stamps:
+        meta["candle_time"] = datetime.fromtimestamp(max(candle_stamps), tz=timezone.utc)
+    if not results:
+        meta["error"] = meta["error"] or "التريدينج فيو رد، بس مفيش سهم رجع بسعر صالح"
+    return results, meta
 
 
 # ==============================================================================
@@ -276,9 +319,14 @@ def alias_in_title(alias_norm: str, title_norm: str) -> bool:
     return alias_norm in title_norm
 
 
-def fetch_recent_posts(source: dict, since_utc: datetime, max_pages: int = 5) -> list[dict]:
-    """كل المقالات المنشورة من since_utc (WordPress REST API، مفتوح ومن غير مفتاح)."""
+def fetch_recent_posts(source: dict, since_utc: datetime, max_pages: int = 5) -> tuple[list[dict], bool]:
+    """كل المقالات المنشورة من since_utc (WordPress REST API، مفتوح ومن غير مفتاح).
+
+    بيرجع (المقالات، هل المصدر رد بنجاح؟). لازم نفرّق بين "المصدر رد ومفيش أخبار"
+    و"المصدر نفسه وقع" — التانية لازم تتقال في الرسالة.
+    """
     posts = []
+    ok = False
     for page in range(1, max_pages + 1):
         try:
             resp = requests.get(
@@ -296,17 +344,27 @@ def fetch_recent_posts(source: dict, since_utc: datetime, max_pages: int = 5) ->
             )
         except Exception as exc:
             print(f"[WARN] تعذر سحب أخبار {source['name']}: {exc}")
-            break
+            return posts, False
         if resp.status_code != 200:
-            # 400 على صفحة بعد آخر صفحة معناها انتهت النتائج
             if page == 1:
                 print(f"[WARN] {source['name']} رجع الحالة {resp.status_code}.")
-            break
+                break
+            if resp.status_code == 400:
+                try:
+                    if resp.json().get("code") == "rest_post_invalid_page_number":
+                        break
+                except (AttributeError, ValueError):
+                    pass
+            return posts, False
         try:
             batch = resp.json()
         except Exception:
-            break
-        if not isinstance(batch, list) or not batch:
+            print(f"[WARN] {source['name']} رجع رد مش صالح (مش JSON).")
+            return posts, False
+        if not isinstance(batch, list):
+            return posts, False
+        ok = True
+        if not batch:
             break
         for p in batch:
             try:
@@ -322,7 +380,7 @@ def fetch_recent_posts(source: dict, since_utc: datetime, max_pages: int = 5) ->
             })
         if len(batch) < 100:
             break
-    return posts
+    return posts, ok
 
 
 def headline_sentiment(text_norm: str) -> int:
@@ -332,18 +390,28 @@ def headline_sentiment(text_norm: str) -> int:
     return max(-3, min(3, pos - neg))
 
 
-def score_news(stocks: list[dict], now_utc: datetime) -> dict[str, tuple[int, str, int]]:
-    """يرجع {الرمز: (درجة الأخبار من -100 إلى +100، ملخص، عدد الأخبار المطابقة)}.
+def score_news(stocks: list[dict], now_utc: datetime) -> tuple[dict, dict]:
+    """يرجع ({الرمز: (درجة الأخبار من -100 إلى +100، ملخص، عدد الأخبار)}, حالة المصادر).
 
-    مفيش خبر مطابق = (0، ...، 0) يعني محايد 50 بعد التحويل، مش 75 زي النسخة القديمة.
-    الأخبار الأحدث أثقل (نص عمرها NEWS_HALF_LIFE_HOURS ساعة)، لأن الاختبار أثبت إن السعر
-    بيتسعّر في يوم الخبر نفسه.
+    مفيش خبر مطابق = (0، ...، 0) يعني محايد 50 بعد التحويل.
+    الأخبار الأحدث أثقل (نص عمرها NEWS_HALF_LIFE_HOURS ساعة).
     """
     since = now_utc - timedelta(hours=NEWS_LOOKBACK_HOURS)
     posts = []
+    sources_status = []
     for src in NEWS_SOURCES:
-        posts.extend(fetch_recent_posts(src, since))
+        got, ok = fetch_recent_posts(src, since)
+        posts.extend(got)
+        sources_status.append({"name": src["name"], "posts": len(got), "ok": ok})
+        print(f"[INFO] {src['name']}: {len(got)} مقال (المصدر {'شغال' if ok else 'فشل'}).")
     print(f"[INFO] تم سحب {len(posts)} مقال خلال آخر {NEWS_LOOKBACK_HOURS:g} ساعة.")
+
+    news_meta = {
+        "ok": any(s["ok"] for s in sources_status),
+        "sources": sources_status,
+        "posts": len(posts),
+        "failed": [s["name"] for s in sources_status if not s["ok"]],
+    }
 
     prepared = [(p, normalize_text(p["title"]), normalize_text(p["title"] + " " + p["excerpt"])) for p in posts]
     results = {}
@@ -370,16 +438,13 @@ def score_news(stocks: list[dict], now_utc: datetime) -> dict[str, tuple[int, st
         top = max(matched, key=lambda m: m[0]["time"])[0]
         title = re.sub(r"<[^>]+>", "", top["title"]).replace("&#8217;", "'").replace("&amp;", "&").strip()
         results[sym] = (score, f"{title[:130]} ({top['source']}) | {len(matched)} خبر", len(matched))
-    return results
+    return results, news_meta
 
 
 # ==============================================================================
 # 3-ب. تحويل الدرجة المركبة لخمس فئات
 # ==============================================================================
-BAND_STRONG_BUY = int(os.getenv("BAND_STRONG_BUY", "90"))
-BAND_BUY = ENTRY_SCORE   # 72: نفس حد الدخول المختبر
-BAND_SELL = EXIT_SCORE   # 42: نفس حد الخروج المختبر
-BAND_STRONG_SELL = int(os.getenv("BAND_STRONG_SELL", "32"))
+# الحدود الأربعة معرّفة فوق مرة واحدة. الفئة دي تصنيف، مش قاعدة دخول أو خروج.
 
 
 def score_band(composite: int) -> tuple[str, str, str]:
@@ -406,108 +471,95 @@ def combine_scores(tech_score: int, news_score: int) -> int:
 
 
 # ==============================================================================
-# 4. تتبع الصفقات المفتوحة (positions.json) وحساب مدة الصفقة بالشمعات
+# 4. الجلسة اللي الأرقام جاية منها (من وقت الشمعة، مش من وقت التشغيل)
 # ==============================================================================
-def load_positions(path: str = None) -> dict:
-    path = path or POSITIONS_FILE
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        if isinstance(data, dict):
-            return data
-        print(f"[WARN] ملف {path} مش بالشكل المتوقع (dict)؛ هبدأ من جديد.")
-    except FileNotFoundError:
-        print(f"[INFO] مفيش ملف {path}؛ أول تشغيل هيبدأ تتبع صفقات جديد.")
-    except Exception as exc:
-        print(f"[WARN] تعذر قراءة {path}: {exc}")
-    return {}
+def previous_trading_day(day, cfg: dict):
+    """آخر يوم تداول قبل اليوم ده."""
+    d = day - timedelta(days=1)
+    for _ in range(10):
+        if d.weekday() in cfg["days"]:
+            return d
+        d -= timedelta(days=1)
+    return d
 
 
-def save_positions(positions: dict, path: str = None) -> None:
-    path = path or POSITIONS_FILE
-    try:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(positions, f, ensure_ascii=False, indent=2, sort_keys=True)
-        print(f"[OK] تم حفظ {len(positions)} صفقة مفتوحة في {path}.")
-    except Exception as exc:
-        print(f"[ERROR] تعذر حفظ {path}: {exc}")
+def expected_session_date(now: datetime, cfg: dict):
+    """الجلسة المتوقعة دلوقتي: جلسة النهاردة لو السوق فتح خلاص، وغير كده آخر جلسة قبله."""
+    today = now.date()
+    if today.weekday() in cfg["days"] and (now.hour, now.minute) >= cfg["open"]:
+        return today
+    return previous_trading_day(today, cfg)
 
 
-def parse_dt(value) -> datetime | None:
-    if not value:
-        return None
-    try:
-        dt = datetime.fromisoformat(str(value))
-    except Exception:
-        return None
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=CAIRO_TZ)
-    return dt
+def session_state(market_code: str, candle_time, now: datetime) -> dict:
+    """حالة جلسة سوق واحد، مبنية على وقت آخر شمعة راجعة من المصدر (مش على وقت التشغيل)."""
+    cfg = MARKET_SESSIONS.get(market_code, {})
+    candle_cairo = candle_time.astimezone(CAIRO_TZ) if candle_time else None
+    session_date = candle_cairo.date() if candle_cairo else None
+    is_trading_day = now.weekday() in cfg.get("days", set())
+    is_open = bool(cfg) and is_trading_day and cfg["open"] <= (now.hour, now.minute) < cfg["close"]
+    expected = expected_session_date(now, cfg) if cfg else None
+    stale = bool(session_date and expected and session_date < expected)
+    return {
+        "candle_cairo": candle_cairo,
+        "session_date": session_date,
+        "expected_date": expected,
+        "is_open": is_open,
+        "stale": stale,
+        "has_stamp": candle_cairo is not None,
+    }
 
 
-def count_trading_hours(start: datetime, end: datetime, market_code: str) -> float:
-    """عدد ساعات التداول بين وقتين = عدد شمعات 1H اللي الصفقة قعدتها فعلاً.
-
-    الشمعة الواحدة على فريم الساعة = ساعة تداول واحدة، فبنستثني الليل والأجازات
-    بدل ما نحسب الوقت الكامل على الساعة (اللي هيكمّل 60 شمعة في ٣ أيام غلط).
-    """
-    cfg = MARKET_SESSIONS.get(market_code)
-    if end <= start:
-        return 0.0
-    if not cfg:
-        return (end - start).total_seconds() / 3600.0
-
-    start_c = start.astimezone(CAIRO_TZ)
-    end_c = end.astimezone(CAIRO_TZ)
-    total = 0.0
-    day = start_c.date()
-    last_day = end_c.date()
-    guard = 0
-    while day <= last_day and guard < 400:
-        guard += 1
-        if day.weekday() in cfg["days"]:
-            win_start = datetime(day.year, day.month, day.day, cfg["open"][0], cfg["open"][1], tzinfo=CAIRO_TZ)
-            win_end = datetime(day.year, day.month, day.day, cfg["close"][0], cfg["close"][1], tzinfo=CAIRO_TZ)
-            lo = max(start_c, win_start)
-            hi = min(end_c, win_end)
-            if hi > lo:
-                total += (hi - lo).total_seconds() / 3600.0
-        day += timedelta(days=1)
-    return total
+def session_stamp_line(market_label: str, state: dict) -> str:
+    """سطر تاريخ الجلسة + تحذير لو الأرقام مش من الجلسة الحالية."""
+    if not state["has_stamp"]:
+        return (f"📅 {market_label}: المصدر مارجعش وقت آخر شمعة، "
+                f"فمفيش تاريخ جلسة مؤكد للأرقام دي.")
+    d = state["session_date"]
+    line = (f"📅 {market_label}: أرقام جلسة {d.isoformat()} (أحدث تاريخ متاح) "
+            f"(أحدث شمعة 1H: {state['candle_cairo']:%H:%M} القاهرة)")
+    if state["stale"]:
+        line += (f"\n   ⚠️ دي مش أرقام جلسة النهاردة: أحدث شمعة متاحة من {d.isoformat()} "
+                 f"والمفروض تكون من {state['expected_date'].isoformat()}.")
+        if not state["is_open"]:
+            line += " والسوق مقفول دلوقتي."
+    elif not state["is_open"]:
+        line += "\n   ⏸ السوق مقفول دلوقتي، والأرقام دي من آخر جلسة مفتوحة."
+    return line
 
 
 # ==============================================================================
-# 5. بناء بيانات الموقع data.json وإشارات الدخول والخروج
+# 5. بناء صفوف data.json وتجهيز التقرير
 # ==============================================================================
-def build_dashboard_and_signals(stocks: list[dict], tech_map: dict, news_results: dict,
-                                is_egypt: bool, positions: dict, now: datetime) -> tuple[list[dict], list[dict]]:
+def build_rows(stocks: list[dict], tech_map: dict, news_results: dict, is_egypt: bool) -> list[dict]:
+    """يبني صف لكل سهم للرسالة وللموقع. مفيش أي تتبع صفقات ولا دخول/خروج هنا."""
     currency = "EGP" if is_egypt else "USD"
     curr_ar = "ج.م" if is_egypt else "$"
     market_code = "EGX33" if is_egypt else "US_HALAL"
     market_name = "EGX 33 Shariah" if is_egypt else "US Halal (AAOIFI)"
 
-    dashboard_rows = []
-    actionable_signals = []
-
+    rows = []
     for item in stocks:
         sym = item["symbol"]
         ta = tech_map.get(sym)
         if not ta:
             continue
 
-        news_score, news_summary, news_count = news_results.get(sym, (0, "لا توجد أخبار للسهم (محايد 50).", 0))
+        news_score, news_summary, news_count = news_results.get(
+            sym, (0, "لا توجد أخبار للسهم (محايد 50).", 0))
         composite = combine_scores(ta["tech_score"], news_score)
         band_code, band_ar, band_icon = score_band(composite)
-        price = ta["price"]
 
-        dashboard_rows.append({
+        rows.append({
+            # حقول الموقع (data.json) زي ما هي
             "ticker": sym,
             "code": f"{sym}.CA" if is_egypt else f"{item['exchange']}:{sym}",
             "name": item["name"],
             "market": market_code,
             "currency": currency,
             "sector": item["sector"],
-            "price": price,
+            "price": ta["price"],
+            "candleAt": ta["candle_at"],
             "changeAbs": ta["changeAbs"],
             "changePct": ta["changePct"],
             "techScore": ta["tech_score"],
@@ -519,90 +571,17 @@ def build_dashboard_and_signals(stocks: list[dict], tech_map: dict, news_results
             "bandLabel": band_ar,
             "techSummary": ta["tech_summary"],
             "newsSummary": news_summary,
-        })
-
-        base = {
-            "symbol": sym,
-            "name": item["name"],
-            "market": market_name,
+            # حقول إضافية للرسالة
             "market_code": market_code,
-            "currency": curr_ar,
-            "price": price,
+            "market_name": market_name,
+            "currencyAr": curr_ar,
             "rsi": ta["rsi"],
             "tv_rec": ta["tv_rec"],
-            "tech_score": ta["tech_score"],
-            "news_score": news_score,
-            "news_summary": news_summary,
-            "news_count": news_count,
-            "analog_text": analog_text(sym),
-            "composite": composite,
-            "band": band_code,
             "band_ar": band_ar,
             "band_icon": band_icon,
-        }
-
-        position = positions.get(sym)
-
-        if position:
-            # ===== فيه صفقة مفتوحة على السهم: نشوف هل خرجنا ولا لسه =====
-            entry_price = float(position.get("entry_price") or 0.0)
-            entry_time = parse_dt(position.get("entry_time"))
-            pnl_pct = ((price - entry_price) / entry_price * 100) if entry_price > 0 else 0.0
-            candles_held = count_trading_hours(entry_time, now, market_code) if entry_time else 0.0
-
-            exit_reason = None
-            if entry_price > 0 and pnl_pct >= TAKE_PROFIT_PCT:
-                exit_reason = f"وصلت للهدف +{TAKE_PROFIT_PCT:g}%"
-            elif entry_price > 0 and pnl_pct <= -STOP_LOSS_PCT:
-                exit_reason = f"كسرت وقف الخسارة -{STOP_LOSS_PCT:g}%"
-            elif composite <= EXIT_SCORE:
-                exit_reason = f"الدرجة المركبة نزلت لـ{composite} (حد الخروج {EXIT_SCORE})"
-            elif candles_held >= MAX_HOLD_CANDLES:
-                exit_reason = f"قعدت {int(candles_held)} شمعة (الحد {MAX_HOLD_CANDLES} شمعة 1H)"
-
-            if exit_reason:
-                actionable_signals.append({
-                    **base,
-                    "tp_price": round(entry_price * (1 + TAKE_PROFIT_PCT / 100.0), 2) if entry_price else None,
-                    "sl_price": round(entry_price * (1 - STOP_LOSS_PCT / 100.0), 2) if entry_price else None,
-                    "signal_type": "SELL",
-                    "signal_ar": f"{band_icon} {band_ar} - خروج من الصفقة (بيع ما تملكه)",
-                    "kind": "EXIT",
-                    "exit_reason": exit_reason,
-                    "entry_price": entry_price,
-                    "entry_time": position.get("entry_time"),
-                    "pnl_pct": round(pnl_pct, 2),
-                    "candles_held": int(candles_held),
-                })
-                positions.pop(sym, None)
-            continue
-
-        # ===== مفيش صفقة على السهم: إشارة دخول لو الدرجة عدّت الحد =====
-        if composite >= ENTRY_SCORE:
-            actionable_signals.append({
-                **base,
-                "tp_price": round(price * (1 + TAKE_PROFIT_PCT / 100.0), 2),
-                "sl_price": round(price * (1 - STOP_LOSS_PCT / 100.0), 2),
-                "signal_type": "BUY",
-                "signal_ar": f"{band_icon} {band_ar} - دخول (Buy Spot)",
-                "kind": "ENTRY",
-                "entry_price": price,
-                "entry_time": now.isoformat(timespec="seconds"),
-                "pnl_pct": 0.0,
-                "candles_held": 0,
-            })
-            positions[sym] = {
-                "symbol": sym,
-                "name": item["name"],
-                "market": market_code,
-                "entry_price": price,
-                "entry_time": now.isoformat(timespec="seconds"),
-                "entry_score": composite,
-                "tp_price": round(price * (1 + TAKE_PROFIT_PCT / 100.0), 2),
-                "sl_price": round(price * (1 - STOP_LOSS_PCT / 100.0), 2),
-            }
-
-    return dashboard_rows, actionable_signals
+            "analog_text": analog_text(sym),
+        })
+    return rows
 
 
 BAND_ORDER = [("STRONG_BUY", "🟢🟢 شراء قوي"), ("BUY", "🟢 شراء"), ("NEUTRAL", "⚪ محايد"),
@@ -624,13 +603,18 @@ def send_telegram_message(text: str) -> None:
         print(text)
         return
 
+    market = os.getenv("SCAN_MARKET")
+    if market not in MARKETS or pick_slot(datetime.now(CAIRO_TZ), MARKETS[market])[0] is None:
+        print("[INFO] لم يُرسل التقرير خارج جلسة التداول المحددة.")
+        return
+
     url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
     # حد تليجرام 4096 حرف للرسالة: نقسم على حدود الأسطر
     chunks, cur = [], ""
     for line in text.split("\n"):
         if len(cur) + len(line) + 1 > 3800 and cur:
             chunks.append(cur)
-            cur = ""
+            cur = "\n".join(text.splitlines()[:4]) + "\n"
         cur += line + "\n"
     if cur.strip():
         chunks.append(cur)
@@ -642,135 +626,154 @@ def send_telegram_message(text: str) -> None:
             else:
                 print(f"[ERROR] فشل إرسال تليجرام: {resp.text}")
         except Exception as exc:
-            print(f"[ERROR] خطأ أثناء الاتصال بتليجرام: {exc}")
+            print(f"[ERROR] خطأ أثناء الاتصال بتليجرام: {type(exc).__name__}")
+
+
+def source_status_lines(egx_meta: dict, us_meta: dict, news_meta: dict, analog_error) -> list[str]:
+    """سطر لكل مصدر: شغال ولا فشل. ده اللي بيمنع إن الفشل يبان كأنه سكوت."""
+    lines = ["🔧 حالة المصادر:"]
+    for label, meta in (("EGX", egx_meta), ("US", us_meta)):
+        if meta["ok"]:
+            extra = ""
+            if meta["missing"]:
+                extra = f"، ناقص {len(meta['missing'])}: {' '.join(meta['missing'])}"
+            lines.append(f"• الأسعار {label} (TradingView): ✅ {meta['returned']}/{meta['requested']} سهم{extra}")
+        else:
+            lines.append(f"• الأسعار {label} (TradingView): ❌ فشل — {meta['error'] or 'مفيش رد من المصدر'}")
+
+    parts = [f"{s['name']} {'✅' if s['ok'] else '❌'} {s['posts']} خبر" for s in news_meta["sources"]]
+    if news_meta["ok"]:
+        lines.append(f"• الأخبار: {' | '.join(parts)} — إجمالي {news_meta['posts']} خبر في آخر {NEWS_LOOKBACK_HOURS:g} ساعة")
+        if news_meta["failed"]:
+            lines.append(f"   ⚠️ مصدر أخبار فشل: {'، '.join(news_meta['failed'])} — الأخبار جاية من الباقي بس.")
+    else:
+        names = "، ".join(s["name"] for s in news_meta["sources"])
+        lines.append(f"• الأخبار: ❌ كل المصادر فشلت ({names}) — الدرجة المركبة دي فنية بس، "
+                     f"والأخبار مش داخلة فيها خالص.")
+
+    if analog_error:
+        lines.append(f"• الحالات المشابهة: ❌ متعطلة — {analog_error}")
+    else:
+        lines.append(f"• الحالات المشابهة: ✅ شغالة على {len(ANALOG)} سهم مصري")
+    return lines
+
+
+def market_section(rows: list[dict], meta: dict, market_label: str) -> list[str]:
+    """قسم سوق واحد: أسهم فوق حد الشراء، أو سبب إن مفيش ترتيب."""
+    lines = []
+    if not rows:
+        lines.append(f"\n❌ {market_label}: مفيش ترتيب للسوق ده في الجولة دي — "
+                     f"مصدر الأسعار مارجعش بيانات ({meta['error'] or 'سبب غير معروف'}).")
+        return lines
+
+    qualified = sorted([r for r in rows if r["composite"] >= BAND_BUY], key=lambda r: -r["composite"])
+    lines.append(f"\n🏆 {market_label}: {len(rows)} سهم اتقيّموا")
+    if not qualified:
+        top = sorted(rows, key=lambda r: -r["composite"])[:3]
+        top_txt = " | ".join(f"{r['ticker']} {r['composite']}" for r in top)
+        lines.append(f"مفيش سهم عدّى حد الشراء ({BAND_BUY}). أعلى {len(top)}: {top_txt}")
+        return lines
+
+    lines.append(f"أسهم فوق حد الشراء ({BAND_BUY}):")
+    for r in qualified[:8]:
+        lines.append(
+            f"\n{r['band_icon']} {r['band_ar']} — {r['ticker']} ({r['name']}) — {r['composite']}/100\n"
+            f"• جلسة السهم: {r['candleAt'][:10]} | السعر: {r['price']} {r['currencyAr']} ({r['changePct']:+.2f}%) | RSI(1H): {r['rsi']} | TradingView: {r['tv_rec']}\n"
+            f"• الدرجة: فني {r['techScore']} | أخبار {r['newsScore']:+d} ({r['newsCount']} خبر)\n"
+            f"• الخبر: {r['newsSummary']}\n"
+            f"• {r['analog_text']}"
+        )
+    if len(qualified) > 8:
+        lines.append(f"\nوفيه {len(qualified) - 8} سهم كمان فوق {BAND_BUY}، كلهم في تصنيف الأسهم تحت.")
+    return lines
 
 
 def main() -> None:
     now = datetime.now(CAIRO_TZ)
-    positions = load_positions()
 
     print("=== 1. سحب المؤشرات الفنية لمصر وأمريكا (طلبان فقط) ===")
-    egx_tech = fetch_market_technicals(EGX33_SHARIAH_STOCKS, screener="egypt")
-    us_tech = fetch_market_technicals(US_HALAL_STOCKS, screener="america")
+    egx_tech, egx_meta = fetch_market_technicals(EGX33_SHARIAH_STOCKS, screener="egypt")
+    us_tech, us_meta = fetch_market_technicals(US_HALAL_STOCKS, screener="america")
 
     print("=== 1-ب. الحالات المشابهة (بيانات يومية، الأسهم المصرية) ===")
-    if analog is not None:
+    analog_error = None
+    if analog is None:
+        analog_error = "مكتبات الطبقة مش متاحة على السيرفر"
+    else:
         try:
             ANALOG.update(analog.analog_stats([s["symbol"] for s in EGX33_SHARIAH_STOCKS]))
             print(f"[OK] طبقة الحالات المشابهة اشتغلت على {len(ANALOG)} سهم.")
         except Exception as exc:
+            analog_error = f"{type(exc).__name__}: {exc}"
             print(f"[WARN] تعذر حساب الحالات المشابهة: {exc}")
+        if not ANALOG and not analog_error:
+            analog_error = "الطبقة رجعت من غير أي سهم (البيانات مش كفاية)"
 
     print("=== 2. سحب الأخبار وتحويلها لدرجة (أموال الغد + Daily News Egypt) ===")
     try:
-        news_results = score_news(EGX33_SHARIAH_STOCKS + US_HALAL_STOCKS, now.astimezone(timezone.utc))
+        news_results, news_meta = score_news(
+            EGX33_SHARIAH_STOCKS + US_HALAL_STOCKS, now.astimezone(timezone.utc))
     except Exception as exc:
-        print(f"[WARN] تعذر حساب درجة الأخبار، الكل محايد: {exc}")
+        print(f"[WARN] تعذر حساب درجة الأخبار: {exc}")
         news_results = {}
+        news_meta = {
+            "ok": False,
+            "sources": [{"name": s["name"], "posts": 0, "ok": False} for s in NEWS_SOURCES],
+            "posts": 0,
+            "failed": [s["name"] for s in NEWS_SOURCES],
+        }
 
-    egx_rows, egx_sigs = build_dashboard_and_signals(EGX33_SHARIAH_STOCKS, egx_tech, news_results, True, positions, now)
-    us_rows, us_sigs = build_dashboard_and_signals(US_HALAL_STOCKS, us_tech, news_results, False, positions, now)
-
+    egx_rows = build_rows(EGX33_SHARIAH_STOCKS, egx_tech, news_results, True)
+    us_rows = build_rows(US_HALAL_STOCKS, us_tech, news_results, False)
     all_rows = egx_rows + us_rows
+
+    egx_state = session_state("EGX33", egx_meta["candle_time"], now)
+    us_state = session_state("US_HALAL", us_meta["candle_time"], now)
+
     if all_rows:
-        now_cairo = now.strftime("%Y-%m-%d %H:%M Cairo")
         with open("data.json", "w", encoding="utf-8") as f:
-            json.dump({"updated_at": now_cairo, "stocks": all_rows}, f, ensure_ascii=False, indent=2)
-        print(f"[OK] تم تحديث data.json ببيانات {len(all_rows)} سهماً بتاريخ {now_cairo}.")
+            json.dump({
+                "updated_at": now.strftime("%Y-%m-%d %H:%M Cairo"),
+                "sessions": {
+                    "EGX33": egx_state["session_date"].isoformat() if egx_state["session_date"] else None,
+                    "US_HALAL": us_state["session_date"].isoformat() if us_state["session_date"] else None,
+                },
+                "stocks": all_rows,
+            }, f, ensure_ascii=False, indent=2)
+        print(f"[OK] تم تحديث data.json ببيانات {len(all_rows)} سهماً.")
 
-    actionable_signals = sorted(egx_sigs + us_sigs, key=lambda x: (x["kind"] != "EXIT", -x["composite"]))
-    save_positions(positions)
-
-    # متابعة محفظة المستخدم الفعلية (من سر MY_PORTFOLIO المشفّر أولاً، أو من ملف portfolio.json)
-    portfolio_lines = []
-    raw_portfolio_env = os.getenv("MY_PORTFOLIO", "").strip()
-    holdings = []
-    if raw_portfolio_env:
-        try:
-            holdings = json.loads(raw_portfolio_env)
-        except Exception as exc:
-            print(f"[WARN] تعذر قراءة سر MY_PORTFOLIO: {exc}")
-    elif os.path.exists("portfolio.json"):
-        try:
-            with open("portfolio.json", "r", encoding="utf-8") as pf:
-                holdings = json.load(pf)
-        except Exception as exc:
-            print(f"[WARN] تعذر قراءة portfolio.json: {exc}")
-
-    if holdings:
-        try:
-            row_map = {r["ticker"]: r for r in all_rows}
-            for h in holdings:
-                sym = str(h.get("symbol", "")).upper()
-                qty = float(h.get("qty", 0))
-                buy_p = float(h.get("buy_price", 0))
-                st = row_map.get(sym)
-                if not st or qty <= 0 or buy_p <= 0:
-                    continue
-                cur_p = float(st["price"])
-                pnl_pct = ((cur_p - buy_p) / buy_p) * 100
-                pnl_val = (cur_p - buy_p) * qty
-                c = "ج.م" if st["currency"] == "EGP" else "$"
-                if pnl_pct >= TAKE_PROFIT_PCT:
-                    adv = "🟢 بيع لجني الربح (وصلت للهدف)"
-                elif pnl_pct <= -STOP_LOSS_PCT:
-                    adv = "🔴 بيع فوري لوقف الخسارة"
-                elif st.get("composite", 100) <= EXIT_SCORE:
-                    adv = f"🟠 خروج احترازي (الدرجة المركبة {st['composite']} تحت {EXIT_SCORE})"
-                elif pnl_pct >= 2.0 and st["techScore"] >= 70:
-                    adv = f"🟢 استمر وارفع الوقف إلى {buy_p:.2f}"
-                else:
-                    adv = "🔵 احتفاظ ومراقبة"
-                portfolio_lines.append(
-                    f"• {sym} ({qty:g} سهم @ {buy_p:.2f} -> {cur_p:.2f} {c}) | {pnl_pct:+.2f}% ({pnl_val:+.2f} {c})\n  القرار: {adv}"
-                )
-        except Exception as exc:
-            print(f"[WARN] تعذر قراءة portfolio.json: {exc}")
-
-    lines = [f"☪ تقرير الأسهم الشرعية (ثاندر - Spot Only) | {now.strftime('%Y-%m-%d %H:%M')} القاهرة\n"]
-    if portfolio_lines:
-        lines.append("💼 متابعة محفظتك الحالية وقراراتك:")
-        lines.extend(portfolio_lines)
-        lines.append("────────────────────")
-
-    exit_signals = [s for s in actionable_signals if s["kind"] == "EXIT"]
-    entry_signals = [s for s in actionable_signals if s["kind"] == "ENTRY"]
-
-    for sig in exit_signals:
-        c = sig["currency"]
-        lines.append(
-            f"{sig['signal_ar']}\n"
-            f"• السهم: {sig['name']} ({sig['symbol']}) [{sig['market']}]\n"
-            f"• سبب الخروج: {sig['exit_reason']}\n"
-            f"• دخول: {sig['entry_price']} {c} -> الحالي: {sig['price']} {c} ({sig['pnl_pct']:+.2f}%)\n"
-            f"• الدرجة المركبة: {sig['composite']}/100 [{sig['band_ar']}] (فني: {sig['tech_score']} | أخبار: {sig['news_score']:+d})\n"
-            f"• مدة الصفقة: {sig['candles_held']} شمعة (1H)\n"
-            f"────────────────────"
-        )
-
-    for sig in entry_signals[:8]:
-        c = sig["currency"]
-        lines.append(
-            f"{sig['signal_ar']}\n"
-            f"• السهم: {sig['name']} ({sig['symbol']}) [{sig['market']}]\n"
-            f"• الدرجة المركبة: {sig['composite']}/100 [{sig['band_ar']}] (فني: {sig['tech_score']} | أخبار: {sig['news_score']:+d})\n"
-            f"• سعر الدخول (Entry): {sig['price']} {c}\n"
-            f"• هدف البيع (TP +{TAKE_PROFIT_PCT:g}%): {sig['tp_price']} {c}\n"
-            f"• وقف الخسارة (SL -{STOP_LOSS_PCT:g}%): {sig['sl_price']} {c}\n"
-            f"• الخروج كمان لو الدرجة نزلت ≤ {EXIT_SCORE} أو بعد {MAX_HOLD_CANDLES} شمعة (1H)\n"
-            f"• RSI(1H): {sig['rsi']} | TradingView: {sig['tv_rec']}\n"
-            f"• الخبر: {sig['news_summary']}\n"
-            f"• {sig['analog_text']}\n"
-            f"────────────────────"
-        )
-
-    if not exit_signals and not entry_signals:
-        lines.append(f"لا إشارات دخول أو خروج في هذه الجولة؛ {len(positions)} صفقة مفتوحة تحت المراقبة.\n")
-
-    lines.append(band_summary(all_rows))
-    lines.append("\nالفئات ترتيب مش ضمان، والقرار والتنفيذ على ثاندر عليك.")
+    lines = [
+        "☪ رادار الأسهم الشرعية (Spot Only)",
+        f"🕐 وقت التشغيل: {now:%Y-%m-%d %H:%M} القاهرة",
+        session_stamp_line("EGX 33 Shariah", egx_state),
+        session_stamp_line("US Halal", us_state),
+        "",
+    ]
+    lines.extend(source_status_lines(egx_meta, us_meta, news_meta, analog_error))
+    lines.extend(market_section(egx_rows, egx_meta, "EGX 33 Shariah"))
+    lines.extend(market_section(us_rows, us_meta, "US Halal (AAOIFI)"))
+    lines.append("")
+    if all_rows:
+        lines.append(band_summary(all_rows))
+    else:
+        lines.append("📊 تصنيف كل الأسهم: مفيش بيانات كفاية للتصنيف في الجولة دي.")
+    lines.append("\nالفئات دي ترتيب للسهم في اللحظة دي، مش أمر تنفيذ ولا نصيحة بيع. والقرار عليك.")
     send_telegram_message("\n".join(lines))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        # الفشل لازم يتقال، مش يسكت: رسالة فيها اسم الخطأ بدل تقرير فاضي.
+        print(f"[ERROR] السكانر وقع: {type(exc).__name__}: {exc}")
+        traceback.print_exc()
+        try:
+            send_telegram_message(
+                "⚠️ السكانر وقع قبل ما يجهز التقرير.\n"
+                "أرقام الجلسة: غير متاحة.\n"
+                "يعني مفيش ترتيب ولا درجات للجولة دي."
+            )
+        except Exception:
+            pass
+        sys.exit(1)
