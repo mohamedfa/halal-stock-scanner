@@ -251,7 +251,7 @@
                 <tr>
                   <th class="py-3 px-3 font-semibold">السهم (كود ثاندر)</th>
                   <th class="py-3 px-2.5 font-semibold">السعر الحالي</th>
-                  <th class="py-3 px-2.5 font-semibold">التغير</th>
+                  <th class="py-3 px-2.5 font-semibold">تغيّر الجلسة</th>
                   <th class="py-3 px-2.5 font-semibold">المؤشر الفني</th>
                   <th class="py-3 px-2.5 font-semibold">تقييم الأخبار</th>
                   <th class="py-3 px-3 font-semibold">الإشارة النهائية</th>
@@ -296,7 +296,7 @@
             </div>
 
             <!-- Thndr Price Levels Grid -->
-            <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div id="detailTradeLevels" class="grid grid-cols-3 gap-2.5 text-center">
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
                 <div class="text-[11px] text-slate-400">سعر الدخول (Entry)</div>
                 <div id="detailEntryPrice" class="text-sm font-bold text-white font-mono-num mt-1">51.40</div>
@@ -334,7 +334,7 @@
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-2 pt-1">
+            <div id="detailTradeActions" class="flex flex-wrap items-center gap-2 pt-1">
               <button onclick="copyThndrTicket()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition shadow flex items-center justify-center gap-1.5">
                 <span>نسخ بطاقة الأمر لتنفيذها على ثاندر</span>
               </button>
@@ -1197,16 +1197,21 @@ def send_telegram_alert(text):
     function computeStockMetrics(stock) {
       // الدرجة المركبة = الفني + تعديل صغير من الأخبار (±8 نقطة). لو data.json فيه الدرجة جاهزة من السكنر نستخدمها.
       const normalizedNews = Math.max(0, Math.min(100, Math.round((stock.newsScore + 100) / 2)));
-      const composite = (typeof stock.composite === 'number')
+      const composite = Number.isFinite(stock.composite)
         ? stock.composite
-        : Math.max(0, Math.min(100, Math.round(stock.techScore + 0.16 * (normalizedNews - 50))));
+        : (stock.composite === undefined && Number.isFinite(stock.techScore) && Number.isFinite(stock.newsScore)
+          ? Math.max(0, Math.min(100, Math.round(stock.techScore + 0.16 * (normalizedNews - 50))))
+          : null);
 
       // خمس فئات: شراء قوي >= 90 | شراء 72-89 | محايد 43-71 | بيع 33-42 | بيع قوي <= 32
       let signalCode = 'WATCH';
       let signalLabel = 'محايد';
       let badgeClass = 'bg-slate-500/15 text-slate-300 border border-slate-500/30';
 
-      if (composite >= 90) {
+      if (composite === null) {
+        signalCode = 'UNAVAILABLE';
+        signalLabel = 'الدرجة غير متاحة';
+      } else if (composite >= 90) {
         signalCode = 'BUY';
         signalLabel = 'شراء قوي';
         badgeClass = 'bg-emerald-500/30 text-emerald-200 border border-emerald-400/60';
@@ -1236,6 +1241,16 @@ def send_telegram_alert(text):
         tpPrice,
         slPrice
       };
+    }
+
+    function hasSessionChange(stock) {
+      return Number.isFinite(stock.changePct) && Number.isFinite(stock.changeAbs)
+        && /^\d{4}-\d{2}-\d{2}$/.test(stock.priceSession || '')
+        && /^\d{4}-\d{2}-\d{2}$/.test(stock.previousCloseSession || '');
+    }
+
+    function scoreText(value) {
+      return Number.isFinite(value) ? `${value} / 100` : 'غير متاح';
     }
 
     function getEnrichedStocks() {
@@ -1285,11 +1300,14 @@ def send_telegram_alert(text):
           tr.className = `cursor-pointer transition-colors ${isSelected ? 'bg-emerald-950/40' : 'hover:bg-slate-800/50'}`;
           tr.onclick = () => selectStock(stock.ticker);
 
-          const changeColor = stock.changePct > 0
+          const hasChange = hasSessionChange(stock);
+          const changeColor = hasChange && stock.changePct > 0
             ? 'text-emerald-400'
-            : (stock.changePct < 0 ? 'text-rose-400' : 'text-slate-400');
+            : (hasChange && stock.changePct < 0 ? 'text-rose-400' : 'text-slate-400');
           const changePrefix = stock.changePct > 0 ? '+' : '';
           const newsPrefix = stock.newsScore > 0 ? '+' : '';
+          const coverage = stock.newsCoverage === 'offline' ? 'فني فقط'
+            : (stock.newsCoverage === 'partial' ? 'أخبار ناقصة' : '');
           const priceFormatted = stock.currency === 'USD'
             ? `$${stock.price.toFixed(2)}`
             : `${stock.price.toFixed(2)} ج.م`;
@@ -1303,22 +1321,23 @@ def send_telegram_alert(text):
               <div class="text-[11px] text-slate-400 truncate max-w-[165px]">${stock.name}</div>
             </td>
             <td class="py-3 px-2.5 font-mono-num font-semibold text-slate-100">${priceFormatted}</td>
-            <td class="py-3 px-2.5 font-mono-num font-semibold ${changeColor}">${changePrefix}${stock.changePct.toFixed(2)}%</td>
+            <td class="py-3 px-2.5 font-mono-num font-semibold ${changeColor}">${hasChange ? `${changePrefix}${stock.changePct.toFixed(2)}%<div class="text-[10px] text-slate-400">${stock.priceSession}</div>` : 'غير متاح'}</td>
             <td class="py-3 px-2.5">
               <div class="flex items-center gap-1.5">
                 <div class="w-12 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                  <div class="h-full bg-emerald-500" style="width: ${stock.techScore}%"></div>
+                  <div class="h-full bg-emerald-500" style="width: ${Number.isFinite(stock.techScore) ? stock.techScore : 0}%"></div>
                 </div>
-                <span class="font-mono-num text-slate-200">${stock.techScore}</span>
+                <span class="font-mono-num text-slate-200">${Number.isFinite(stock.techScore) ? stock.techScore : 'غير متاح'}</span>
               </div>
             </td>
             <td class="py-3 px-2.5 font-mono-num font-semibold ${stock.newsScore >= 60 ? 'text-emerald-400' : (stock.newsScore < 45 ? 'text-rose-400' : 'text-amber-300')}">
-              ${newsPrefix}${stock.newsScore}
+              ${Number.isFinite(stock.newsScore) ? `${newsPrefix}${stock.newsScore}` : 'غير متاح'}
             </td>
             <td class="py-3 px-3">
               <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold ${stock.badgeClass}">
                 ${stock.signalLabel}
               </span>
+              ${coverage && stock.composite !== null ? `<div class="text-[10px] text-amber-300">${coverage}</div>` : ''}
             </td>
           `;
           tbody.appendChild(tr);
@@ -1344,12 +1363,18 @@ def send_telegram_alert(text):
       document.getElementById('detailPrice').textContent = priceText;
 
       const detailChangeEl = document.getElementById('detailChange');
-      detailChangeEl.textContent = `${changePrefix}${stock.changeAbs.toFixed(2)} (${changePrefix}${stock.changePct.toFixed(2)}%)`;
-      detailChangeEl.className = `text-xs font-semibold font-mono-num ${stock.changePct > 0 ? 'text-emerald-400' : (stock.changePct < 0 ? 'text-rose-400' : 'text-slate-400')}`;
+      const hasChange = hasSessionChange(stock);
+      detailChangeEl.textContent = hasChange
+        ? `${changePrefix}${stock.changeAbs.toFixed(2)} (${changePrefix}${stock.changePct.toFixed(2)}%) | جلسة ${stock.priceSession} مقابل إغلاق ${stock.previousCloseSession}`
+        : 'التغيّر اليومي غير متاح';
+      detailChangeEl.className = `text-xs font-semibold font-mono-num ${hasChange && stock.changePct > 0 ? 'text-emerald-400' : (hasChange && stock.changePct < 0 ? 'text-rose-400' : 'text-slate-400')}`;
 
       const signalBox = document.getElementById('detailSignalBox');
       const signalText = document.getElementById('detailSignalText');
       signalText.textContent = stock.signalLabel;
+      const unranked = stock.composite === null;
+      document.getElementById('detailTradeLevels').style.display = unranked ? 'none' : '';
+      document.getElementById('detailTradeActions').style.display = unranked ? 'none' : '';
 
       if (stock.signalCode === 'BUY') {
         signalBox.className = 'rounded-xl p-3.5 bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between';
@@ -1362,16 +1387,16 @@ def send_telegram_alert(text):
         signalText.className = 'text-base font-extrabold text-amber-300 mt-0.5';
       }
 
-      document.getElementById('detailCompositeScore').textContent = `${stock.composite} / 100`;
+      document.getElementById('detailCompositeScore').textContent = scoreText(stock.composite);
       document.getElementById('detailEntryPrice').textContent = `${stock.price.toFixed(2)} ${unit}`;
       document.getElementById('detailTpPrice').textContent = `${stock.tpPrice.toFixed(2)} ${unit}`;
       document.getElementById('detailTpPct').textContent = `+${state.takeProfitPct.toFixed(1)}%`;
       document.getElementById('detailSlPrice').textContent = `${stock.slPrice.toFixed(2)} ${unit}`;
       document.getElementById('detailSlPct').textContent = `-${state.stopLossPct.toFixed(1)}%`;
 
-      document.getElementById('detailTechScore').textContent = `${stock.techScore} / 100`;
+      document.getElementById('detailTechScore').textContent = scoreText(stock.techScore);
       document.getElementById('detailTechNote').textContent = stock.techSummary;
-      document.getElementById('detailNewsScore').textContent = `${stock.newsScore > 0 ? '+' : ''}${stock.newsScore} / 100`;
+      document.getElementById('detailNewsScore').textContent = Number.isFinite(stock.newsScore) && stock.newsScore > 0 ? `+${scoreText(stock.newsScore)}` : scoreText(stock.newsScore);
       document.getElementById('detailNewsNote').textContent = stock.newsSummary;
     }
 
@@ -1686,6 +1711,14 @@ def send_telegram_alert(text):
     // 11. Clipboard & Telegram Alert Actions
     function buildOrderTicketText(stock) {
       const unit = stock.currency === 'USD' ? '$' : 'ج.م';
+      if (stock.composite === null) {
+        return [
+          `☪ رادار الأسهم الشرعية`,
+          `• السهم: ${stock.name} (${stock.ticker})`,
+          `• السعر: ${stock.price.toFixed(2)} ${unit}`,
+          `• الدرجة غير متاحة: ${stock.techSummary}`
+        ].join('\n');
+      }
       return [
         `☪ إشارة رادار الأسهم الشرعية (منصة ثاندر Thndr)`,
         `• السهم: ${stock.name} (${stock.ticker})`,
@@ -1695,7 +1728,7 @@ def send_telegram_alert(text):
         `• هدف جني الأرباح (Take Profit +${state.takeProfitPct.toFixed(1)}%): ${stock.tpPrice.toFixed(2)} ${unit}`,
         `• حد وقف الخسارة (Stop Loss -${state.stopLossPct.toFixed(1)}%): ${stock.slPrice.toFixed(2)} ${unit}`,
         `• المؤشرات الفنية (${stock.techScore}/100): ${stock.techSummary}`,
-        `• تحليل الأخبار (${stock.newsScore}/100): ${stock.newsSummary}`
+        `• تحليل الأخبار (${scoreText(stock.newsScore)}): ${stock.newsSummary}`
       ].join('\n');
     }
 
