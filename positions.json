@@ -19,25 +19,25 @@
     "symbol": "AVGO",
     "tp_price": 363.91
   },
-  "ETRS": {
-    "entry_price": 11.01,
-    "entry_score": 84,
-    "entry_time": "2026-12-07T23:56:37+02:00",
-    "market": "EGX33",
-    "name": "المصرية لخدمات النقل (إيجيترانس)",
-    "sl_price": 10.24,
-    "symbol": "ETRS",
-    "tp_price": 12.66
-  },
-  "IFAP": {
-    "entry_price": 16.1,
+  "EFID": {
+    "entry_price": 21.2,
     "entry_score": 78,
-    "entry_time": "2026-12-10T10:57:22+02:00",
+    "entry_time": "2026-12-15T07:16:32+02:00",
     "market": "EGX33",
-    "name": "الدولية للمحاصيل الزراعية",
-    "sl_price": 14.97,
-    "symbol": "IFAP",
-    "tp_price": 18.52
+    "name": "إيديتا للصناعات الغذائية (Edita)",
+    "sl_price": 19.72,
+    "symbol": "EFID",
+    "tp_price": 24.38
+  },
+  "ETEL": {
+    "entry_price": 136.0,
+    "entry_score": 78,
+    "entry_time": "2026-12-15T07:16:32+02:00",
+    "market": "EGX33",
+    "name": "المصرية للاتصالات (Telecom Egypt)",
+    "sl_price": 126.48,
+    "symbol": "ETEL",
+    "tp_price": 156.4
   },
   "MPCO": {
     "entry_price": 2.0,
@@ -48,16 +48,6 @@
     "sl_price": 1.86,
     "symbol": "MPCO",
     "tp_price": 2.3
-  },
-  "MTIE": {
-    "entry_price": 6.92,
-    "entry_score": 95,
-    "entry_time": "2026-12-10T10:57:22+02:00",
-    "market": "EGX33",
-    "name": "إم إم جروب (MTI)",
-    "sl_price": 6.44,
-    "symbol": "MTIE",
-    "tp_price": 7.96
   },
   "SAUD": {
     "entry_price": 22.57,
