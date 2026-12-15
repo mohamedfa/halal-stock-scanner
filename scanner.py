@@ -4,7 +4,7 @@
 رادار الأسهم الشرعية (EGX 33 Shariah & US Halal - Spot Only)
 
 الكود بيرتب الأسهم ويقيّمها. مش بيعرف هو ماسك إيه، ومش بيقول "اشتري" أو "بيع":
-- يسحب مؤشرات TradingView في طلبين مجمعين (get_multiple_analysis) + وقت آخر شمعة (1H).
+- يسحب مؤشرات الساعة وإغلاق الجلسة السابقة من TradingView، في طلب مجمع لكل سوق.
 - يسحب أخبار أموال الغد وDaily News Egypt، يحوّلها لرقم، ويدمجها بوزن صغير مع الدرجة الفنية.
 - يحفظ كل النتائج في data.json لتحديث موقع GitHub Pages تلقائياً.
 - يرسل تقرير ترتيب ودرجات إلى تليجرام، ومعه تاريخ الجلسة اللي الأسعار جاية منها.
@@ -16,13 +16,14 @@
 """
 from datetime import datetime, timezone, timedelta
 import json
+import math
 import os
 import re
 import sys
 import traceback
 from slot_gate import MARKETS, pick_slot
 import requests
-from tradingview_ta import get_multiple_analysis, Interval
+from tradingview_ta.technicals import Compute
 
 try:
     import analog
@@ -44,8 +45,10 @@ def analog_text(sym: str) -> str:
 try:
     from zoneinfo import ZoneInfo
     CAIRO_TZ = ZoneInfo("Africa/Cairo")
+    NEW_YORK_TZ = ZoneInfo("America/New_York")
 except Exception:  # احتياط لو المنطقة الزمنية مش متاحة على الجهاز
     CAIRO_TZ = timezone(timedelta(hours=2))
+    NEW_YORK_TZ = None  # Fail closed on US session comparisons without timezone data.
 
 # ==============================================================================
 # 1. القائمة البيضاء المغلقة للأسهم المتوافقة مع الشريعة (Long / Spot Only)
@@ -121,113 +124,136 @@ TG_CHAT_ID = os.getenv("TG_CHAT_ID", "").strip()
 # ==============================================================================
 # 2. سحب المؤشرات الفنية في طلب واحد لكل سوق
 # ==============================================================================
-def fetch_market_technicals(stocks: list[dict], screener: str) -> tuple[dict, dict]:
-    """يرجع (بيانات كل سهم، حالة المصدر).
+TV_COLUMNS = (
+    "close|60", "time|60", "Recommend.All|60", "RSI|60", "MACD.macd|60",
+    "MACD.signal|60", "EMA20|60", "time", "time[1]", "close[1]", "update_mode",
+)
+BASE_SCORES = {"STRONG_BUY": 85, "BUY": 74, "NEUTRAL": 52, "SELL": 35, "STRONG_SELL": 20}
 
-    الحالة بتقول بصراحة: المصدر رجع بيانات ولا فشل، ووقت آخر شمعة (1H) اللي الأرقام دي
-    جاية منه — مش وقت تشغيل الكود.
-    """
-    results = {}
-    meta = {
-        "ok": False,
-        "error": None,
-        "candle_time": None,   # datetime UTC لآخر شمعة راجعة من المصدر
-        "requested": len(stocks),
-        "returned": 0,
-        "missing": [],
-    }
-    symbols = [f"{s['exchange']}:{s['symbol']}".upper() for s in stocks]
+
+def finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return None
+    return value
+
+
+def candle_timestamp(value, now):
+    ts = finite_number(value)
+    if ts is None:
+        return None
     try:
-        # "time" عمود إضافي من TradingView بيرجع وقت شمعة الساعة اللي الأرقام جاية منها.
-        bulk_data = get_multiple_analysis(
-            screener=screener,
-            interval=Interval.INTERVAL_1_HOUR,
-            symbols=symbols,
-            additional_indicators=["time"],
+        dt = datetime.fromtimestamp(ts, tz=timezone.utc)
+    except (ValueError, OverflowError, OSError):
+        return None
+    return dt if dt.year >= 2000 and dt <= now else None
+
+
+def session_change(price, stamp, indicators, market_tz, now):
+    """Compare the displayed price with the preceding daily close for the same session."""
+    current = candle_timestamp(indicators.get("time"), now)
+    previous = candle_timestamp(indicators.get("time[1]"), now)
+    prior_close = finite_number(indicators.get("close[1]"))
+    if market_tz is None or current is None or previous is None or not prior_close or prior_close < 0:
+        return None, None, None
+    session = stamp.astimezone(market_tz).date()
+    previous_session = previous.astimezone(market_tz).date()
+    if not previous_session < session == current.astimezone(market_tz).date() or current > stamp:
+        return None, None, None
+    return round(price - prior_close, 2), round((price / prior_close - 1) * 100, 2), previous_session.isoformat()
+
+
+def score_technical(price, indicators):
+    raw_rec = finite_number(indicators.get("Recommend.All|60"))
+    rec = Compute.Recommend(raw_rec) if raw_rec is not None else None
+    rsi = finite_number(indicators.get("RSI|60"))
+    macd = finite_number(indicators.get("MACD.macd|60"))
+    signal = finite_number(indicators.get("MACD.signal|60"))
+    ema20 = finite_number(indicators.get("EMA20|60"))
+    missing = [label for valid, label in (
+        (rec in BASE_SCORES, "تصنيف TradingView"),
+        (rsi is not None and 0 <= rsi <= 100, "RSI"),
+        (macd is not None, "MACD"),
+        (signal is not None, "خط إشارة MACD"),
+        (ema20 is not None and ema20 > 0, "EMA20"),
+    ) if not valid]
+    if missing:
+        return None, None, None, None, missing, "بيانات فنية ناقصة: " + "، ".join(missing)
+    parts = {
+        "base": BASE_SCORES[rec],
+        "macd": 6 if macd > signal else 0,
+        "ema20": 4 if price >= ema20 else 0,
+        "rsi": 5 if 30 <= rsi <= 45 else -8 if rsi >= 75 else 0,
+    }
+    raw_tech = int(sum(parts.values()))
+    tech = max(5, min(98, raw_tech))
+    parts["cap"] = tech - raw_tech
+    macd_text = "تقاطع MACD إيجابي" if parts["macd"] else "زخم MACD هابط"
+    ema_text = "أعلى EMA20" if parts["ema20"] else "أدنى EMA20"
+    return tech, rec, round(rsi, 1), parts, [], (
+        f"توصية TradingView ({rec}) | RSI(1H): {round(rsi, 1)} | {macd_text} | السعر {ema_text}."
+    )
+
+
+def fetch_market_technicals(stocks: list[dict], screener: str) -> tuple[dict, dict]:
+    results = {}
+    meta = {"ok": False, "error": None, "candle_time": None,
+            "requested": len(stocks), "returned": 0, "missing": []}
+    symbols = [f"{s['exchange']}:{s['symbol']}".upper() for s in stocks]
+    market_tz = CAIRO_TZ if screener == "egypt" else NEW_YORK_TZ
+    try:
+        response = requests.post(
+            f"https://scanner.tradingview.com/{screener}/scan",
+            json={"symbols": {"tickers": symbols}, "columns": list(TV_COLUMNS)},
             timeout=20,
         )
-    except Exception as exc:
-        meta["error"] = f"{type(exc).__name__}: {exc}"
-        print(f"[WARN] تعذر السحب المجمع من TradingView لسوق {screener}: {exc}")
+        response.raise_for_status()
+        raw = response.json()["data"]
+        if not isinstance(raw, list):
+            raise ValueError("Expected a TradingView data list")
+        bulk = {row["s"]: dict(zip(TV_COLUMNS, row["d"])) for row in raw
+                if isinstance(row, dict) and isinstance(row.get("s"), str)
+                and isinstance(row.get("d"), list)}
+    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        meta["error"] = "تعذر جلب البيانات من TradingView"
+        print(f"[WARN] TradingView {screener}: {type(exc).__name__}")
         return results, meta
 
-    if not bulk_data:
-        meta["error"] = "التريدينج فيو رجع رد فاضي من غير أي سهم"
-        print(f"[WARN] رد TradingView لسوق {screener} جه فاضي.")
-        return results, meta
-
-    candle_stamps = []
-    for s in stocks:
-        key = f"{s['exchange']}:{s['symbol']}".upper()
-        analysis = bulk_data.get(key)
-        if not analysis:
-            meta["missing"].append(s["symbol"])
+    now = datetime.now(timezone.utc)
+    for stock, key in zip(stocks, symbols):
+        sym = stock["symbol"]
+        ind = bulk.get(key, {})
+        price = finite_number(ind.get("close|60"))
+        stamp = candle_timestamp(ind.get("time|60"), now)
+        if not price or price < 0 or stamp is None:
+            meta["missing"].append(sym)
             continue
-
-        ind = analysis.indicators
-        close_price = float(ind.get("close") or 0.0)
-        if close_price <= 0:
-            meta["missing"].append(s["symbol"])
-            continue
-
-        bar_ts = ind.get("time")
-        try:
-            stamp = datetime.fromtimestamp(int(bar_ts), tz=timezone.utc)
-            if stamp.year < 2000 or stamp > datetime.now(timezone.utc):
-                raise ValueError("Invalid candle timestamp")
-        except (TypeError, ValueError, OverflowError, OSError):
-            meta["missing"].append(s["symbol"])
-            continue
-        candle_stamps.append(int(bar_ts))
-
-        open_price = float(ind.get("open") or close_price)
-        change_pct = float(ind.get("change") if ind.get("change") is not None else ((close_price - open_price) / open_price * 100 if open_price else 0.0))
-        change_abs = close_price - (close_price / (1 + change_pct / 100.0)) if (1 + change_pct / 100.0) != 0 else 0.0
-
-        rsi = float(ind.get("RSI") or 50.0)
-        macd = float(ind.get("MACD.macd") or 0.0)
-        macd_sig = float(ind.get("MACD.signal") or 0.0)
-        ema20 = float(ind.get("EMA20") or close_price)
-        rec = analysis.summary.get("RECOMMENDATION", "NEUTRAL")
-
-        base_map = {
-            "STRONG_BUY": 85,
-            "BUY": 74,
-            "NEUTRAL": 52,
-            "SELL": 35,
-            "STRONG_SELL": 20,
-        }
-        tech_score = base_map.get(rec, 50)
-        if macd > macd_sig:
-            tech_score += 6
-        if close_price >= ema20:
-            tech_score += 4
-        if 30 <= rsi <= 45:
-            tech_score += 5
-        elif rsi >= 75:
-            tech_score -= 8
-
-        tech_score = max(5, min(98, int(tech_score)))
-        macd_text = "تقاطع MACD إيجابي" if macd > macd_sig else "زخم MACD هابط"
-        ema_text = "أعلى EMA20" if close_price >= ema20 else "أدنى EMA20"
-
-        results[s["symbol"]] = {
-            "price": round(close_price, 2),
+        current = meta["candle_time"]
+        if current is None or stamp > current:
+            meta["candle_time"] = stamp
+        # Use the exact displayed price as the numerator.
+        shown_price = round(price, 2)
+        abs_change, pct_change, baseline_session = session_change(shown_price, stamp, ind, market_tz, now)
+        tech, rec, rsi, parts, missing, summary = score_technical(price, ind)
+        update_mode = ind.get("update_mode")
+        results[sym] = {
+            "price": shown_price,
             "candle_at": stamp.astimezone(CAIRO_TZ).isoformat(),
-            "changeAbs": round(change_abs, 2),
-            "changePct": round(change_pct, 2),
-            "rsi": round(rsi, 1),
+            "price_session": stamp.astimezone(market_tz).date().isoformat() if market_tz else None,
+            "baseline_session": baseline_session,
+            "price_delayed": isinstance(update_mode, str) and update_mode.startswith("delayed"),
+            "changeAbs": abs_change,
+            "changePct": pct_change,
+            "rsi": rsi,
             "tv_rec": rec,
-            "tech_score": tech_score,
-            "tech_summary": f"توصية TradingView ({rec}) | RSI(1H): {round(rsi, 1)} | {macd_text} | السعر {ema_text}."
+            "tech_score": tech,
+            "tech_parts": parts,
+            "missing_tech": missing,
+            "tech_summary": summary,
         }
-
     meta["returned"] = len(results)
     meta["ok"] = bool(results)
-    if candle_stamps:
-        meta["candle_time"] = datetime.fromtimestamp(max(candle_stamps), tz=timezone.utc)
     if not results:
-        meta["error"] = meta["error"] or "التريدينج فيو رد، بس مفيش سهم رجع بسعر صالح"
+        meta["error"] = "مفيش أسعار مؤرخة صالحة من TradingView"
     return results, meta
 
 
@@ -531,7 +557,7 @@ def session_stamp_line(market_label: str, state: dict) -> str:
 # ==============================================================================
 # 5. بناء صفوف data.json وتجهيز التقرير
 # ==============================================================================
-def build_rows(stocks: list[dict], tech_map: dict, news_results: dict, is_egypt: bool) -> list[dict]:
+def build_rows(stocks: list[dict], tech_map: dict, news_results: dict, news_meta: dict, is_egypt: bool) -> list[dict]:
     """يبني صف لكل سهم للرسالة وللموقع. مفيش أي تتبع صفقات ولا دخول/خروج هنا."""
     currency = "EGP" if is_egypt else "USD"
     curr_ar = "ج.م" if is_egypt else "$"
@@ -539,6 +565,7 @@ def build_rows(stocks: list[dict], tech_map: dict, news_results: dict, is_egypt:
     market_name = "EGX 33 Shariah" if is_egypt else "US Halal (AAOIFI)"
 
     rows = []
+    news_coverage = "offline" if not news_meta["ok"] else "partial" if news_meta["failed"] else "full"
     for item in stocks:
         sym = item["symbol"]
         ta = tech_map.get(sym)
@@ -547,8 +574,13 @@ def build_rows(stocks: list[dict], tech_map: dict, news_results: dict, is_egypt:
 
         news_score, news_summary, news_count = news_results.get(
             sym, (0, "لا توجد أخبار للسهم (محايد 50).", 0))
-        composite = combine_scores(ta["tech_score"], news_score)
-        band_code, band_ar, band_icon = score_band(composite)
+        if news_coverage == "offline":
+            news_score, news_summary, news_count = None, "مصادر الأخبار غير متاحة", 0
+        elif news_coverage == "partial":
+            news_summary = (news_summary if news_count else "مفيش خبر مطابق في البيانات المتاحة") + " | تغطية الأخبار ناقصة"
+        tech_score = ta["tech_score"]
+        composite = combine_scores(tech_score, news_score if news_score is not None else 0) if tech_score is not None else None
+        band_code, band_ar, band_icon = score_band(composite) if composite is not None else (None, "الدرجة غير متاحة", "⚠️")
 
         rows.append({
             # حقول الموقع (data.json) زي ما هي
@@ -560,10 +592,16 @@ def build_rows(stocks: list[dict], tech_map: dict, news_results: dict, is_egypt:
             "sector": item["sector"],
             "price": ta["price"],
             "candleAt": ta["candle_at"],
+            "priceSession": ta["price_session"],
+            "previousCloseSession": ta["baseline_session"],
+            "priceDelayed": ta["price_delayed"],
             "changeAbs": ta["changeAbs"],
             "changePct": ta["changePct"],
             "techScore": ta["tech_score"],
             "newsScore": news_score,
+            "newsCoverage": news_coverage,
+            "missingTechnical": ta["missing_tech"],
+            "scoreContributions": {**ta["tech_parts"], "news": composite - tech_score} if composite is not None else None,
             "newsCount": news_count,
             "analog": ANALOG.get(sym),
             "composite": composite,
@@ -591,8 +629,9 @@ BAND_ORDER = [("STRONG_BUY", "🟢🟢 شراء قوي"), ("BUY", "🟢 شراء
 def band_summary(rows: list[dict]) -> str:
     """ملخص كل الأسهم حسب الفئة الخمسة (الرموز بس عشان الرسالة تفضل قصيرة)."""
     out = ["📊 تصنيف كل الأسهم:"]
+    ranked = sorted((r for r in rows if r["composite"] is not None), key=lambda r: -r["composite"])
     for code, label in BAND_ORDER:
-        syms = [f"{r['ticker']}({r['composite']})" for r in sorted(rows, key=lambda r: -r["composite"]) if r.get("band") == code]
+        syms = [f"{r['ticker']}({r['composite']})" for r in ranked if r.get("band") == code]
         out.append(f"{label} [{len(syms)}]: " + (" ".join(syms) if syms else "-"))
     return "\n".join(out)
 
@@ -645,10 +684,10 @@ def source_status_lines(egx_meta: dict, us_meta: dict, news_meta: dict, analog_e
     if news_meta["ok"]:
         lines.append(f"• الأخبار: {' | '.join(parts)} — إجمالي {news_meta['posts']} خبر في آخر {NEWS_LOOKBACK_HOURS:g} ساعة")
         if news_meta["failed"]:
-            lines.append(f"   ⚠️ مصدر أخبار فشل: {'، '.join(news_meta['failed'])} — الأخبار جاية من الباقي بس.")
+            lines.append(f"   ⚠️ مصدر أخبار فشل: {'، '.join(news_meta['failed'])} — التقييم مبني على الأخبار المتاحة بس.")
     else:
         names = "، ".join(s["name"] for s in news_meta["sources"])
-        lines.append(f"• الأخبار: ❌ كل المصادر فشلت ({names}) — الدرجة المركبة دي فنية بس، "
+        lines.append(f"• الأخبار: ❌ كل المصادر فشلت ({names}) — أي درجة متاحة فنية بس، "
                      f"والأخبار مش داخلة فيها خالص.")
 
     if analog_error:
@@ -658,30 +697,45 @@ def source_status_lines(egx_meta: dict, us_meta: dict, news_meta: dict, analog_e
     return lines
 
 
-def market_section(rows: list[dict], meta: dict, market_label: str) -> list[str]:
-    """قسم سوق واحد: أسهم فوق حد الشراء، أو سبب إن مفيش ترتيب."""
-    lines = []
-    if not rows:
-        lines.append(f"\n❌ {market_label}: مفيش ترتيب للسوق ده في الجولة دي — "
-                     f"مصدر الأسعار مارجعش بيانات ({meta['error'] or 'سبب غير معروف'}).")
-        return lines
+def price_line(row):
+    session = row["priceSession"] or "غير مؤكدة"
+    delayed = " (بيانات متأخرة)" if row["priceDelayed"] else ""
+    price = f"• السعر: {row['price']:.2f} {row['currencyAr']}{delayed} | جلسة السعر: {session}"
+    if row["changePct"] is None:
+        return price + " | التغيّر اليومي غير متاح"
+    return (price + f" | تغيّر الجلسة عن إغلاق {row['previousCloseSession']}: "
+            f"{row['changePct']:+.2f}%")
 
-    qualified = sorted([r for r in rows if r["composite"] >= BAND_BUY], key=lambda r: -r["composite"])
-    lines.append(f"\n🏆 {market_label}: {len(rows)} سهم اتقيّموا")
+
+def market_section(rows: list[dict], meta: dict, market_label: str) -> list[str]:
+    if not rows:
+        return [f"\n❌ {market_label}: مفيش ترتيب — مصدر الأسعار مارجعش بيانات صالحة."]
+
+    ranked = sorted((r for r in rows if r["composite"] is not None), key=lambda r: -r["composite"])
+    missing = [r for r in rows if r["composite"] is None]
+    qualified = [r for r in ranked if r["composite"] >= BAND_BUY]
+    lines = [f"\n🏆 {market_label}: {len(ranked)} سهم اتقيّموا من {len(rows)} بسعر متاح"]
+    for row in missing:
+        lines.append(f"⚠️ {row['ticker']}: الدرجة غير متاحة ({'، '.join(row['missingTechnical'])})\n{price_line(row)}")
     if not qualified:
-        top = sorted(rows, key=lambda r: -r["composite"])[:3]
-        top_txt = " | ".join(f"{r['ticker']} {r['composite']}" for r in top)
-        lines.append(f"مفيش سهم عدّى حد الشراء ({BAND_BUY}). أعلى {len(top)}: {top_txt}")
+        if ranked:
+            top = ranked[:3]
+            top_txt = " | ".join(f"{r['ticker']} {r['composite']}" for r in top)
+            lines.append(f"مفيش سهم عدّى حد الشراء ({BAND_BUY}). أعلى {len(top)}: {top_txt}")
         return lines
 
     lines.append(f"أسهم فوق حد الشراء ({BAND_BUY}):")
-    for r in qualified[:8]:
+    for row in qualified[:8]:
+        p = row["scoreContributions"]
+        cap = f"، ضبط السقف {p['cap']:+d}" if p["cap"] else ""
+        coverage = {"offline": " | درجة فنية فقط", "partial": " | تغطية الأخبار ناقصة"}.get(row["newsCoverage"], "")
         lines.append(
-            f"\n{r['band_icon']} {r['band_ar']} — {r['ticker']} ({r['name']}) — {r['composite']}/100\n"
-            f"• جلسة السهم: {r['candleAt'][:10]} | السعر: {r['price']} {r['currencyAr']} ({r['changePct']:+.2f}%) | RSI(1H): {r['rsi']} | TradingView: {r['tv_rec']}\n"
-            f"• الدرجة: فني {r['techScore']} | أخبار {r['newsScore']:+d} ({r['newsCount']} خبر)\n"
-            f"• الخبر: {r['newsSummary']}\n"
-            f"• {r['analog_text']}"
+            f"\n{row['band_icon']} {row['band_ar']} - {row['ticker']} ({row['name']}) - {row['composite']}/100{coverage}\n"
+            f"{price_line(row)} | RSI(1H): {row['rsi']} | TradingView: {row['tv_rec']}\n"
+            f"• الفني {row['techScore']}: تصنيف {p['base']}، MACD {p['macd']:+d}، "
+            f"EMA20 {p['ema20']:+d}، RSI {p['rsi']:+d}{cap} | تأثير الأخبار {p['news']:+d} نقطة\n"
+            f"• الخبر: {row['newsSummary']}\n"
+            f"• {row['analog_text']}"
         )
     if len(qualified) > 8:
         lines.append(f"\nوفيه {len(qualified) - 8} سهم كمان فوق {BAND_BUY}، كلهم في تصنيف الأسهم تحت.")
@@ -723,8 +777,8 @@ def main() -> None:
             "failed": [s["name"] for s in NEWS_SOURCES],
         }
 
-    egx_rows = build_rows(EGX33_SHARIAH_STOCKS, egx_tech, news_results, True)
-    us_rows = build_rows(US_HALAL_STOCKS, us_tech, news_results, False)
+    egx_rows = build_rows(EGX33_SHARIAH_STOCKS, egx_tech, news_results, news_meta, True)
+    us_rows = build_rows(US_HALAL_STOCKS, us_tech, news_results, news_meta, False)
     all_rows = egx_rows + us_rows
 
     egx_state = session_state("EGX33", egx_meta["candle_time"], now)
