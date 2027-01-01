@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 22:29 Cairo",
+  "updated_at": "2027-01-01 22:47 Cairo",
   "sessions": {
     "EGX33": "2026-12-31",
     "US_HALAL": "2026-12-31"
@@ -33,8 +33,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.44,
-        "p_up_cal": 0.499,
+        "p_up_raw": 0.453,
+        "p_up_cal": 0.501,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -51,7 +51,7 @@
       "tv_rec": "NEUTRAL",
       "band_ar": "محايد",
       "band_icon": "⚪",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 44% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 45% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "PHDC",
@@ -81,8 +81,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.493,
-        "p_up_cal": 0.508,
+        "p_up_raw": 0.507,
+        "p_up_cal": 0.51,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -99,7 +99,7 @@
       "tv_rec": "STRONG_SELL",
       "band_ar": "بيع قوي",
       "band_icon": "🔴🔴",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 49% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 51% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "AMOC",
@@ -116,7 +116,7 @@
       "changeAbs": 0.01,
       "changePct": 0.09,
       "techScore": 78,
-      "newsScore": 99,
+      "newsScore": 0,
       "newsCoverage": "full",
       "missingTechnical": [],
       "scoreContributions": {
@@ -125,21 +125,21 @@
         "ema20": 4,
         "rsi": 0,
         "cap": 0,
-        "news": 8
+        "news": 0
       },
-      "newsCount": 1,
+      "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.447,
-        "p_up_cal": 0.5,
+        "p_up_raw": 0.44,
+        "p_up_cal": 0.499,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
       },
-      "composite": 86,
+      "composite": 78,
       "band": "BUY",
       "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 56.3 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "«أموك» تقر موازنة 2027 مستهدفة أرباحاً بقيمة 2.55 مليار جنيه بنمو 22% (أموال الغد) | 1 خبر",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
       "market_code": "EGX33",
       "market_name": "EGX 33 Shariah",
       "currencyAr": "ج.م",
@@ -147,7 +147,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 45% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 44% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "FAIT",
@@ -177,8 +177,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.467,
-        "p_up_cal": 0.503,
+        "p_up_raw": 0.513,
+        "p_up_cal": 0.511,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -195,7 +195,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 47% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 51% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "MPCO",
@@ -225,8 +225,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.453,
-        "p_up_cal": 0.501,
+        "p_up_raw": 0.46,
+        "p_up_cal": 0.502,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -243,7 +243,7 @@
       "tv_rec": "STRONG_BUY",
       "band_ar": "شراء قوي",
       "band_icon": "🟢🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 45% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 46% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "ATQA",
@@ -273,8 +273,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.54,
-        "p_up_cal": 0.516,
+        "p_up_raw": 0.493,
+        "p_up_cal": 0.508,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -291,7 +291,7 @@
       "tv_rec": "SELL",
       "band_ar": "بيع",
       "band_icon": "🔴",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 54% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~52% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 49% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "ORWE",
@@ -321,8 +321,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.513,
-        "p_up_cal": 0.511,
+        "p_up_raw": 0.44,
+        "p_up_cal": 0.499,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -339,7 +339,7 @@
       "tv_rec": "STRONG_BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 51% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 44% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "ETEL",
@@ -367,10 +367,10 @@
         "cap": 0,
         "news": 0
       },
-      "newsCount": 2,
+      "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.433,
-        "p_up_cal": 0.498,
+        "p_up_raw": 0.507,
+        "p_up_cal": 0.51,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -379,7 +379,7 @@
       "band": "BUY",
       "bandLabel": "شراء",
       "techSummary": "توصية TradingView (BUY) | RSI(1H): 70.1 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
-      "newsSummary": "المصرية للاتصالات تتيح استخدام تطبيق BM Online دون رسوم أثناء السفر بالخارج (أموال الغد) | 2 خبر",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
       "market_code": "EGX33",
       "market_name": "EGX 33 Shariah",
       "currencyAr": "ج.م",
@@ -387,7 +387,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 43% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 51% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "EFIH",
@@ -417,8 +417,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.573,
-        "p_up_cal": 0.522,
+        "p_up_raw": 0.593,
+        "p_up_cal": 0.525,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -435,7 +435,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 57% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~52% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 59% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~52% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "EFID",
@@ -465,8 +465,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.58,
-        "p_up_cal": 0.523,
+        "p_up_raw": 0.5,
+        "p_up_cal": 0.509,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -483,7 +483,7 @@
       "tv_rec": "STRONG_BUY",
       "band_ar": "شراء قوي",
       "band_icon": "🟢🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 58% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~52% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 50% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "ARCC",
@@ -514,7 +514,7 @@
       "newsCount": 0,
       "analog": {
         "p_up_raw": 0.62,
-        "p_up_cal": 0.529,
+        "p_up_cal": 0.53,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -603,8 +603,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.453,
-        "p_up_cal": 0.501,
+        "p_up_raw": 0.52,
+        "p_up_cal": 0.513,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -621,7 +621,7 @@
       "tv_rec": "STRONG_BUY",
       "band_ar": "شراء قوي",
       "band_icon": "🟢🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 45% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 52% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "ORHD",
@@ -651,8 +651,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.46,
-        "p_up_cal": 0.502,
+        "p_up_raw": 0.48,
+        "p_up_cal": 0.506,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -669,7 +669,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 46% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 48% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "MTIE",
@@ -699,8 +699,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.467,
-        "p_up_cal": 0.503,
+        "p_up_raw": 0.48,
+        "p_up_cal": 0.506,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -717,7 +717,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 47% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 48% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "ACGC",
@@ -733,150 +733,6 @@
       "priceDelayed": true,
       "changeAbs": 0.17,
       "changePct": 1.26,
-      "techScore": 89,
-      "newsScore": 0,
-      "newsCoverage": "full",
-      "missingTechnical": [],
-      "scoreContributions": {
-        "base": 85,
-        "macd": 0,
-        "ema20": 4,
-        "rsi": 0,
-        "cap": 0,
-        "news": 0
-      },
-      "newsCount": 0,
-      "analog": {
-        "p_up_raw": 0.487,
-        "p_up_cal": 0.507,
-        "base": 0.511,
-        "n": 150,
-        "lean": "NEUTRAL"
-      },
-      "composite": 89,
-      "band": "BUY",
-      "bandLabel": "شراء",
-      "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 58.5 | زخم MACD هابط | السعر أعلى EMA20.",
-      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
-      "market_code": "EGX33",
-      "market_name": "EGX 33 Shariah",
-      "currencyAr": "ج.م",
-      "rsi": 58.5,
-      "tv_rec": "STRONG_BUY",
-      "band_ar": "شراء",
-      "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 49% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
-    },
-    {
-      "ticker": "OCDI",
-      "code": "OCDI.CA",
-      "name": "سوديك للتنمية والاستثمار",
-      "market": "EGX33",
-      "currency": "EGP",
-      "sector": "عقارات",
-      "price": 23.14,
-      "candleAt": "2026-12-31T14:00:00+02:00",
-      "priceSession": "2026-12-31",
-      "previousCloseSession": "2026-12-30",
-      "priceDelayed": true,
-      "changeAbs": -0.05,
-      "changePct": -0.22,
-      "techScore": 41,
-      "newsScore": 0,
-      "newsCoverage": "full",
-      "missingTechnical": [],
-      "scoreContributions": {
-        "base": 35,
-        "macd": 6,
-        "ema20": 0,
-        "rsi": 0,
-        "cap": 0,
-        "news": 0
-      },
-      "newsCount": 0,
-      "analog": {
-        "p_up_raw": 0.453,
-        "p_up_cal": 0.501,
-        "base": 0.511,
-        "n": 150,
-        "lean": "NEUTRAL"
-      },
-      "composite": 41,
-      "band": "SELL",
-      "bandLabel": "بيع",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 49.5 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
-      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
-      "market_code": "EGX33",
-      "market_name": "EGX 33 Shariah",
-      "currencyAr": "ج.م",
-      "rsi": 49.5,
-      "tv_rec": "SELL",
-      "band_ar": "بيع",
-      "band_icon": "🔴",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 45% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
-    },
-    {
-      "ticker": "SKPC",
-      "code": "SKPC.CA",
-      "name": "سيدي كرير للبتروكيماويات",
-      "market": "EGX33",
-      "currency": "EGP",
-      "sector": "بتروكيماويات",
-      "price": 14.19,
-      "candleAt": "2026-12-31T14:00:00+02:00",
-      "priceSession": "2026-12-31",
-      "previousCloseSession": "2026-12-30",
-      "priceDelayed": true,
-      "changeAbs": 0.01,
-      "changePct": 0.07,
-      "techScore": 40,
-      "newsScore": 0,
-      "newsCoverage": "full",
-      "missingTechnical": [],
-      "scoreContributions": {
-        "base": 35,
-        "macd": 0,
-        "ema20": 0,
-        "rsi": 5,
-        "cap": 0,
-        "news": 0
-      },
-      "newsCount": 0,
-      "analog": {
-        "p_up_raw": 0.52,
-        "p_up_cal": 0.512,
-        "base": 0.511,
-        "n": 150,
-        "lean": "NEUTRAL"
-      },
-      "composite": 40,
-      "band": "SELL",
-      "bandLabel": "بيع",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 37.6 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
-      "market_code": "EGX33",
-      "market_name": "EGX 33 Shariah",
-      "currencyAr": "ج.م",
-      "rsi": 37.6,
-      "tv_rec": "SELL",
-      "band_ar": "بيع",
-      "band_icon": "🔴",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 52% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
-    },
-    {
-      "ticker": "TMGH",
-      "code": "TMGH.CA",
-      "name": "طلعت مصطفى (TMG Holding)",
-      "market": "EGX33",
-      "currency": "EGP",
-      "sector": "عقارات",
-      "price": 86.42,
-      "candleAt": "2026-12-31T14:00:00+02:00",
-      "priceSession": "2026-12-31",
-      "previousCloseSession": "2026-12-30",
-      "priceDelayed": true,
-      "changeAbs": 0.02,
-      "changePct": 0.02,
       "techScore": 89,
       "newsScore": 0,
       "newsCoverage": "full",
@@ -912,6 +768,150 @@
       "analog_text": "الحالات المشابهة: في 150 حالة صعد 51% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
+      "ticker": "OCDI",
+      "code": "OCDI.CA",
+      "name": "سوديك للتنمية والاستثمار",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "عقارات",
+      "price": 23.14,
+      "candleAt": "2026-12-31T14:00:00+02:00",
+      "priceSession": "2026-12-31",
+      "previousCloseSession": "2026-12-30",
+      "priceDelayed": true,
+      "changeAbs": -0.05,
+      "changePct": -0.22,
+      "techScore": 41,
+      "newsScore": 0,
+      "newsCoverage": "full",
+      "missingTechnical": [],
+      "scoreContributions": {
+        "base": 35,
+        "macd": 6,
+        "ema20": 0,
+        "rsi": 0,
+        "cap": 0,
+        "news": 0
+      },
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.513,
+        "p_up_cal": 0.511,
+        "base": 0.511,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 41,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 49.5 | تقاطع MACD إيجابي | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
+      "market_code": "EGX33",
+      "market_name": "EGX 33 Shariah",
+      "currencyAr": "ج.م",
+      "rsi": 49.5,
+      "tv_rec": "SELL",
+      "band_ar": "بيع",
+      "band_icon": "🔴",
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 51% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
+    },
+    {
+      "ticker": "SKPC",
+      "code": "SKPC.CA",
+      "name": "سيدي كرير للبتروكيماويات",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "بتروكيماويات",
+      "price": 14.19,
+      "candleAt": "2026-12-31T14:00:00+02:00",
+      "priceSession": "2026-12-31",
+      "previousCloseSession": "2026-12-30",
+      "priceDelayed": true,
+      "changeAbs": 0.01,
+      "changePct": 0.07,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCoverage": "full",
+      "missingTechnical": [],
+      "scoreContributions": {
+        "base": 35,
+        "macd": 0,
+        "ema20": 0,
+        "rsi": 5,
+        "cap": 0,
+        "news": 0
+      },
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.447,
+        "p_up_cal": 0.5,
+        "base": 0.511,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 37.6 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
+      "market_code": "EGX33",
+      "market_name": "EGX 33 Shariah",
+      "currencyAr": "ج.م",
+      "rsi": 37.6,
+      "tv_rec": "SELL",
+      "band_ar": "بيع",
+      "band_icon": "🔴",
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 45% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+    },
+    {
+      "ticker": "TMGH",
+      "code": "TMGH.CA",
+      "name": "طلعت مصطفى (TMG Holding)",
+      "market": "EGX33",
+      "currency": "EGP",
+      "sector": "عقارات",
+      "price": 86.42,
+      "candleAt": "2026-12-31T14:00:00+02:00",
+      "priceSession": "2026-12-31",
+      "previousCloseSession": "2026-12-30",
+      "priceDelayed": true,
+      "changeAbs": 0.02,
+      "changePct": 0.02,
+      "techScore": 89,
+      "newsScore": 0,
+      "newsCoverage": "full",
+      "missingTechnical": [],
+      "scoreContributions": {
+        "base": 85,
+        "macd": 0,
+        "ema20": 4,
+        "rsi": 0,
+        "cap": 0,
+        "news": 0
+      },
+      "newsCount": 0,
+      "analog": {
+        "p_up_raw": 0.5,
+        "p_up_cal": 0.509,
+        "base": 0.511,
+        "n": 150,
+        "lean": "NEUTRAL"
+      },
+      "composite": 89,
+      "band": "BUY",
+      "bandLabel": "شراء",
+      "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 58.5 | زخم MACD هابط | السعر أعلى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
+      "market_code": "EGX33",
+      "market_name": "EGX 33 Shariah",
+      "currencyAr": "ج.م",
+      "rsi": 58.5,
+      "tv_rec": "STRONG_BUY",
+      "band_ar": "شراء",
+      "band_icon": "🟢",
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 50% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
+    },
+    {
       "ticker": "ADIB",
       "code": "ADIB.CA",
       "name": "مصرف أبوظبي الإسلامي - مصر",
@@ -939,8 +939,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.48,
-        "p_up_cal": 0.506,
+        "p_up_raw": 0.507,
+        "p_up_cal": 0.51,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -957,7 +957,7 @@
       "tv_rec": "SELL",
       "band_ar": "بيع",
       "band_icon": "🔴",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 48% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 51% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "EGAL",
@@ -987,8 +987,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.5,
-        "p_up_cal": 0.509,
+        "p_up_raw": 0.467,
+        "p_up_cal": 0.504,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1005,7 +1005,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 50% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 47% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "ISPH",
@@ -1035,8 +1035,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.547,
-        "p_up_cal": 0.517,
+        "p_up_raw": 0.527,
+        "p_up_cal": 0.514,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1053,7 +1053,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 55% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~52% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 53% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "MASR",
@@ -1083,8 +1083,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.413,
-        "p_up_cal": 0.494,
+        "p_up_raw": 0.467,
+        "p_up_cal": 0.504,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1101,7 +1101,7 @@
       "tv_rec": "NEUTRAL",
       "band_ar": "محايد",
       "band_icon": "⚪",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 41% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~49% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 47% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "RMDA",
@@ -1179,8 +1179,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.493,
-        "p_up_cal": 0.508,
+        "p_up_raw": 0.427,
+        "p_up_cal": 0.497,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1197,7 +1197,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 49% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 43% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "CLHO",
@@ -1227,8 +1227,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.473,
-        "p_up_cal": 0.505,
+        "p_up_raw": 0.46,
+        "p_up_cal": 0.502,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1245,7 +1245,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 47% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 46% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "MCQE",
@@ -1275,8 +1275,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.38,
-        "p_up_cal": 0.489,
+        "p_up_raw": 0.44,
+        "p_up_cal": 0.499,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1293,7 +1293,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 38% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~49% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 44% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "ICFC",
@@ -1323,8 +1323,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.447,
-        "p_up_cal": 0.5,
+        "p_up_raw": 0.453,
+        "p_up_cal": 0.501,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1371,8 +1371,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.507,
-        "p_up_cal": 0.51,
+        "p_up_raw": 0.473,
+        "p_up_cal": 0.505,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1389,7 +1389,7 @@
       "tv_rec": "STRONG_SELL",
       "band_ar": "بيع قوي",
       "band_icon": "🔴🔴",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 51% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 47% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "GOUR",
@@ -1461,8 +1461,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.427,
-        "p_up_cal": 0.497,
+        "p_up_raw": 0.447,
+        "p_up_cal": 0.5,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1479,7 +1479,7 @@
       "tv_rec": "BUY",
       "band_ar": "شراء",
       "band_icon": "🟢",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 43% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 45% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "SAUD",
@@ -1509,8 +1509,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.42,
-        "p_up_cal": 0.495,
+        "p_up_raw": 0.507,
+        "p_up_cal": 0.51,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1527,7 +1527,7 @@
       "tv_rec": "NEUTRAL",
       "band_ar": "محايد",
       "band_icon": "⚪",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 42% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 51% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~51% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "IFAP",
@@ -1557,8 +1557,8 @@
       },
       "newsCount": 0,
       "analog": {
-        "p_up_raw": 0.533,
-        "p_up_cal": 0.515,
+        "p_up_raw": 0.46,
+        "p_up_cal": 0.502,
         "base": 0.511,
         "n": 150,
         "lean": "NEUTRAL"
@@ -1575,7 +1575,7 @@
       "tv_rec": "NEUTRAL",
       "band_ar": "محايد",
       "band_icon": "⚪",
-      "analog_text": "الحالات المشابهة: في 150 حالة صعد 53% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~52% | لا ميزة مثبتة (محايد)"
+      "analog_text": "الحالات المشابهة: في 150 حالة صعد 46% خلال 5 أيام (المعدل العام 51%)، بعد التصحيح ~50% | لا ميزة مثبتة (محايد)"
     },
     {
       "ticker": "AVGO",
@@ -1584,55 +1584,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 388.13,
-      "candleAt": "2026-12-31T21:30:00+02:00",
+      "price": 386.71,
+      "candleAt": "2026-12-31T22:30:00+02:00",
       "priceSession": "2026-12-31",
       "previousCloseSession": "2026-12-30",
       "priceDelayed": true,
-      "changeAbs": -5.56,
-      "changePct": -1.41,
-      "techScore": 57,
-      "newsScore": 0,
-      "newsCoverage": "full",
-      "missingTechnical": [],
-      "scoreContributions": {
-        "base": 52,
-        "macd": 0,
-        "ema20": 0,
-        "rsi": 5,
-        "cap": 0,
-        "news": 0
-      },
-      "newsCount": 0,
-      "analog": null,
-      "composite": 57,
-      "band": "NEUTRAL",
-      "bandLabel": "محايد",
-      "techSummary": "توصية TradingView (NEUTRAL) | RSI(1H): 38.3 | زخم MACD هابط | السعر أدنى EMA20.",
-      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
-      "market_code": "US_HALAL",
-      "market_name": "US Halal (AAOIFI)",
-      "currencyAr": "$",
-      "rsi": 38.3,
-      "tv_rec": "NEUTRAL",
-      "band_ar": "محايد",
-      "band_icon": "⚪",
-      "analog_text": "الحالات المشابهة: غير متاحة (محايد)"
-    },
-    {
-      "ticker": "LLY",
-      "code": "NYSE:LLY",
-      "name": "Eli Lilly & Co. (إيلي ليلي)",
-      "market": "US_HALAL",
-      "currency": "USD",
-      "sector": "رعاية صحية وأدوية",
-      "price": 1324.89,
-      "candleAt": "2026-12-31T21:30:00+02:00",
-      "priceSession": "2026-12-31",
-      "previousCloseSession": "2026-12-30",
-      "priceDelayed": true,
-      "changeAbs": -14.36,
-      "changePct": -1.07,
+      "changeAbs": -6.98,
+      "changePct": -1.77,
       "techScore": 40,
       "newsScore": 0,
       "newsCoverage": "full",
@@ -1650,12 +1608,54 @@
       "composite": 40,
       "band": "SELL",
       "bandLabel": "بيع",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 32.9 | زخم MACD هابط | السعر أدنى EMA20.",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 36.6 | زخم MACD هابط | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
       "market_code": "US_HALAL",
       "market_name": "US Halal (AAOIFI)",
       "currencyAr": "$",
-      "rsi": 32.9,
+      "rsi": 36.6,
+      "tv_rec": "SELL",
+      "band_ar": "بيع",
+      "band_icon": "🔴",
+      "analog_text": "الحالات المشابهة: غير متاحة (محايد)"
+    },
+    {
+      "ticker": "LLY",
+      "code": "NYSE:LLY",
+      "name": "Eli Lilly & Co. (إيلي ليلي)",
+      "market": "US_HALAL",
+      "currency": "USD",
+      "sector": "رعاية صحية وأدوية",
+      "price": 1326.71,
+      "candleAt": "2026-12-31T22:30:00+02:00",
+      "priceSession": "2026-12-31",
+      "previousCloseSession": "2026-12-30",
+      "priceDelayed": true,
+      "changeAbs": -12.54,
+      "changePct": -0.94,
+      "techScore": 40,
+      "newsScore": 0,
+      "newsCoverage": "full",
+      "missingTechnical": [],
+      "scoreContributions": {
+        "base": 35,
+        "macd": 0,
+        "ema20": 0,
+        "rsi": 5,
+        "cap": 0,
+        "news": 0
+      },
+      "newsCount": 0,
+      "analog": null,
+      "composite": 40,
+      "band": "SELL",
+      "bandLabel": "بيع",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 36.3 | زخم MACD هابط | السعر أدنى EMA20.",
+      "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
+      "market_code": "US_HALAL",
+      "market_name": "US Halal (AAOIFI)",
+      "currencyAr": "$",
+      "rsi": 36.3,
       "tv_rec": "SELL",
       "band_ar": "بيع",
       "band_icon": "🔴",
@@ -1668,19 +1668,19 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "سيارات كهربائية وطاقة",
-      "price": 390.29,
-      "candleAt": "2026-12-31T21:30:00+02:00",
+      "price": 389.78,
+      "candleAt": "2026-12-31T22:30:00+02:00",
       "priceSession": "2026-12-31",
       "previousCloseSession": "2026-12-30",
       "priceDelayed": true,
-      "changeAbs": 2.75,
-      "changePct": 0.71,
-      "techScore": 95,
+      "changeAbs": 2.24,
+      "changePct": 0.58,
+      "techScore": 84,
       "newsScore": 0,
       "newsCoverage": "full",
       "missingTechnical": [],
       "scoreContributions": {
-        "base": 85,
+        "base": 74,
         "macd": 6,
         "ema20": 4,
         "rsi": 0,
@@ -1689,18 +1689,18 @@
       },
       "newsCount": 0,
       "analog": null,
-      "composite": 95,
-      "band": "STRONG_BUY",
-      "bandLabel": "شراء قوي",
-      "techSummary": "توصية TradingView (STRONG_BUY) | RSI(1H): 57.6 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
+      "composite": 84,
+      "band": "BUY",
+      "bandLabel": "شراء",
+      "techSummary": "توصية TradingView (BUY) | RSI(1H): 55.8 | تقاطع MACD إيجابي | السعر أعلى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
       "market_code": "US_HALAL",
       "market_name": "US Halal (AAOIFI)",
       "currencyAr": "$",
-      "rsi": 57.6,
-      "tv_rec": "STRONG_BUY",
-      "band_ar": "شراء قوي",
-      "band_icon": "🟢🟢",
+      "rsi": 55.8,
+      "tv_rec": "BUY",
+      "band_ar": "شراء",
+      "band_icon": "🟢",
       "analog_text": "الحالات المشابهة: غير متاحة (محايد)"
     },
     {
@@ -1710,13 +1710,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "تكنولوجيا وإلكترونيات",
-      "price": 337.27,
-      "candleAt": "2026-12-31T21:30:00+02:00",
+      "price": 336.84,
+      "candleAt": "2026-12-31T22:30:00+02:00",
       "priceSession": "2026-12-31",
       "previousCloseSession": "2026-12-30",
       "priceDelayed": true,
-      "changeAbs": -2.71,
-      "changePct": -0.8,
+      "changeAbs": -3.14,
+      "changePct": -0.92,
       "techScore": 40,
       "newsScore": 0,
       "newsCoverage": "full",
@@ -1734,12 +1734,12 @@
       "composite": 40,
       "band": "SELL",
       "bandLabel": "بيع",
-      "techSummary": "توصية TradingView (SELL) | RSI(1H): 37.3 | زخم MACD هابط | السعر أدنى EMA20.",
+      "techSummary": "توصية TradingView (SELL) | RSI(1H): 35.5 | زخم MACD هابط | السعر أدنى EMA20.",
       "newsSummary": "لا توجد أخبار للسهم في آخر 36 ساعة (محايد 50).",
       "market_code": "US_HALAL",
       "market_name": "US Halal (AAOIFI)",
       "currencyAr": "$",
-      "rsi": 37.3,
+      "rsi": 35.5,
       "tv_rec": "SELL",
       "band_ar": "بيع",
       "band_icon": "🔴",
@@ -1752,13 +1752,13 @@
       "market": "US_HALAL",
       "currency": "USD",
       "sector": "أشباه الموصلات والذكاء الاصطناعي",
-      "price": 134.86,
-      "candleAt": "2026-12-31T21:30:00+02:00",
+      "price": 134.78,
+      "candleAt": "2026-12-31T22:30:00+02:00",
       "priceSession": "2026-12-31",
       "previousCloseSession": "2026-12-30",
       "priceDelayed": true,
-      "changeAbs": -1.81,
-      "changePct": -1.32,
+      "changeAbs": -1.89,
+      "changePct": -1.38,
       "techScore": 40,
       "newsScore": 0,
       "newsCoverage": "full",
